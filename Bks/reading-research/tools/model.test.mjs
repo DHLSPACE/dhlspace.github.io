@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {convert,countText,csvString,legacyTotals,logFields,mergeRecords,normalizeRecord,
   parseCSV,presets,simulate,summarizeLog} from '../assets/model.mjs';
+import {validateResearch} from '../assets/research.mjs';
 
 const data = JSON.parse(readFileSync(new URL('../data/research.json',import.meta.url),'utf8'));
 const c = data.calibration.summary;
@@ -65,4 +66,14 @@ test('Bks and external evidence have unique IDs, cited observations, and all fou
     assert.ok(sources.has(row.source));
     assert.ok(!row.crosscheck || sources.has(row.crosscheck));
   }
+});
+
+test('research snapshot round-trips and validates sources before local import',()=>{
+  assert.equal(validateResearch(JSON.parse(JSON.stringify(data))).observations.length,data.observations.length);
+  const invalid = structuredClone(data);
+  invalid.people[0].links[0][1] = 'javascript:alert(1)';
+  assert.throws(()=>validateResearch(invalid),/人物记录/);
+  invalid.people = data.people;
+  invalid.observations[0].source = 'missing';
+  assert.throws(()=>validateResearch(invalid),/来源 ID/);
 });

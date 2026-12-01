@@ -1,6 +1,7 @@
 import {convert, countText, csvString, legacyTotals, logFields, mergeRecords, normalizeRecord,
   parseCSV, presets, simulate, summarizeLog} from './model.mjs';
 import {readEpub} from './epub.mjs';
+import {validateResearch} from './research.mjs';
 
 const $ = (id) => document.getElementById(id);
 const root = document.body.dataset.root;
@@ -8,6 +9,7 @@ const page = document.body.dataset.page;
 const number = (value, digits = 1) => new Intl.NumberFormat('zh-CN', {maximumFractionDigits:digits}).format(value);
 const planKey = 'bks-reading-research:plan:v1';
 const logKey = 'bks-reading-research:log:v1';
+const researchKey = 'bks-reading-research:snapshot:v1';
 
 function element(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -410,13 +412,39 @@ function shelf(data) {
   render();
 }
 
-function dataCenter(data) {
+function dataCenter(data, published) {
+  let current = data;
   function render() {
     const q = $('source-search').value.toLowerCase().trim();
-    $('source-list').replaceChildren(...data.sources.filter((r)=>Object.values(r).join(' ').toLowerCase().includes(q))
+    $('snapshot-state').textContent = `${current===published?'已发布数据':'浏览器导入数据'} · ${current.updated} · ${current.observations.length} 条调查记录`;
+    $('snapshot-reset').disabled = current===published;
+    $('source-list').replaceChildren(...current.sources.filter((r)=>Object.values(r).join(' ').toLowerCase().includes(q))
       .map((r)=>element('div',{className:'reference'},element('p',{},link(r.title,r.url)),
         element('p',{className:'muted'},r.type+' · '+r.notes))));
   }
+  $('snapshot-import').addEventListener('change',async(event)=>{
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 2 * 1024 ** 2) throw new Error('研究 JSON 需小于 2 MB。');
+      const snapshot = validateResearch(JSON.parse((await file.text()).replace(/^\uFEFF/,'')));
+      localStorage.setItem(researchKey,JSON.stringify(snapshot));
+      current = snapshot;
+      $('snapshot-message').textContent = '已导入。切换页面即可使用此研究数据。';
+      render();
+    } catch (error) { $('snapshot-message').textContent = error.message; }
+    event.target.value = '';
+  });
+  $('snapshot-reset').addEventListener('click',()=>{
+    try {
+      localStorage.removeItem(researchKey);
+      current = published;
+      $('snapshot-message').textContent = '已恢复发布版研究数据。';
+      render();
+    } catch { $('snapshot-message').textContent = '浏览器未能清除导入的数据。'; }
+  });
+  $('snapshot-export').addEventListener('click',()=>download('bks-research-snapshot.json',
+    JSON.stringify(current,null,2)+'\n','application/json'));
   $('source-search').addEventListener('input',render);
   render();
 }
@@ -425,7 +453,14 @@ const views = {overview,benchmarks,people,conversion,planner,shelf,'data-center'
 try {
   const response = await fetch(root+'data/research.json');
   if (!response.ok) throw new Error('HTTP '+response.status);
-  views[page](await response.json());
+  const published = await response.json();
+  const imported = getStored(researchKey,null);
+  let data = published;
+  if (imported) {
+    try { data = validateResearch(imported); }
+    catch (error) { console.warn('Stored research data could not be loaded',error); }
+  }
+  views[page](data,published);
 } catch (error) {
   $('load-error').textContent = '此页面数据加载失败。请从网站或本地 HTTP 服务器打开。';
   console.error(error);
