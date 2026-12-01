@@ -1,12 +1,12 @@
 :root {
   color-scheme: dark;
-  --bks-bg:#000;
-  --bks-surface:#0c0c0c;
-  --bks-raised:#181818;
-  --bks-border:#424242;
-  --bks-fg:#fff;
-  --bks-muted:#bcbcbc;
-  --bks-accent:#f4f4f4;
+  --bks-bg:#0a090c;
+  --bks-surface:#141218;
+  --bks-raised:#211e26;
+  --bks-border:#46424d;
+  --bks-fg:#f6f4fa;
+  --bks-muted:#c2bdca;
+  --bks-accent:#d2b8ff;
   --bks-on-accent:#101010;
   --bks-strong:#dedede;
   --bks-chart:#a8a8a8;
@@ -20,11 +20,20 @@
   --bks-border:#b9b9b9;
   --bks-fg:#111;
   --bks-muted:#515151;
-  --bks-accent:#202020;
+  --bks-accent:#6537b4;
   --bks-on-accent:#fff;
   --bks-strong:#303030;
   --bks-chart:#606060;
   --bks-error:#1c1c1c;
+}
+:root[data-bks-theme=gray] {
+  --bks-bg:#26252a;
+  --bks-surface:#333237;
+  --bks-raised:#3c3b41;
+  --bks-border:#65636d;
+  --bks-fg:#f9f7fc;
+  --bks-muted:#d2ceda;
+  --bks-chart:#c3b8d5;
 }
 :root[data-bks-theme=gradient] {
   --bks-bg:linear-gradient(165deg,#000 0%,#101010 52%,#212121 100%);

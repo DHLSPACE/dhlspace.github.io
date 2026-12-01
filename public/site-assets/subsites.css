@@ -1,0 +1,92 @@
+:root[data-station-route="shelf"] {
+  color-scheme: dark;
+  --bg: #0c0b10;
+  --card: #17151c;
+  --card2: #211e27;
+  --line: #45404e;
+  --ink: #f6f3fa;
+  --muted: #b9b2c3;
+  --accent: #d0b8fb;
+  --blue: #b1bfe9;
+}
+[data-station-route="shelf"] body { background: var(--bg); }
+[data-station-route="shelf"] .topbar { background: #141119f2; border-color: var(--line); }
+[data-station-route="shelf"] .hero { background: radial-gradient(ellipse at 70% 0, #2b2039, transparent 70%), var(--card); border-color: var(--line); }
+[data-station-route="shelf"] :is(.feature, .audit-card, .metric, .mini, .graph) { background-color: var(--card); border-color: var(--line); }
+
+:root[data-station-route="si"] {
+  --paper: #f8f7fa;
+  --ink: #211b2a;
+  --sub: #635a6f;
+  --line: #dcd7e3;
+  --orange: #6336be;
+  --green: #eae3f6;
+  --cream: #eeebf2;
+  --deep: #221832;
+}
+
+:root[data-station-route="business"] {
+  color-scheme: light;
+  --paper: #f8f7fa;
+  --ink: #211b2a;
+  --sub: #635a6f;
+  --muted: #635a6f;
+  --line: #dcd7e3;
+  --green: #6336be;
+  --teal: #6336be;
+  --accent: #6336be;
+  --navy: #2a1d40;
+  --mint: #ece5f7;
+  --gold: #decbff;
+}
+[data-station-route="business"] body { background: var(--paper); }
+[data-station-route="business"] :is(.cover, .hero) { background: linear-gradient(120deg, #1b1523, #35234d); }
+[data-station-route="business"] :is(.button.outline, .table-wrap) { border-color: var(--line); }
+
+:root[data-station-route="sc"] {
+  --ink: #241e2d;
+  --muted: #61596d;
+  --quiet: #6b6277;
+  --line: #d8d2e2;
+  --accent: #6336be;
+  --glass: #ffffffd9;
+  background: #f5f3f8;
+}
+[data-station-route="sc"] .ambient { background: linear-gradient(120deg, #f6f4f8, #ede7f6); }
+[data-station-route="sc"] .ambient i { background: #c6b2e7; opacity: .4; }
+[data-station-route="sc"] :is(.sidebar, .topbar, .mobile-nav) { border-color: var(--line); }
+[data-station-route="sc"] :is(.nav-item.active, .global-search) { background: #f1ebf8; color: #422e62; }
+[data-station-route="sc"] .primary-button { background: #35244a; border-color: #4f3a68; color: #fff; }
+
+:root[data-station-route="sch-doc"]:not([data-theme="dark"]) {
+  --ink: #241e2d;
+  --muted: #635a6f;
+  --green: #6336be;
+  --line: #d9d3e3;
+  --bg: #f5f3f8;
+  --surface: #fffffff0;
+  --hover: #eee8f6;
+  --glass-rgb: 250,248,252;
+  --admissions-tint: #eee9f5;
+  --admissions-hero: #f0ebf8;
+  --admissions-border: #dbd2e8;
+  --admissions-green: #51318a;
+}
+:root[data-station-route="sch-doc"][data-theme="dark"] {
+  --ink: #f3eef8;
+  --muted: #c1b8cc;
+  --green: #d0b8fb;
+  --line: #51485d;
+  --bg: #100e15;
+  --surface: #25202ded;
+  --hover: #372b48;
+  --glass-rgb: 35,29,42;
+  --admissions-tint: #302741;
+  --admissions-hero: #282033;
+  --admissions-border: #4d405f;
+  --admissions-green: #d1bbf1;
+}
+
+@media (max-width: 760px) {
+  :root[data-station-route="sc"] .station-dock { inset-block-end: calc(70px + env(safe-area-inset-bottom)); }
+}
