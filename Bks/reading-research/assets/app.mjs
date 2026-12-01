@@ -71,7 +71,7 @@ function overview(data) {
     .map(([label, settings])=>({label,value:simulate({...assumptions,...settings},c,c.standardZh).annual,suffix:' 本'})));
 }
 
-function benchmark(data) {
+function benchmarks(data) {
   const peers = new Set(['18–29','18–34','18–24','18–30','13–19','16–19','15–24','16–29','7–19','12–24','本科']);
   const sources = new Map(data.sources.map((source)=>[source.id,source]));
   $('peer-stats').append(
