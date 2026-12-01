@@ -24,6 +24,12 @@
     footer { border-top: 1px solid #264b4826; padding-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .caption { font-size: 12px; line-height: 1.8; }
     .caption small { display: block; font-size: 9px; letter-spacing: .16em; opacity: .6; }
+    .site-shortcuts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 5px; }
+    .site-shortcuts a, .site-shortcuts summary { color: inherit; font-size: 11px; text-underline-offset: 3px; }
+    .site-shortcuts details { position: relative; }
+    .site-shortcuts summary { cursor: pointer; }
+    .site-shortcuts details nav { position: absolute; z-index: 2; bottom: 100%; left: 0; width: min(285px, 75vw); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; padding: 12px; border: 1px solid #a7b6a7; border-radius: 8px; background: var(--paper); box-shadow: 0 8px 24px #264b4826; }
+    .site-shortcuts details nav a { padding: 2px 0; }
     .controls { display: flex; gap: 14px; align-items: center; }
     button { font: inherit; border: 1px solid #264b483d; background: transparent; color: var(--ink); border-radius: 50%; height: 42px; width: 42px; cursor: pointer; display: grid; place-items: center; }
     button:hover { background: #264b480b; }
@@ -54,6 +60,7 @@
       main { overflow: hidden; }
       footer { align-items: flex-end; }
       .caption { font-size: 11px; }
+      .site-shortcuts details nav { position: static; width: min(280px, 65vw); box-shadow: none; margin-block: 4px; }
       .speed label { display: none; }
       input { width: 60px; }
       .controls { gap: 10px; }
@@ -192,7 +199,34 @@
       </svg>
     </main>
     <footer>
-      <div class="caption">不赶路，去感受路。<small><a href="/Bks/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Bks · 个人藏书库</a> &nbsp;·&nbsp; <a href="/anthropic/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Anthropic · IPO 解读</a> &nbsp;·&nbsp; <a href="/shelf/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SHELF · 知识研究架构</a> &nbsp;·&nbsp; A SEASIDE LOOP</small></div>
+      <div class="caption">
+        不赶路，去感受路。<small>A SEASIDE LOOP</small>
+        <div class="site-shortcuts" lang="en">
+          <a href="/Bks/">Bks</a>
+          <a href="/Bks/reading-research/">Reading Research</a>
+          <a href="/anthropic/">Anthropic</a>
+          <a href="/shelf/">SHELF</a>
+          <details>
+            <summary>More sites</summary>
+            <nav aria-label="Site directory">
+              <a href="/Business/">Business</a>
+              <a href="/Business/us-stocks/">US Stocks</a>
+              <a href="/si/">AI Talent Mobility</a>
+              <a href="/sc/">Research Atlas</a>
+              <a href="/sc/network/">Research Network</a>
+              <a href="/sc/lab/bimetallic/">Bimetallic Lab</a>
+              <a href="/sch-doc/">Graduate Atlas</a>
+              <a href="/Bks/Energy/">Energy &amp; Molecules</a>
+              <a href="/html-2d-svg-subagent/">Pelican Demo</a>
+              <a href="/date-invite/">Day Out</a>
+              <a href="/hm/">HM</a>
+              <a href="/about/">About</a>
+              <a href="/projects/">Projects</a>
+              <a href="/links/">Links</a>
+            </nav>
+          </details>
+        </div>
+      </div>
       <div class="controls">
         <button id="toggle" type="button" aria-label="暂停动画" title="暂停动画"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path id="toggle-icon" d="M4 2V12M10 2V12" stroke="currentColor" stroke-width="2.5"/></svg></button>
         <div class="speed"><label for="speed">骑行速度</label><input id="speed" type="range" min="0.5" max="2" step="0.25" value="1" aria-label="骑行速度"><output id="speed-value" for="speed">1×</output></div>

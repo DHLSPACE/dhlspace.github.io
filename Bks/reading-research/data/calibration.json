@@ -1,0 +1,266 @@
+{
+  "summary": {
+    "measurement": "中英 EPUB 配对正文；按作品等权",
+    "n": 12,
+    "zh": {
+      "min": 80762,
+      "p25": 152359.0,
+      "median": 224424.5,
+      "p75": 345285.25,
+      "max": 450551
+    },
+    "en": {
+      "min": 49904,
+      "p25": 98213.5,
+      "median": 143848.5,
+      "p75": 217305.25,
+      "max": 301486
+    },
+    "ratio": {
+      "min": 1.4159,
+      "p25": 1.52575,
+      "median": 1.5563,
+      "p75": 1.589925,
+      "max": 1.6892
+    },
+    "standardZh": 220000,
+    "conversionRatio": 1.56,
+    "standardEn": 141000
+  },
+  "samples": [
+    {
+      "id": "bks-066",
+      "title": "华尔街的恶魔天才",
+      "zhChars": 183602,
+      "enWords": 113569,
+      "ratio": 1.6167,
+      "scope": "前言、第 1–27 章及后记",
+      "basis": "中文校订合订 EPUB",
+      "files": [
+        29,
+        29
+      ],
+      "sha256": [
+        "807350f236524ca43d58e69f45a56851c9c8e8db4853e7a497b2aef91f11b5d5",
+        "7746b0092c48d97fe9aa53a9cd3a4bcb458f27572dbab11af7161bad2c7bd622"
+      ],
+      "useForRatio": true
+    },
+    {
+      "id": "bks-070",
+      "title": "查尔斯·达尔文传（第二卷）",
+      "zhChars": 334163,
+      "enWords": 215021,
+      "ratio": 1.5541,
+      "scope": "第 1–12 章",
+      "basis": "中文合并核对版",
+      "files": [
+        12,
+        12
+      ],
+      "sha256": [
+        "59f6e088d1399b8d654e8ff468c52cb5b750e7f782faa5995c3082dc5fead638",
+        "d9e688d1d81cc890975b4cf0471592c1878b1ebced8d232a77f86d62064f1840"
+      ],
+      "useForRatio": true
+    },
+    {
+      "id": "bks-076",
+      "title": "查尔斯·达尔文传（第一卷）",
+      "zhChars": 382819,
+      "enWords": 245429,
+      "ratio": 1.5598,
+      "scope": "导论及第 1–21 章",
+      "basis": "中文全书 EPUB",
+      "files": [
+        22,
+        22
+      ],
+      "sha256": [
+        "02eec255ca2fcc3a0617c95be932b2fe55cacbbe58333be43573e184114502fb",
+        "d7fc27fd181d1fa7832e132bcfe3ea963a9d32b28b0b1bc26abe9af4dc11f986"
+      ],
+      "useForRatio": true
+    },
+    {
+      "id": "bks-077",
+      "title": "亨利八世：国王与宫廷",
+      "zhChars": 303241,
+      "enWords": 214169,
+      "ratio": 1.4159,
+      "scope": "导言及第 1–63 章",
+      "basis": "中文最终合订版",
+      "files": [
+        64,
+        64
+      ],
+      "sha256": [
+        "2d8dba56fddb40cc313074bbc45e2ae3c55be5920d115173403f7529d708cff3",
+        "dea98888814f4b555b42b717f041e568cb18520aa08760962d4fc1b366e53a06"
+      ],
+      "useForRatio": true
+    },
+    {
+      "id": "bks-072",
+      "title": "空气的炼金术",
+      "zhChars": 124121,
+      "enWords": 84590,
+      "ratio": 1.4673,
+      "scope": "引言、第 1–22 章及尾声",
+      "basis": "中文全书初稿",
+      "files": [
+        24,
+        24
+      ],
+      "sha256": [
+        "b9c2dcdcbcc2a4843a833c043962bed72823948c52f57055d6d81032ce3359e2",
+        "e9e663f4467731f569536d38ffd7ed7d12693ed768a1681f1156e934cb254197"
+      ],
+      "useForRatio": true
+    },
+    {
+      "id": "bks-093",
+      "title": "法拉第、麦克斯韦与电磁场",
+      "zhChars": 133627,
+      "enWords": 85741,
+      "ratio": 1.5585,
+      "scope": "导言及第 1–17 章",
+      "basis": "中文中英术语版",
+      "files": [
+        18,
+        18
+      ],
+      "sha256": [
+        "3e33a14f06d4886eed6556b7f28f050057ac1fe199361827c086971a07e2f7f4",
+        "76ca26ab96f33e716a2186690ea78186634dd49724e76bbe84baba2d80bb40e2"
+      ],
+      "useForRatio": true
+    },
+    {
+      "id": "bks-094",
+      "title": "苯胺紫",
+      "zhChars": 100259,
+      "enWords": 62518,
+      "ratio": 1.6037,
+      "scope": "第 1–14 章及作者后记",
+      "basis": "中文章节嵌入部分书注；供参照",
+      "files": [
+        29,
+        15
+      ],
+      "sha256": [
+        "5938df179108e2c3d1eb45de014c42bf668a57610b124cea9da7b4912e8f61ed",
+        "c71e06e583c8c8fa9664671b72e65ada2e876431cfa7723c8f1dac238ae14fa4"
+      ],
+      "useForRatio": false
+    },
+    {
+      "id": "bks-095",
+      "title": "死于理性：拉瓦锡与法国大革命",
+      "zhChars": 80762,
+      "enWords": 49904,
+      "ratio": 1.6183,
+      "scope": "第 1–5 章",
+      "basis": "中文校订版",
+      "files": [
+        5,
+        5
+      ],
+      "sha256": [
+        "bbcf847e673ed41c6d3051ee2c7b298c59916a7190d989f8f92cd6526e56e577",
+        "6e5d0a5ba909d0772e8db3abd254ef58386102a2cb1a3ed77b56a9b80bd05998"
+      ],
+      "useForRatio": true
+    },
+    {
+      "id": "bks-096",
+      "title": "供应链战争",
+      "zhChars": 205779,
+      "enWords": 133957,
+      "ratio": 1.5362,
+      "scope": "导言、六部及结语",
+      "basis": "繁转简出版译本",
+      "files": [
+        28,
+        33
+      ],
+      "sha256": [
+        "09749c4f23d389ad2cf03129b2f743cee6b5bea788fe3897209ae55ea6a4b344",
+        "dda0d44e1d10756accbb972f19bd83f5aae0c96b276b1360fa421ba02dc84b9c"
+      ],
+      "useForRatio": true
+    },
+    {
+      "id": "bks-092",
+      "title": "科学简史",
+      "zhChars": 378652,
+      "enWords": 224158,
+      "ratio": 1.6892,
+      "scope": "导言、五部及结语",
+      "basis": "中文出版译本 OCR 阅读版",
+      "files": [
+        20,
+        22
+      ],
+      "sha256": [
+        "032f64e00b0c0f9ea2a005cc443abbfdd1370db4a57a58c0e91e5a82fc486d3b",
+        "a45e2b20777e22f2c1a93230232d926aa27812dc20b708941c16d8908a3d44eb"
+      ],
+      "useForRatio": true
+    },
+    {
+      "id": "bks-082",
+      "title": "罗莎琳德·富兰克林",
+      "zhChars": 158603,
+      "enWords": 102371,
+      "ratio": 1.5493,
+      "scope": "序言、三部正文及尾声",
+      "basis": "中文全书合订本",
+      "files": [
+        25,
+        25
+      ],
+      "sha256": [
+        "62ba03e7791c54a2c967851d4351fb530c2692b4d29588349b575923486fe6c8",
+        "8790d87fab4d2abf14ab39f49ee49e6fd9e99e675405793aa1a07a6cb5947c6e"
+      ],
+      "useForRatio": true
+    },
+    {
+      "id": "bks-040",
+      "title": "十亿美元分子",
+      "zhChars": 243070,
+      "enWords": 153740,
+      "ratio": 1.581,
+      "scope": "导言、两部正文及尾声",
+      "basis": "中文全书合订本",
+      "files": [
+        25,
+        25
+      ],
+      "sha256": [
+        "3e9d0a93726c25c2d223606d5b09a8653397e7ffd6347bef051bbcd77b6d8cab",
+        "61c0f5d092064e7b303d117130db82f1818d078f73c8e9aaf55fe4a880e99424"
+      ],
+      "useForRatio": true
+    },
+    {
+      "id": "bks-009",
+      "title": "沃尔特·迪士尼传",
+      "zhChars": 450551,
+      "enWords": 301486,
+      "ratio": 1.4944,
+      "scope": "导言及第 1–11 章",
+      "basis": "中文全书 EPUB",
+      "files": [
+        12,
+        61
+      ],
+      "sha256": [
+        "a0e91cf939de9285b094047b82560eba7d2ffd3dd808ff4e57fffaa392d3787d",
+        "400c54a473ed7561b58eccb7aab6f62e782a1a1a89fe2c92206a5f4d8645b53d"
+      ],
+      "useForRatio": true
+    }
+  ]
+}

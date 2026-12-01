@@ -1,0 +1,42 @@
+﻿id,title,url,type,notes
+CN25,中国新闻出版研究院 · 第23次全国国民阅读调查,https://www.chinapublish.cn/tt/202604/t20260422_217641.html,调查发布,用央广与央视转载核对，同一调查
+CNX,央广网 · 第23次调查发布现场,https://china.cnr.cn/gdgg/20260420/t20260420_527592755.shtml,现场报道,核对成人纸电及未成年人合计，非独立抽样
+CN24,中国全民阅读网 · 第22次调查成果发布,https://www.nationalreading.gov.cn/wzzt/2025qmyddh/cgfb/202504/t20250424_892768.html,原始发布,2024 同系列，分年龄，网络与电话混合采集、加权
+USPEW,Pew Research Center · Book Reading 2016,https://assets.pewresearch.org/wp-content/uploads/sites/14/2016/08/PI_2016.09.01_Book-Reading_FINAL.pdf#page=10,原始调查,附表 A，范围为全部或部分读过，含不读者
+USG,Gallup · 2021 Consumption Habits,https://news.gallup.com/poll/388541/americans-reading-fewer-books-past.aspx,独立原始调查,作为美国量级复核；调查年、年龄和方法有别
+USK,Scholastic · Kids & Family Reading Report,https://www.scholastic.com/readingreport/summer.html,出版机构原始调查,暑期样本，频率随年龄变化；不能乘倍数当全年
+GBY,YouGov · 2025 原始交叉表,https://ygo-assets-websites-editorial-emea.yougov.net/documents/Internal_Books_250130.pdf#page=1,原始交叉表,18–24 岁未加权 n=111
+GBN,National Literacy Trust · 2025 Annual Literacy Survey,https://literacytrust.org.uk/research-services/research-reports/children-and-young-peoples-reading-in-2025/,慈善机构原始调查,"5–18 岁回答 114,970 份；校内参与式样本，自由阅读含多种材料"
+JPS,全国学校図書館協議会 · 第71回学校読書調査,https://www.j-sla.or.jp/material/research/dokusyotyousa.html,原始调查,"2026 年样本小学生 3,159、中学生 2,806、高中生 4,096，仅询问 5 月"
+JPN,国立国会图书馆 · 第70回学校読書調査,https://www.kodomo.go.jp/info/child/2026/2026-010,原始系列的国家图书馆摘要,核对前一轮、年龄与非年度口径
+JPC,文化庁 · 令和5年度国語に関する世論調査,https://www.bunka.go.jp/koho_hodo_oshirase/hodohappyo/94111701.html,政府原始发布,16+，普通一个月；排除漫画杂志
+JPM,文部科学省 · 年龄细分复核资料,https://www.mext.go.jp/content/20250121-mxt_chisui02_000039556_9.pdf,官方二次制表,与文化厅为同一底层调查
+JPU,全国大学生活協同組合連合会 · 第61回学生生活実態調査,https://www.univcoop.or.jp/vision/vision_1896.html,原始学生调查,"30 所大学生协、13,277 名本科受访者，回收率 18.0%"
+HK22,香港出版学会 · 香港全民阅读调查 2022,https://hkpps.org/wp-content/uploads/2025/05/2022readingreport.pdf,原始报告,"1,195 电话访问、按年龄加权；留意纸本读者分母"
+HK25,香港出版学会 · 历次调查索引,https://hkpps.org/%E9%A6%99%E6%B8%AF%E5%85%A8%E6%B0%91%E9%96%B1%E8%AE%80%E8%AA%BF%E6%9F%A5/,原始调查索引,可复查跨年份，不据此推断同年龄组趋势
+SG24,National Library Board · 2024 National Reading Habits Study,https://www.nlb.gov.sg/main/about-us/press-room-and-publications/media-releases/2025/-/media/DFD163F34BC24D92BF3EB687D68A063E.ashx#page=2,机构原始报告,青少年面访 898 人；书、广义休闲阅读与分组分母有别
+BR24,Instituto Pró-Livro / MinC · Retratos da Leitura no Brasil,https://snel.org.br/wp/wp-content/uploads/2024/11/ApresentaA7A3o_Retratos_da_Leitura_2024_13-11_SITE.pdf#page=33,共同发布原表,"样本 5,504、5 岁以上；表 33；三个月本数年化"
+BRX,Instituto Pró-Livro · 历次调查与报告入口,https://www.prolivro.org.br/pesquisas-retratos-da-leitura/as-pesquisas-2/,发布方索引,核对 2024 是第 6 版
+AU25,Creative Australia · 2025 National Arts Participation Survey,https://creative.gov.au/research/creative-transformations-results-national-arts-participation-survey,原始发布,"2025 调查，整个艺术参与调查 n=9,065"
+AUX,Australia Reads · 2025 数据复核,https://australiareads.org.au/news/naps-2025/,专题机构复核,同一底层 NAPS 调查，列出媒介及年龄差异
+AUK,Scholastic / Australian Publishers Association · Kids & Family Reading Report,https://www.scholastic.com/content/dam/KFRR/InternationalReports/KFRRAUS.pdf,出版机构原始调查,较早研究；家长与儿童样本，现时解释需谨慎
+EU22,Eurostat · EU-SILC 2022 图书阅读,https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20240809-2,官方统计发布,16+；过去 12 月，含电子及有声，排除学校教材、工作手册和播客
+EUX,Eurostat · Quality of Life / ilc_scp29,https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Living_conditions_in_Europe_-_life_satisfaction_and_quality_of_life,原始系列说明,同系列后发页面将 16–29 岁列为 60.2%，保留首发 60.1% 并标注差异
+FR26,Centre national du livre / Ipsos bva · Les jeunes Français et la lecture 2026,https://centrenationaldulivre.fr/actualites/restitution-des-resultats-2026-de-l-etude-les-jeunes-francais-et-la-lecture-2026,原始报告及问卷入口,"1,500 名 7–19 岁在线调查；同时列学校和休闲口径"
+FR25,Centre national du livre / Ipsos · Les Français et la lecture 2025,https://centrenationaldulivre.fr/donnees-cles/les-francais-et-la-lecture-en-2025,原始调查,"15+，1,000 名电话受访者；独立于 2026 青少年样本"
+FR25T,Centre national du livre / Ipsos · 法国调查原始年龄表,https://centrenationaldulivre.fr/sites/default/files/2025-04/Barom%C3%A8tre%20Les%20Fran%C3%A7ais%20et%20la%20lecture%20Rapport%20complet%202025-04-08.pdf#page=13,原始年龄表,第 13、19 页，15–24 岁纳入漫画，平均 21 本中约有 6 本漫画
+MX26,INEGI · MOLEC 2026 原始报告,https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/molec/MOLEC2026_RR.pdf,官方原始报告,全国 12+；文本类型、读者分母和时间窗各异
+MX25,INEGI · MOLEC 2025 原始发布,https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/molec/molec2025_RR.pdf,官方原始报告,2025 开始扩大为全国 12+；用于同口径年际交叉核对
+KR25,韩国文化体育观光部 · 2025 국민독서실태조사,https://www.mcst.go.kr/site/s_policy/dept/deptView.jsp?pDataCD=0417000000&pSeq=2114,官方原表及数据,成人 19+、小学高年级至高中；含一般图书的纸、电、音
+KRX,韩国文化体育观光部 · 2025 调查发布稿,https://www.mcst.go.kr/site/s_notice/press/pressView.jsp?pSeq=22278,官方摘要,核对 38.5% 成人、94.6% 学生，和原表同源
+KRIND,韩国统计厅 · 2025 社会调查,https://kostat.go.kr/boardDownload.es?bid=219&list_no=439196&seq=3#page=37,独立政府调查,每读者与每成年居民、包含材料不同，避免拿均值直接比
+ES25,Federación de Gremios de Editores · Hábitos de lectura 2025,https://federacioneditores.org/wp-content/uploads/2026/02/habitos-de-lectura-2025.pdf,原始调查,14+；区分休闲与工作/学习，另有购买数据
+ESX,西班牙文化部 · Encuesta de Hábitos y Prácticas Culturales,https://www.cultura.gob.es/eu/actualidad/2025/10/251008-encuesta-habitos-culturales.html,独立官方调查,"理论样本约 16,000、15+；口径和行业调查有别"
+ZA,National Reading Barometer · South Africa National Reading Survey 2023,https://www.readingbarometersa.org/system/files/resourcefiles/FINAL%20National%20Reading%20Survey%202023%20Findings%20Report%202023-06-11.pdf#page=7,原始报告,2022 年末至 2023 年采集，全国 16+，频率和用途分别询问
+ZAX,National Reading Barometer · 数据和研究入口,https://www.readingbarometersa.org/,调查机构入口,同一研究，原报告的方法与数据入口
+JP0,文部科学省 · 幼儿教育纵向调查预备调查,https://www.mext.go.jp/content/20250214-mxt_youji-000039822-2.pdf#page=136,委托研究原表,表 6.42；试点样本，不能推及全国
+US0,Scholastic · Rise of Read Aloud,https://www.scholastic.com/readingreport/rise-of-read-aloud.html,出版机构原始调查,家长自述何时开始共读；与自主阅读分开
+SPEED,Brysbaert · How many words do we read per minute?,https://doi.org/10.1016/j.jml.2019.104047,同行评议综合研究,190 项研究，英语成人默读非虚构 238、虚构 260 词/分钟；属于群体参照
+BILING,GECO-CN · 中英双语眼动语料,https://link.springer.com/article/10.3758/s13428-022-01931-3,同行评议实证,用小说考察中英双语阅读；支持语言熟练度分别处理
+HAN,心理与行为研究 · 中文朗读和默读知觉广度的比较研究,https://psybeh.tjnu.edu.cn/CN/10.12139/j.1672-0628.2026.04.003,同行评议实证,实验的全行条件约 397 字/分钟，任务与实读计时不同
+LOC,Bks · Personal Library,/Bks/,书架目录,持有、状态、完成时间分别处理；从本地匹配版本测量正文

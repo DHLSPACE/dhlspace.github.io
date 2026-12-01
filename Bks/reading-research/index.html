@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a19">
+<title>Reading Research · Bks</title>
+<link rel="stylesheet" href="./assets/site.css">
+<script type="module" src="./assets/app.mjs"></script>
+</head>
+<body data-page="overview" data-root="./">
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast"><div class="wrap mast-inner"><a class="brand" href="./">Bks<span> / </span>Reading Research</a><a class="back" href="./../">返回 Bks</a></div><nav class="wrap nav" aria-label="阅读研究页面"><a href="./" aria-current="page">总览</a><a href="./benchmarks/">各地调查</a><a href="./people/">名人阅读</a><a href="./conversion/">字数换算</a><a href="./planner/">年龄模拟</a><a href="./shelf/">书架与记录</a><a href="./data-center/">数据与方法</a></nav></header>
+<main id="main" class="wrap">
+<header class="intro"><p class="tag">READING RESEARCH</p><h1>用自己的书架，<br>衡量阅读。</h1><p class="lede">从 20 岁出发，比较同龄人的阅读调查、计算一本书的实际长度，再把可用时间换成每年的阅读计划。</p></header>
+<section class="hero-grid"><div class="hero-call"><a class="button primary" href="./planner/">模拟我的阅读计划</a><a class="button" href="./benchmarks/">查看同龄数据</a></div><div id="overview-stats" class="metrics"></div></section>
+<section class="section"><div class="section-head"><h2>从哪开始</h2></div><div class="directory">
+<a href="./benchmarks/"><small>01 / BENCHMARKS</small><strong>各地调查</strong><span>按年龄、地区和统计单位查原始调查，另可展开 0–20 岁情景。</span></a>
+<a href="./people/"><small>02 / READING HABITS</small><strong>名人阅读</strong><span>核对马斯克、巴菲特和盖茨的说法及原始上下文。</span></a>
+<a href="./conversion/"><small>03 / BOOK LENGTH</small><strong>字数换算</strong><span>用书架样本换算中英文，或在浏览器里统计自己的 EPUB。</span></a>
+<a href="./planner/"><small>04 / PLANNER</small><strong>年龄模拟</strong><span>比较学期、假期和不同人生阶段，查看达到目标所需的时间。</span></a>
+<a href="./shelf/"><small>05 / READING LOG</small><strong>书架与记录</strong><span>把读完、在读、回读和课内专业书计入各自的记录。</span></a>
+<a href="./data-center/"><small>06 / DATA</small><strong>数据与方法</strong><span>下载 CSV／JSON，核对数据来源、分母和算法。</span></a></div></section>
+<section class="section"><h2>20 岁现在读多少？</h2><div id="overview-takeaways" class="note-grid"></div>
+<div class="panel section"><h3>大三的三种时间预算</h3><p class="muted">以中文 300 字／分和同一书长估算全年 52 周的标准本数。三个预算都留出 8 周假期。</p><div id="overview-scenarios"></div><a href="./planner/">修改每周时间、书长和英文阅读比例</a></div></section>
+<p id="load-error" role="alert"></p>
+<noscript><p>交互数据需要 JavaScript。<a href="./data/research.json">直接下载研究数据</a>。</p></noscript>
+</main>
+<footer class="foot"><div class="wrap"><a href="./">Bks Reading Research</a><a href="./data-center/">数据与方法</a></div></footer>
+</body>
+</html>

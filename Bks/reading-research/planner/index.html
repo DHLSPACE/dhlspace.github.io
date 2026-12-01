@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a19">
+<title>Reading Planner · Bks</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/app.mjs"></script>
+</head>
+<body data-page="planner" data-root="../">
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast"><div class="wrap mast-inner"><a class="brand" href="../">Bks<span> / </span>Reading Research</a><a class="back" href="../../">返回 Bks</a></div><nav class="wrap nav" aria-label="阅读研究页面"><a href="../">总览</a><a href="../benchmarks/">各地调查</a><a href="../people/">名人阅读</a><a href="../conversion/">字数换算</a><a href="../planner/" aria-current="page">年龄模拟</a><a href="../shelf/">书架与记录</a><a href="../data-center/">数据与方法</a></nav></header>
+<main id="main" class="wrap">
+<header class="intro"><p class="tag">READING PLANNER</p><h1>从 20 岁往后计划</h1><p class="lede">按你的时间、速度和书长计算可以读多少，或反推达到一个目标要每天投入多久。任选一本配对书作为书长，也可以直接输入字数。</p></header>
+<div class="planner-grid"><section class="panel"><h2>计划参数</h2><form id="plan-form"><div class="controls">
+<label>起始年龄<input name="age" type="number" min="6" max="100" value="20" required></label><label>到几岁生日<input name="end" type="number" min="7" max="110" value="30" required></label><label>起始月（今年余下时间或情景）<select name="month"></select></label><label>目标总标准本<input name="goal" type="number" min="0" max="10000" value="120" required></label>
+<label>这段计划里已读的标准本<input name="already" type="number" min="0" max="10000" value="0" step="0.1" required></label><label>学期／工作周天数<input name="days" type="number" min="0" max="7" value="6" required></label><label>这类周每周有效分钟<input name="weekly" type="number" min="0" max="10080" value="210" required></label><label>假期或轻松周占全年几周<input name="breakWeeks" type="number" min="0" max="52" value="8" required></label>
+<label>假期每周阅读分钟<input name="breakMinutes" type="number" min="0" max="10080" value="280" required></label><label>完成率（％）<input name="adherence" type="number" min="0" max="100" value="85" required></label><label>用于英文的阅读时间（％）<input name="english" type="number" min="0" max="100" value="0" required></label><label>中文有效阅读速度（字／分）<input name="zhSpeed" type="number" min="1" max="3000" value="300" required></label><label>英文有效阅读速度（词／分）<input name="enSpeed" type="number" min="1" max="1500" value="130" required></label><label>计划的书长<select name="book"></select></label><label>自定义平均书长（汉字）<input name="customBook" type="number" min="100" max="100000000" value="220000" required></label><label>课内投入（分钟／常规周）<input name="course" type="number" min="0" max="10080" value="0" required></label><label>每册课内阅读需要几小时<input name="courseHours" type="number" min="0.1" max="1000" value="18" step="0.1" required></label></div>
+<details><summary>设置毕业、工作和后续阶段</summary><p>在年龄节点改变课外阅读时间，倍率同时作用于常规周和假期。</p><div class="controls"><label>阶段二起始年龄<input name="phase2" type="number" min="7" max="110" value="22" required></label><label>阶段二时间（当前时间的％）<input name="m2" type="number" min="0" max="300" value="90" required></label><label>阶段三起始年龄<input name="phase3" type="number" min="7" max="110" value="26" required></label><label>阶段三时间（当前时间的％）<input name="m3" type="number" min="0" max="300" value="105" required></label></div></details>
+<div class="actions"><button type="button" data-preset="steady">稳定 12 本区间</button><button type="button" data-preset="busy">课业忙</button><button type="button" data-preset="deep">深读</button><button type="button" id="save-plan">保存到这台设备</button><button type="button" id="export-plan">导出计划 CSV</button></div><p id="plan-status" class="muted" aria-live="polite"></p></form></section>
+<div><section class="panel"><h2>预计结果</h2><div id="plan-summary" aria-live="polite"></div></section><section class="section panel"><h2>选定阅读节奏对比</h2><div id="plan-compare"></div></section></div></div>
+<section class="section"><h2>每个年龄的计划</h2><div id="plan-chart"></div><div class="table-wrap" tabindex="0"><table><thead><tr><th>年龄</th><th>可用年份</th><th>课外小时</th><th>预计标准本</th><th>预计作品数</th><th>累计标准本</th><th>课内小时／等效册</th></tr></thead><tbody id="plan-rows"></tbody></table></div></section>
+<p id="load-error" role="alert"></p>
+<noscript><p>交互数据需要 JavaScript。<a href="../data/research.json">直接下载研究数据</a>。</p></noscript>
+</main>
+<footer class="foot"><div class="wrap"><a href="../">Bks Reading Research</a><a href="../data-center/">数据与方法</a></div></footer>
+</body>
+</html>

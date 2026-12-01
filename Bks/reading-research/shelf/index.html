@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a19">
+<title>Reading Log · Bks</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/app.mjs"></script>
+</head>
+<body data-page="shelf" data-root="../">
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast"><div class="wrap mast-inner"><a class="brand" href="../">Bks<span> / </span>Reading Research</a><a class="back" href="../../">返回 Bks</a></div><nav class="wrap nav" aria-label="阅读研究页面"><a href="../">总览</a><a href="../benchmarks/">各地调查</a><a href="../people/">名人阅读</a><a href="../conversion/">字数换算</a><a href="../planner/">年龄模拟</a><a href="../shelf/" aria-current="page">书架与记录</a><a href="../data-center/">数据与方法</a></nav></header>
+<main id="main" class="wrap">
+<header class="intro"><p class="tag">BKS READING LOG</p><h1>书架与阅读记录</h1><p class="lede">Bks 馆藏用来选书，完成时间由你登记。记录可备份、迁移和导入，不会自动改写 Notion 或 GitHub。</p></header>
+<div id="shelf-stats" class="metrics"></div><section class="section panel"><h2>添加阅读记录</h2><form id="log-form"><div class="controls"><label>Bks 作品<select name="work"></select></label><label>自定义书名<input name="title" maxlength="180"></label><label>日期<input name="date" type="date" required></label><label>类型<select name="type"><option value="extra">课外</option><option value="course">课内专业</option></select></label><label>阅读进度<select name="status"><option value="done">读完</option><option value="progress">在读</option><option value="reread">重读</option></select></label><label>阅读语言<select name="unit"><option value="zh">中文</option><option value="en">英文</option></select></label><label>本次阅读字／词数<input name="count" type="number" min="0" max="100000000"></label><label>本次时间（分钟）<input name="minutes" type="number" min="0" max="10000000"></label></div><button class="primary">保存记录</button></form></section>
+<section class="section"><h2>年度记录</h2><div class="controls"><label>年份<select id="log-year"></select></label></div><div id="log-summary" aria-live="polite"></div><div class="actions"><button id="log-csv">导出记录 CSV</button><button id="log-json">导出备份 JSON</button><button id="log-template">下载 CSV 模板</button><label class="button file-button">导入 CSV／JSON<input id="log-import" type="file" accept=".csv,.json,text/csv,application/json"></label></div><p class="muted" id="log-status" aria-live="polite"></p><div class="table-wrap" tabindex="0"><table><thead><tr><th>日期</th><th>作品</th><th>类型</th><th>进度</th><th>字／词数</th><th>分钟</th><th>操作</th></tr></thead><tbody id="log-rows"></tbody></table></div></section>
+<section class="section"><h2>Bks 馆藏</h2><div id="shelf-categories"></div><p><a href="../../">打开 Bks 检索与编辑</a> · <a href="../data/shelf.csv" download>下载馆藏 CSV</a></p></section>
+<p id="load-error" role="alert"></p>
+<noscript><p>交互数据需要 JavaScript。<a href="../data/research.json">直接下载研究数据</a>。</p></noscript>
+</main>
+<footer class="foot"><div class="wrap"><a href="../">Bks Reading Research</a><a href="../data-center/">数据与方法</a></div></footer>
+</body>
+</html>
