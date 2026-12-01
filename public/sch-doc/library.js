@@ -86,6 +86,10 @@ function applyAppearance(){
 }
 applyAppearance();
 $('#open-palette').onclick=()=>$('#palette').showModal();$('#close-palette').onclick=()=>$('#palette').close();
+$$('[data-palette]').forEach(button => button.addEventListener('click', () => {
+  [appearance.one, appearance.two] = palettes[button.dataset.palette];
+  applyAppearance();
+}));
 [['accent-one','one'],['accent-two','two']].forEach(([id,key])=>$('#'+id).addEventListener('input',e=>{appearance[key]=grayColor(e.target.valueAsNumber);applyAppearance()}));
 [['gradient-angle','angle'],['library-density','density']].forEach(([id,key])=>$('#'+id).addEventListener('change',e=>{appearance[key]=e.target.value;applyAppearance()}));
 $('#use-gradient').onchange=e=>{appearance.gradient=e.target.checked;applyAppearance()};
@@ -133,7 +137,6 @@ render=()=>{workspaceRender();if(!data)return;if(activeTab==='directory')renderD
 
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!data)return;try{
   const d=b.dataset;
-  if(palettes[d.palette]){[appearance.one,appearance.two]=palettes[d.palette];applyAppearance()}
   if(d.directoryFilter){directoryFilter=d.directoryFilter;directoryPage=1;renderDirectory()}
   if(d.layout){directoryLayout=d.layout;remember('directoryLayout',directoryLayout);renderDirectory()}
   if(d.directoryPage){directoryPage=Number(d.directoryPage);renderDirectory();$('#directory-count').scrollIntoView({block:'start'})}
