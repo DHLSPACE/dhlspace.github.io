@@ -1,0 +1,9 @@
+[
+  {"id":"goodbooks","name":"Good Books · Elon Musk","url":"https://www.goodbooks.io/people/elon-musk","license":"用户提供的书目线索；站方聚合","note":"与提交的 66 项原序对应。来源页面包含推荐、提及及社媒记录，单项证据继续核查。"},
+  {"id":"mrb","name":"Most Recommended Books","url":"https://mostrecommendedbooks.com/developers","license":"官方开发者 API 允许使用并要求归因","note":"依据官方 API，只记录书目、人物页及出处链接。人物接口最多返回 100 条单书；系列单独记录。"},
+  {"id":"shelf","name":"Shelf Evidence","url":"https://www.shelfevidence.com/data/","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","note":"来源方公开 CSV。记录保留具体出处与原始证据分类，整编时去掉展示顺序并去重。"},
+  {"id":"greats","name":"From The Greats","url":"https://www.fromthegreats.com/data","license":"CC BY 4.0（汇编）","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","note":"记录保留来源与强度标记，导入时去掉引语和摘要。"},
+  {"id":"github","name":"Awesome Reading Lists · GitHub","url":"https://github.com/eyalev/awesome-reading-lists","fork":"https://github.com/DHLSPACE/awesome-reading-lists","license":"CC0-1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","note":"读取固定提交的巴菲特 Markdown。其书目大多缺少逐本定位，作为索引线索使用。"},
+  {"id":"library","name":"Open Library · Editions","url":"https://openlibrary.org/dev/docs/api/books","license":"书目查核","note":"校验位只证明编号形式。目录标题和作者与书目线索相符时标明目录相符，冲突保留原记录及出处。"},
+  {"id":"firsthand","name":"原始出处与出版目录","url":"https://lexfridman.com/elon-musk-4-transcript/","license":"书目证据链接","note":"出版社、图书馆、本人访谈或发行目录用于个别版本和推荐口径复核。"}
+]

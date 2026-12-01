@@ -1,0 +1,61 @@
+:root {
+  color-scheme: dark;
+  --bks-bg:#000;
+  --bks-surface:#0c0c0c;
+  --bks-raised:#181818;
+  --bks-border:#424242;
+  --bks-fg:#fff;
+  --bks-muted:#bcbcbc;
+  --bks-accent:#f4f4f4;
+  --bks-on-accent:#101010;
+  --bks-strong:#dedede;
+  --bks-chart:#a8a8a8;
+  --bks-error:#ededed;
+}
+:root[data-bks-theme=white] {
+  color-scheme: light;
+  --bks-bg:#fff;
+  --bks-surface:#fff;
+  --bks-raised:#f4f4f4;
+  --bks-border:#b9b9b9;
+  --bks-fg:#111;
+  --bks-muted:#515151;
+  --bks-accent:#202020;
+  --bks-on-accent:#fff;
+  --bks-strong:#303030;
+  --bks-chart:#606060;
+  --bks-error:#1c1c1c;
+}
+:root[data-bks-theme=gradient] {
+  --bks-bg:linear-gradient(165deg,#000 0%,#101010 52%,#212121 100%);
+  --bks-surface:#151515;
+  --bks-raised:#222;
+  --bks-border:#575757;
+}
+html { -webkit-text-size-adjust: 100%; }
+body { min-height:100vh; min-height:100dvh; }
+input:not([type=checkbox]),textarea,select { font-size:16px; }
+input:not([type=checkbox]),select,button,a.button,a.btn,summary { min-height:44px; }
+a.button,a.btn,summary { align-content:center; }
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible {
+  outline:2px solid var(--bks-accent); outline-offset:3px;
+}
+.bks-theme {
+  display:inline-flex; align-items:center; flex-wrap:nowrap; gap:.45rem;
+  color:var(--bks-muted); font-size:.875rem; white-space:nowrap; margin:0;
+}
+.bks-theme select {
+  width:auto; max-width:9rem; padding:.25rem .55rem; border:1px solid var(--bks-border);
+  border-radius:8px; background:var(--bks-surface); color:var(--bks-fg);
+}
+.bks-section-nav {
+  display:flex; gap:.4rem .95rem; overflow-x:auto; scrollbar-width:thin;
+  white-space:nowrap; align-items:center; border-block-end:1px solid var(--bks-border);
+}
+.bks-section-nav a {
+  display:inline-flex; align-items:center; min-height:44px; color:var(--bks-muted); text-decoration:none;
+}
+.bks-section-nav a[aria-current],.bks-section-nav a:hover {color:var(--bks-fg);text-decoration:underline;text-underline-offset:.28em}
+@media(max-width:600px){
+  .bks-theme span {position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+}

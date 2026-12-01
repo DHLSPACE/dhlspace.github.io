@@ -2,15 +2,15 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101a19">
-<title>Reading Benchmarks · Bks</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="../../ui/theme.css"><script src="../../ui/theme.js"></script><title>Reading Benchmarks · Bks</title>
 <link rel="stylesheet" href="../assets/site.css">
 <script type="module" src="../assets/app.mjs"></script>
 </head>
 <body data-page="benchmarks" data-root="../">
 <a class="skip" href="#main">跳到正文</a>
-<header class="mast"><div class="wrap mast-inner"><a class="brand" href="../">Bks<span> / </span>Reading Research</a><a class="back" href="../../">返回 Bks</a></div><nav class="wrap nav" aria-label="阅读研究页面"><a href="../">总览</a><a href="../benchmarks/" aria-current="page">各地调查</a><a href="../people/">名人阅读</a><a href="../conversion/">字数换算</a><a href="../planner/">年龄模拟</a><a href="../shelf/">书架与记录</a><a href="../data-center/">数据与方法</a></nav></header>
+<header class="mast"><div class="wrap mast-inner"><a class="brand" href="../">Bks<span> / </span>Reading Research</a><a class="back" href="../../">返回 Bks</a><label class="bks-theme"><span>主题</span><select aria-label="主题" data-bks-theme-control><option value="black">纯黑</option><option value="white">纯白</option><option value="gradient">灰阶渐变</option><option value="system">随系统</option></select></label></div><nav class="wrap nav" aria-label="阅读研究页面"><a href="../">总览</a><a href="../benchmarks/" aria-current="page">各地调查</a><a href="../people/">名人阅读</a><a href="../conversion/">字数换算</a><a href="../planner/">年龄模拟</a><a href="../shelf/">书架与记录</a><a href="../data-center/">数据与方法</a><a href="../../recommendations/">名人书单</a></nav></header>
 <main id="main" class="wrap">
 <header class="intro"><p class="tag">READING BENCHMARKS</p><h1>20 岁附近的阅读调查</h1><p class="lede">每项数字附调查年份、年龄、分母和口径。年本数、阅读比例、阅读时长与暑期本数各有自己的单位。</p></header>
 <div id="peer-stats" class="note-grid"></div><section class="section"><h2>调查数据</h2><div class="controls"><label>地区<select id="country"></select></label><label>单位<select id="unit"></select></label><label class="checkbox"><input id="peers" type="checkbox">只看覆盖或接近 20 岁的群体</label></div><p id="evidence-summary" class="muted" aria-live="polite"></p><div id="evidence-chart"></div><div class="table-wrap" tabindex="0"><table><thead><tr><th>地区 · 年份</th><th>年龄</th><th>指标</th><th>数值</th><th>分母 · 口径</th><th>出处</th></tr></thead><tbody id="evidence-rows"></tbody></table></div></section>

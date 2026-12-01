@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Recommendation Index · Bks</title>
+<link rel="stylesheet" href="../ui/theme.css">
+<link rel="stylesheet" href="catalog.css">
+<script src="../ui/theme.js"></script>
+<script src="catalog.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到书单</a>
+<header class="mast"><div class="wrap mastline"><a class="logo" href="../">Bks</a><label class="bks-theme"><span>主题</span><select aria-label="主题" data-bks-theme-control><option value="black">纯黑</option><option value="white">纯白</option><option value="gradient">灰阶渐变</option><option value="system">随系统</option></select></label></div>
+<nav class="wrap bks-section-nav" aria-label="书库导航"><a href="../">个人藏书</a><a href="./" aria-current="page">名人书单</a><a href="../reading-research/">阅读研究</a><a href="./sources/">来源与本地资料</a></nav></header>
+<main class="wrap" id="main">
+<header class="intro"><div><p class="kicker">BKS · RECOMMENDATION INDEX</p><h1>名人书单</h1><p class="lede">按中英文书名、作者、人物或 ISBN 搜索。展开条目可以查看推荐出处、译本线索和版本核验。</p></div><div class="stat" id="catalog-stat" aria-live="polite"></div></header>
+<section class="finder" aria-label="搜索与筛选">
+<div class="searchline"><label for="query">搜索</label><input id="query" type="search" placeholder="例如：马斯克、The Hobbit、9780262035613" enterkeyhint="search" autocomplete="off"><button type="button" id="clear">清空</button></div>
+<div class="filterline">
+<label>人物<select id="person"></select></label>
+<label>来源<select id="source"></select></label>
+<label>证据<select id="proof"><option value="">所有证据</option><option value="firsthand">已人工核对原始出处</option><option value="linked">可追溯原链接</option><option value="series">系列级线索</option><option value="lead">聚合线索</option></select></label>
+<label>版本<select id="version"><option value="">所有书目</option><option value="zh">有中文版本线索</option><option value="verified">有已核 ISBN</option><option value="conflict">有 ISBN 冲突</option><option value="bks">Bks 已关联</option></select></label>
+</div>
+<div class="actions shortcuts"><button type="button" id="musk66">马斯克 · 原始 66 条</button><button type="button" id="saved-filter" aria-pressed="false">我的收藏</button><button type="button" id="reset">重置筛选</button></div>
+<details class="collection-tools"><summary>收藏备份</summary><div class="actions"><button type="button" id="save-backup">导出收藏 JSON</button><button type="button" id="open-backup">导入收藏 JSON</button><input id="load-backup" type="file" accept="application/json,.json" hidden><span id="backup-status" class="caption" role="status"></span></div></details>
+</section>
+<div class="resultbar"><p id="result-count" role="status"></p><div class="actions"><button type="button" id="csv">导出当前 CSV</button><button type="button" id="json">导出当前 JSON</button><a class="button" href="./data/musk66-reviewed.csv" download>下载核对后 66 条</a></div></div>
+<p id="save-message" class="sr-only" aria-live="polite"></p>
+<section id="cards" class="cards" aria-label="搜索结果"></section>
+<nav class="pages" aria-label="搜索分页"><button type="button" id="prev">上一页</button><span id="page-count" aria-live="polite"></span><button type="button" id="next">下一页</button></nav>
+<noscript><p>检索需要启用 JavaScript。<a href="./data/musk66-reviewed.csv" download>下载 66 条 CSV</a>。</p></noscript>
+</main>
+<footer class="wrap foot"><a href="./sources/">核对来源、许可与 GitHub</a><span>收藏保存在当前设备</span></footer>
+</body>
+</html>

@@ -125,7 +125,9 @@ function people(data) {
       element('p',{className:'quantity'},p.quantity),element('p',{},p.detail),
       element('p',{className:'muted'},p.year),
       element('ul',{},p.links.map(([label,url])=>element('li',{},link(label,url)))),
-      p.bks ? link('Bks 相关作品','../../?q='+encodeURIComponent(p.bks)) : null)));
+      p.bks ? link('Bks 相关作品','../../?q='+encodeURIComponent(p.bks)) : null,
+      ['Elon Musk','Warren Buffett','Bill Gates','Charlie Munger','Barack Obama','Patrick Collison'].includes(p.en) ?
+        element('p',{},link('查看相关书单','../../recommendations/?person='+encodeURIComponent(p.en))) : null)));
     if (!list.length) $('people-list').append(element('p',{className:'muted'},'此筛选下没有匹配记录。'));
   }
   for (const id of ['person-field','person-kind']) $(id).addEventListener('change',update);

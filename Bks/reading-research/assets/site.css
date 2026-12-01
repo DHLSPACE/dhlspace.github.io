@@ -1,26 +1,25 @@
 :root {
-  color-scheme: dark;
-  --bg:#101a19; --surface:#182523; --raised:#20332e; --text:#ecf1e8;
-  --muted:#aebeb5; --line:#354944; --mint:#b8e2ac; --gold:#e4bd84; --error:#ffc6ba;
+  --bg:var(--bks-bg); --surface:var(--bks-surface); --raised:var(--bks-raised); --text:var(--bks-fg);
+  --muted:var(--bks-muted); --line:var(--bks-border); --mint:var(--bks-accent); --gold:var(--bks-strong); --error:var(--bks-error);
   font: 16px/1.57 "Aptos","Microsoft YaHei","PingFang SC",sans-serif;
 }
 * {box-sizing:border-box}
 body {margin:0;background:var(--bg);color:var(--text);min-height:100vh}
 a {color:var(--mint);text-underline-offset:.2em}
-a:hover {color:#f7ffe8}
+a:hover {color:var(--bks-fg)}
 :focus-visible {outline:2px solid var(--gold);outline-offset:4px}
 button,input,select,textarea {font:inherit;color:inherit;max-width:100%;min-width:0}
 button,.button {display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.55rem .9rem;background:var(--raised);border:1px solid var(--line);border-radius:.45rem;color:var(--text);text-decoration:none;cursor:pointer}
 button:hover,.button:hover {border-color:var(--mint)}
-.primary {background:var(--mint);color:#112118;border-color:var(--mint);font-weight:700}
-.primary:hover {background:#d0f2c7;color:#112118}
-input:not([type=checkbox]),select,textarea {width:100%;padding:.5rem .65rem;border:1px solid var(--line);border-radius:.4rem;background:#111e1a}
+.primary {background:var(--mint);color:var(--bks-on-accent);border-color:var(--mint);font-weight:700}
+.primary:hover {background:var(--bks-strong);color:var(--bks-on-accent)}
+input:not([type=checkbox]),select,textarea {width:100%;padding:.5rem .65rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bks-surface)}
 input[type=checkbox] {width:1.1rem;height:1.1rem;accent-color:var(--mint)}
 input[type=file] {margin-top:.25rem}
 label {display:grid;gap:.35rem;color:var(--muted);font-size:.93rem}
 .checkbox {display:flex;align-items:center;gap:.5rem;padding-block:.4rem}
 .wrap {width:min(1180px,100% - 3rem);margin-inline:auto}
-.mast {border-bottom:1px solid var(--line);background:#121f1c}
+.mast {border-bottom:1px solid var(--line);background:var(--bks-surface)}
 .mast-inner {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.1rem .7rem}
 .brand {text-decoration:none;color:var(--text);font-size:1.15rem;font-weight:750}
 .brand span {color:var(--gold);font-weight:400}
@@ -68,7 +67,7 @@ tbody tr:last-child td {border-bottom:0}
 .bar-row {display:grid;grid-template-columns:minmax(5rem,14rem) minmax(0,1fr) minmax(3rem,5.25rem);gap:.7rem;align-items:center}
 .bar-row span:last-child {text-align:right;font-variant-numeric:tabular-nums}
 .track {height:.75rem;border-radius:.2rem;background:var(--raised);overflow:hidden}
-.fill {height:100%;width:var(--size);border-radius:.2rem;background:#83ba96}
+.fill {height:100%;width:var(--size);border-radius:.2rem;background:var(--bks-chart)}
 .fill.goal {background:var(--gold)}
 .definitions {display:grid;grid-template-columns:minmax(7.5rem,1fr) minmax(0,1.15fr);gap:.65rem;margin:0 0 .8rem}
 .definitions dt {color:var(--muted)}
@@ -89,3 +88,17 @@ tbody tr:last-child td {border-bottom:0}
   .metrics,.note-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.directory{grid-template-columns:1fr}
   .panel,.metric,.note{padding:.75rem}.bar-row{grid-template-columns:minmax(4.5rem,7.5rem) minmax(0,1fr) 3.8rem;gap:.4rem;font-size:.86rem}
 }
+
+body {min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
+.wrap {margin-left:auto;margin-right:auto;max-width:calc(100% - max(1.4rem,env(safe-area-inset-left) + env(safe-area-inset-right)))}
+.mast {padding-top:env(safe-area-inset-top)}
+.mast-inner {flex-wrap:wrap}
+.mast-inner .back {margin-inline-start:auto}
+input:not([type=checkbox]),select,textarea {font-size:16px}
+@media(max-width:600px){
+  .nav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
+  .nav a{min-height:44px}
+  .mast-inner{gap:.6rem}
+  .planner-grid .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:350px){.planner-grid .controls{grid-template-columns:1fr}}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Recommendation Sources · Bks</title>
+<link rel="stylesheet" href="../../ui/theme.css">
+<link rel="stylesheet" href="../catalog.css">
+<script src="../../ui/theme.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap mastline"><a class="logo" href="../../">Bks</a><label class="bks-theme"><span>主题</span><select aria-label="主题" data-bks-theme-control><option value="black">纯黑</option><option value="white">纯白</option><option value="gradient">灰阶渐变</option><option value="system">随系统</option></select></label></div>
+<nav class="wrap bks-section-nav" aria-label="书库导航"><a href="../../">个人藏书</a><a href="../">名人书单</a><a href="../../reading-research/">阅读研究</a><a href="./" aria-current="page">来源与本地资料</a></nav></header>
+<main class="wrap">
+<header class="intro"><div><p class="kicker">BKS · PROVENANCE</p><h1>书单出处</h1><p class="lede">每条人物与作品的关联可以带多个出处，同一源头的转述只是一条证据链。</p></div></header>
+<div class="sources-copy">
+<h2>来源与版本</h2>
+<ul>
+<li>Good Books 的马斯克人物页对应原始 66 条。站方表示其中包含建议、提及和社媒发言。中英文原始字段按用户提供版本留档，列表未核字段保留状态。<a href="https://www.goodbooks.io/people/elon-musk">Good Books 人物页</a></li>
+<li>Most Recommended Books 的公开 API 提供人物页和出处链接。马斯克页面展示会包含系列下的书，接口把系列和单书分别返回。每个人物接口最多 100 条单书，当前仅使用文档公开支持的接口。<a href="https://mostrecommendedbooks.com/developers">开发者说明</a> · <a href="https://mostrecommendedbooks.com/people/elon-musk-recommended-books">马斯克人物页</a></li>
+<li>Shelf Evidence 的开放 CSV 保留其证据类型、原出处和日期。From The Greats 保留其强度标签和出处。两者采用 CC BY 4.0 汇编许可。Bks 将书目标准化、去重并新增中文版核对，仅展示元数据及出处。<a href="https://www.shelfevidence.com/data/">Shelf Evidence</a> · <a href="https://www.fromthegreats.com/data">From The Greats</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+<li>GitHub 的 Awesome Reading Lists 使用 CC0。取固定版本的巴菲特清单作为线索，并标记其股东信入口没有逐本定位。<a href="https://github.com/eyalev/awesome-reading-lists/tree/46fca2f020a993b539789befb712168e4dd1eaa5">上游版本</a> · <a href="https://github.com/DHLSPACE/awesome-reading-lists">DHLSPACE Fork</a></li>
+<li>ISBN 代表特定出版物、语种和版次。通过数学校验的号码仍可能对应别的书。「目录相符」表示自动比对 Open Library 标题与作者，「出处已核」表示已人工查看出版或图书馆等版本条目。「缺代表书号」也可能是书目尚待查。<a href="https://openlibrary.org/dev/docs/api/books">Open Library 目录</a></li>
+</ul>
+<h2>GitHub 安全与可信度审核</h2>
+<p>当前读取固定版本的 CC0 Markdown 与许可证，转换过程只做文本读取。提交记录、来源粒度、脚本和许可的实际检查范围写入审查记录。</p>
+<p><a href="./github-audit.md">查看候选仓库审查</a> · <a href="https://github.com/DHLSPACE/booklist">Booklist GitHub Fork</a></p>
+<h2>导出与本地使用</h2>
+<p>在书单页导出当前筛选或收藏。全量 JSON 包含版本状态和出处。Windows 本地库另有可双击的离线 HTML、书目数据、原始来源和 Markdown 笔记。</p>
+<div class="actions"><a class="button" href="../data/catalog.json" download>全量 JSON</a><a class="button" href="../data/musk66-reviewed.csv" download>核对后 66 条 CSV</a><a class="button" href="../data/musk66.tsv" download>原始录入表</a></div>
+</div></main>
+<footer class="wrap foot"><a href="../">返回名人书单</a><a href="../../">返回 Bks</a></footer>
+</body>
+</html>
