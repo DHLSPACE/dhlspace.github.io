@@ -3,47 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a090d">
+  <meta name="theme-color" content="#08070a">
   <meta name="description" content="162383.xyz">
   <title>162383.xyz</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/site-assets/site.css">
-  <script type="module" src="/site-assets/particle.js"></script>
+  <link rel="stylesheet" href="/site-assets/site.css?v=2">
+  <script type="module" src="/site-assets/particle.js?v=2"></script>
 </head>
 <body class="station-home">
-  <header class="station-header">
-    <a class="station-brand" href="/" aria-label="162383.xyz 首页" aria-current="page"><span aria-hidden="true"></span>162383.xyz</a>
-    <nav class="station-nav" aria-label="站点导航">
-      <a href="/projects/">projects</a>
-      <a href="/about/">about</a>
-      <a href="/links/">links</a>
-    </nav>
-  </header>
-
-  <main class="station-main">
-    <section class="station-hero" aria-labelledby="station-title">
-      <div class="station-intro">
-        <h1 id="station-title">162383<span>.xyz</span></h1>
-        <nav class="station-routes" aria-label="子站">
-          <a href="/si/"><span aria-hidden="true">/</span>si</a>
-          <a href="/bks/"><span aria-hidden="true">/</span>bks</a>
-          <a href="/shelf/"><span aria-hidden="true">/</span>shelf</a>
-          <a href="/sc/"><span aria-hidden="true">/</span>sc</a>
-          <a href="/sch-doc/"><span aria-hidden="true">/</span>sch-doc</a>
-        </nav>
-      </div>
-
-      <figure class="particle-field" id="particle-field" aria-label="大理石雕像粒子">
-        <div class="particle-grid" aria-hidden="true"></div>
-        <div class="particle-lasers" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="particle-cross" aria-hidden="true"></div>
+  <main>
+    <section class="station-hero" aria-label="粒子雕像">
+      <figure class="particle-field" id="particle-field">
+        <div class="particle-lasers" aria-hidden="true">
+          <div class="particle-laser"><i></i></div>
+          <div class="particle-laser"><i></i></div>
+          <div class="particle-laser"><i></i></div>
+        </div>
         <canvas id="particles" aria-label="移动鼠标或拖动可旋转雕像并推开粒子" role="img"></canvas>
         <p id="particle-status" class="particle-status" role="status" hidden></p>
-        <figcaption class="particle-controls">
-          <span id="particle-count" aria-hidden="true"></span>
-          <button type="button" id="particle-motion" aria-pressed="false" hidden>暂停动态</button>
-        </figcaption>
       </figure>
+      <a class="station-scroll" href="#directory" aria-label="向下查看目录"><span aria-hidden="true"></span></a>
+    </section>
+
+    <section class="station-directory" id="directory" aria-labelledby="directory-title">
+      <h1 id="directory-title">目录</h1>
+      <nav class="station-routes" aria-label="子站">
+        <a href="/si/"><span aria-hidden="true">/</span>si</a>
+        <a href="/bks/"><span aria-hidden="true">/</span>bks</a>
+        <a href="/shelf/"><span aria-hidden="true">/</span>shelf</a>
+        <a href="/sc/"><span aria-hidden="true">/</span>sc</a>
+        <a href="/sch-doc/"><span aria-hidden="true">/</span>sch-doc</a>
+        <a href="/business/"><span aria-hidden="true">/</span>business</a>
+      </nav>
+      <div class="station-directory-foot">
+        <nav class="station-nav" aria-label="站点导航">
+          <a href="/projects/">projects</a>
+          <a href="/about/">about</a>
+          <a href="/links/">links</a>
+        </nav>
+        <button type="button" id="particle-motion" aria-label="首页动效" aria-pressed="true" hidden>暂停动态</button>
+      </div>
     </section>
   </main>
 </body>

@@ -51,29 +51,43 @@ $('#directory-reset').onclick=()=>{$('#directory-search').value=$('#directory-re
 $('#show-favorites').onclick=()=>{directoryFilter='favorites';directoryPage=1;renderDirectory()};
 
 // Accent controls use CSS variables; neutral surfaces remain readable in both modes.
+const paletteLabels = { graphite: '石墨灰', ash: '烟灰', silver: '银灰' };
+const palettes = { graphite: ['#4c4c4c', '#666666'], ash: ['#686868', '#858585'], silver: ['#8c8c8c', '#a9a9a9'] };
+const defaultPalette = 'ash';
+
+function grayLevel(hex, fallback) {
+  const color = /^#[0-9a-f]{6}$/i.test(hex || '') ? hex : fallback;
+  const [r, g, b] = color.slice(1).match(/../g).map(value => parseInt(value, 16));
+  return Math.min(176, Math.max(48, Math.round(.2126 * r + .7152 * g + .0722 * b)));
+}
+function grayColor(value) {
+  return '#' + value.toString(16).padStart(2, '0').repeat(3);
+}
 document.querySelector('header').insertAdjacentHTML('beforeend','<button id="open-palette">◐ 配色</button>');
-document.body.insertAdjacentHTML('beforeend',`<dialog id="palette"><div class="section-head"><div><span class="eyebrow">MAKE IT YOURS</span><h2>配色与质感</h2></div><button id="close-palette" aria-label="关闭配色窗口">×</button></div><p class="hint">保留深浅模式，自由搭配主题色。选择会在此浏览器记忆。</p><div class="palette-presets">${[['forest','森林绿'],['ocean','海盐蓝'],['violet','暮光紫'],['rose','玫瑰粉'],['amber','暖琥珀'],['slate','石墨灰']].map(([id,name])=>`<button data-palette="${id}" class="palette-${id}"><i></i>${name}</button>`).join('')}</div><div class="form-row"><label>主题色<input id="accent-one" type="color" aria-label="主题色"></label><label>渐变终点<input id="accent-two" type="color" aria-label="渐变终点"></label></div><label class="check-label"><input id="use-gradient" type="checkbox"> 启用渐变背景</label><label>渐变方向<select id="gradient-angle"><option value="120">左上 → 右下</option><option value="90">左 → 右</option><option value="180">上 → 下</option></select></label><label>显示密度<select id="library-density"><option value="comfortable">舒展</option><option value="compact">紧凑</option></select></label><div class="palette-preview"><b>每一份准备，都有自己的颜色。</b><p>页面预览 · 院校 / 通知 / 资料</p></div><button id="reset-palette">恢复默认配色</button></dialog>`);
-const defaultPalette = document.documentElement.dataset.stationRoute === 'sch-doc' ? 'violet' : 'forest';
-const palettes={forest:['#25876b','#5299ab'],ocean:['#3879cf','#31aaa8'],violet:['#8264d4','#ca7fba'],rose:['#c65183','#d89961'],amber:['#b57b26','#bf604a'],slate:['#66758b','#8b90b2']};
+document.body.insertAdjacentHTML('beforeend',`<dialog id="palette"><div class="section-head"><div><span class="eyebrow">MAKE IT YOURS</span><h2>配色与质感</h2></div><button id="close-palette" aria-label="关闭配色窗口">×</button></div><p class="hint">保留深浅模式，可调整灰阶对比。选择会在此浏览器记忆。</p><div class="palette-presets">${Object.entries(paletteLabels).map(([id,name])=>`<button data-palette="${id}" class="palette-${id}"><i></i>${name}</button>`).join('')}</div><div class="form-row"><label>主题灰度<input id="accent-one" type="range" min="48" max="176" step="1"></label><label>渐变终点灰度<input id="accent-two" type="range" min="48" max="176" step="1"></label></div><label class="check-label"><input id="use-gradient" type="checkbox"> 启用渐变背景</label><label>渐变方向<select id="gradient-angle"><option value="120">左上 → 右下</option><option value="90">左 → 右</option><option value="180">上 → 下</option></select></label><label>显示密度<select id="library-density"><option value="comfortable">舒展</option><option value="compact">紧凑</option></select></label><div class="palette-preview"><b>每一份准备，都有自己的颜色。</b><p>页面预览 · 院校 / 通知 / 资料</p></div><button id="reset-palette">恢复默认配色</button></dialog>`);
+
 let appearance;try{appearance=JSON.parse(pref('appearance','{}'))}catch{appearance={}}
 if(!appearance||typeof appearance!=='object')appearance={};
 function applyAppearance(){
   const root=document.documentElement;
-  const one=/^#[0-9a-f]{6}$/i.test(appearance.one||'')?appearance.one:palettes[defaultPalette][0];
-  const two=/^#[0-9a-f]{6}$/i.test(appearance.two||'')?appearance.two:palettes[defaultPalette][1];
+  const oneLevel = grayLevel(appearance.one, palettes[defaultPalette][0]);
+  const one = grayColor(oneLevel);
+  const twoLevel = grayLevel(appearance.two, palettes[defaultPalette][1]);
+  const two = grayColor(twoLevel);
   const rgb=one.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
   root.style.setProperty('--accent',one);root.style.setProperty('--accent-end',two);
-  root.style.setProperty('--accent-text',rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722>.179?'#101319':'#ffffff');
+  root.style.setProperty('--accent-text',rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722>.179?'#131313':'#ffffff');
   root.style.setProperty('--gradient-angle',(['90','120','180'].includes(String(appearance.angle))?appearance.angle:120)+'deg');
   root.dataset.gradient=appearance.gradient===false?'off':'on';root.dataset.density=appearance.density==='compact'?'compact':'comfortable';
-  $('#accent-one').value=one;$('#accent-two').value=two;$('#use-gradient').checked=root.dataset.gradient==='on';$('#accent-two').disabled=!$('#use-gradient').checked;
+  $('#accent-one').value=oneLevel;$('#accent-two').value=twoLevel;$('#use-gradient').checked=root.dataset.gradient==='on';$('#accent-two').disabled=!$('#use-gradient').checked;
   $('#gradient-angle').value=String(appearance.angle||120);$('#library-density').value=root.dataset.density;
   remember('appearance',JSON.stringify(appearance));
   $$('[data-palette]').forEach(b=>b.setAttribute('aria-pressed',String(palettes[b.dataset.palette][0]===one&&palettes[b.dataset.palette][1]===two)));
 }
 applyAppearance();
 $('#open-palette').onclick=()=>$('#palette').showModal();$('#close-palette').onclick=()=>$('#palette').close();
-[['accent-one','one'],['accent-two','two'],['gradient-angle','angle'],['library-density','density']].forEach(([id,key])=>$('#'+id).addEventListener(id.startsWith('accent')?'input':'change',e=>{appearance[key]=e.target.value;applyAppearance()}));
+[['accent-one','one'],['accent-two','two']].forEach(([id,key])=>$('#'+id).addEventListener('input',e=>{appearance[key]=grayColor(e.target.valueAsNumber);applyAppearance()}));
+[['gradient-angle','angle'],['library-density','density']].forEach(([id,key])=>$('#'+id).addEventListener('change',e=>{appearance[key]=e.target.value;applyAppearance()}));
 $('#use-gradient').onchange=e=>{appearance.gradient=e.target.checked;applyAppearance()};
 $('#reset-palette').onclick=()=>{appearance={};applyAppearance()};
 
@@ -119,7 +133,7 @@ render=()=>{workspaceRender();if(!data)return;if(activeTab==='directory')renderD
 
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!data)return;try{
   const d=b.dataset;
-  if(d.palette){[appearance.one,appearance.two]=palettes[d.palette];applyAppearance()}
+  if(palettes[d.palette]){[appearance.one,appearance.two]=palettes[d.palette];applyAppearance()}
   if(d.directoryFilter){directoryFilter=d.directoryFilter;directoryPage=1;renderDirectory()}
   if(d.layout){directoryLayout=d.layout;remember('directoryLayout',directoryLayout);renderDirectory()}
   if(d.directoryPage){directoryPage=Number(d.directoryPage);renderDirectory();$('#directory-count').scrollIntoView({block:'start'})}

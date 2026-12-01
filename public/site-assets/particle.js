@@ -1,4 +1,5 @@
 const field = document.querySelector('#particle-field');
+const hero = field.closest('.station-hero');
 const canvas = document.querySelector('#particles');
 const motionButton = document.querySelector('#particle-motion');
 const status = document.querySelector('#particle-status');
@@ -20,7 +21,7 @@ let paused = preference.matches;
 const shadeCount = 32;
 const shades = Array.from({ length: shadeCount }, (_, shade) => {
   const t = shade / (shadeCount - 1);
-  return `rgba(${Math.round(174 + 80 * t)},${Math.round(136 + 111 * t)},255,${.055 + .93 * t})`;
+  return `rgba(${Math.round(187 + 65 * t)},${Math.round(158 + 90 * t)},255,${.07 + .91 * t})`;
 });
 
 function bump(x, y, cx, cy, rx, ry) {
@@ -46,7 +47,7 @@ function decode(buffer) {
       x: x - 168,
       y: y - 236,
       z: curve * (26 + head * 38) + relief - shoulders - 28 + light * 6,
-      size: .49 + light * .49,
+      size: .62 + light * .58,
       dx: 0, dy: 0, vx: 0, vy: 0,
     });
   }
@@ -59,8 +60,8 @@ function paint(dt = 0) {
 
   const cy = Math.cos(yaw), sy = Math.sin(yaw);
   const cx = Math.cos(pitch), sx = Math.sin(pitch);
-  const centerX = width * .51, centerY = height * .467;
-  const radius = Math.min(width * .235, 123);
+  const centerX = width * .5, centerY = height * .54;
+  const radius = Math.min(width * .22, 130);
   const radiusSquared = radius * radius;
   const damping = Math.pow(.86, dt);
 
@@ -93,7 +94,7 @@ function paint(dt = 0) {
         p.dy += p.vy * dt;
       }
 
-      const size = p.size * Math.min(1.38, scale) * perspective;
+      const size = p.size * Math.min(1.75, scale) * perspective;
       context.fillRect(px + p.dx - size / 2, py + p.dy - size / 2, size, size);
     }
   }
@@ -133,7 +134,7 @@ function resize() {
   const box = canvas.getBoundingClientRect();
   width = box.width;
   height = box.height;
-  scale = Math.max(.1, Math.min(width * .91 / 336, height * .82 / 390));
+  scale = Math.max(.1, Math.min(width * .93 / 336, height * .83 / 408));
   const pixelRatio = Math.min(devicePixelRatio || 1, 2);
   canvas.width = Math.round(width * pixelRatio);
   canvas.height = Math.round(height * pixelRatio);
@@ -156,8 +157,9 @@ function release() {
 }
 
 function updateMotion() {
+  hero.dataset.motion = paused ? 'paused' : 'running';
   motionButton.textContent = paused ? '启用动态' : '暂停动态';
-  motionButton.setAttribute('aria-pressed', String(paused));
+  motionButton.setAttribute('aria-pressed', String(!paused));
   if (paused) {
     pointer.active = false;
     reset();
@@ -166,14 +168,11 @@ function updateMotion() {
 
 async function start() {
   if (!context) throw new Error('Canvas unavailable');
-  const response = await fetch(new URL('./marble.bin', import.meta.url));
+  const response = await fetch(new URL('./marble.bin?v=2', import.meta.url));
   if (!response.ok) throw new Error('Marble samples unavailable');
   const buffer = await response.arrayBuffer();
   points = decode(buffer);
 
-  document.querySelector('#particle-count').textContent = new Intl.NumberFormat().format(buffer.byteLength / 5) + ' PTS';
-  motionButton.hidden = false;
-  updateMotion();
   new ResizeObserver(resize).observe(field);
 
   canvas.addEventListener('pointermove', (event) => {
@@ -196,15 +195,25 @@ async function start() {
       reset();
     }
   });
-  motionButton.addEventListener('click', () => {
-    paused = !paused;
-    updateMotion();
-  });
-  preference.addEventListener('change', (event) => {
-    paused = event.matches;
-    updateMotion();
-  });
 }
+
+motionButton.hidden = false;
+updateMotion();
+motionButton.addEventListener('click', () => {
+  paused = !paused;
+  updateMotion();
+});
+preference.addEventListener('change', (event) => {
+  paused = event.matches;
+  updateMotion();
+});
+new IntersectionObserver(([entry]) => {
+  hero.toggleAttribute('data-visible', entry.isIntersecting);
+  if (!entry.isIntersecting) {
+    pointer.active = false;
+    reset();
+  }
+}).observe(hero);
 
 start().catch(() => {
   status.hidden = false;

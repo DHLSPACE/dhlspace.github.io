@@ -1,6 +1,6 @@
 (() => {
   const key = 'bks-theme-v1';
-  const colors = { black: '#0a090c', white: '#ffffff', gray: '#26252a', gradient: '#101010' };
+  const colors = { black: '#090909', white: '#ffffff', gray: '#262626', gradient: '#101010' };
   const choices = [...Object.keys(colors), 'system'];
   const system = window.matchMedia('(prefers-color-scheme: light)');
   let mode = 'black';

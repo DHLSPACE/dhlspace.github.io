@@ -10,7 +10,7 @@ function limits() {
 
 function update() {
   const bottom = limits();
-  const longPage = bottom > Math.max(320, viewport.clientHeight * .6);
+  const longPage = bottom > Math.max(480, viewport.clientHeight * 1.25);
   for (const button of [topControl, bottomControl]) button.hidden = !longPage;
   topControl.setAttribute('aria-disabled', String(viewport.scrollTop <= 4));
   bottomControl.setAttribute('aria-disabled', String(viewport.scrollTop >= bottom - 4));
