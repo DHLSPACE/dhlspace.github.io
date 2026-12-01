@@ -25,7 +25,8 @@ DOCK = """<div class="station-dock" role="group" aria-label="页面快捷操作"
 <script type="module" src="/site-assets/dock.js?v=2"></script>
 """
 
-THEME = """<link rel="stylesheet" href="/site-assets/site.css?v=2">
+THEME = """<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="/site-assets/site.css?v=3">
 <link rel="stylesheet" href="/site-assets/subsites.css?v=2">
 """
 
@@ -33,6 +34,7 @@ THEME = """<link rel="stylesheet" href="/site-assets/site.css?v=2">
 def add_station_style(page, route):
     html = page.read_text(encoding="utf-8")
     html = re.sub(r"<html\b", f'<html data-station-route="{route}"', html, count=1, flags=re.I)
+    html = re.sub(r"""<link\b[^>]*\brel=["'](?:shortcut\s+)?icon["'][^>]*>\s*""", "", html, flags=re.I)
     html = re.sub(r"</head\s*>", THEME + "</head>", html, count=1, flags=re.I)
     if page.relative_to(OUT).as_posix() in JUMP_PAGES:
         close = html.lower().rfind("</body>")
@@ -94,6 +96,7 @@ def build():
     for filename in ("index.html", "CNAME", ".nojekyll"):
         shutil.copy2(ROOT / filename, OUT / filename)
     shutil.copy2(PUBLIC / "favicon.svg", OUT / "favicon.svg")
+    shutil.copy2(PUBLIC / "favicon.png", OUT / "favicon.png")
 
     for route in PRESERVED:
         shutil.copytree(ROOT / route, OUT / route)

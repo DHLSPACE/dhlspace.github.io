@@ -128,10 +128,15 @@
   padding-block: clamp(3.5rem, 9vw, 7.5rem);
 }
 .station-directory h1 {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
   margin: 0 0 1.5rem;
   font-size: clamp(1.45rem, 3vw, 2rem);
   font-weight: 600;
 }
+.station-logo { display: block; flex: none; object-fit: contain; }
+.station-directory .station-logo { width: clamp(54px, 6vw, 72px); height: auto; }
 .station-routes {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -187,7 +192,6 @@
   font-size: .9rem;
 }
 .station-brand { display: flex; align-items: center; gap: .6rem; white-space: nowrap; font-weight: 650; }
-.station-brand span { width: .62rem; height: .62rem; border: 1px solid currentColor; rotate: 45deg; }
 .station-nav { display: flex; flex-wrap: wrap; column-gap: clamp(.85rem, 3vw, 2.5rem); }
 .station-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--station-dim); }
 .station-nav a:hover, .station-nav a[aria-current="page"] { color: var(--station-text); text-decoration: underline; text-underline-offset: .28em; }
@@ -250,5 +254,9 @@
   .station-nav { column-gap: .65rem; }
   .station-routes { column-gap: 1.25rem; }
   .station-dock { gap: 0; flex-direction: row; }
+}
+@media (max-width: 355px) {
+  .station-brand .station-logo { width: 30px; height: auto; }
+  .station-brand { gap: .35rem; }
 }
 @media print { .station-dock { display: none; } }
