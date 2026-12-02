@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>开源学习工具</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, "Microsoft YaHei", sans-serif; background: #111311; color: #f1f3ed; }
+    body { margin: 0; }
+    main { width: min(70rem, calc(100% - 3rem)); margin: 0 auto; padding: clamp(2.5rem, 7vw, 5.5rem) 0; }
+    h1 { margin: 0 0 2rem; font-size: clamp(2rem, 6vw, 3.75rem); line-height: 1.1; letter-spacing: -.04em; }
+    .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1rem; }
+    article { display: flex; flex-direction: column; padding: 1.35rem 1.5rem; background: #191d19; border: 1px solid #343d32; border-radius: .85rem; }
+    h2 { margin: .25rem 0 .4rem; font-size: 1.22rem; }
+    .group { font-size: .81rem; color: #b3c5ad; }
+    p { margin: 0 0 1.15rem; color: #c6cec2; line-height: 1.65; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem; margin-top: auto; }
+    a { color: #d5edb8; text-underline-offset: .2em; }
+    .open { background: #d5edb8; color: #17210e; font-weight: 650; padding: .45rem .75rem; border-radius: .45rem; text-decoration: none; }
+    a:focus-visible { outline: 2px solid #e3f6cf; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>开源学习工具</h1>
+    <div class="tools">
+      <article>
+        <span class="group">学习效率</span>
+        <h2>Pomodoro Focus Timer</h2>
+        <p>用专注、短休息和长休息安排学习时段，查看本浏览器里的专注记录。</p>
+        <nav aria-label="番茄钟"><a class="open" href="/pomodoro-timer/">开始专注</a><a href="https://github.com/DHLSPACE/pomodoro-timer">GitHub</a></nav>
+      </article>
+      <article>
+        <span class="group">Shelf · Translate</span>
+        <h2>Foliate 网页阅读器</h2>
+        <p>打开本机 EPUB，试读章节并检查目录、中文文字和分页表现。</p>
+        <nav aria-label="Foliate"><a class="open" href="/foliate-js/reader.html">打开电子书</a><a href="https://github.com/DHLSPACE/foliate-js">GitHub</a></nav>
+      </article>
+      <article>
+        <span class="group">SC</span>
+        <h2>Citation.js</h2>
+        <p>在 BibTeX、RIS、CSL-JSON 和 APA 之间整理参考文献。</p>
+        <nav aria-label="Citation.js"><a class="open" href="/citation-js/">转换引文</a><a href="https://github.com/DHLSPACE/citation-js">GitHub</a></nav>
+      </article>
+      <article>
+        <span class="group">Sch-Doc</span>
+        <h2>Markmap</h2>
+        <p>把复习提纲或 Markdown 笔记变成可缩放的思维导图。</p>
+        <nav aria-label="Markmap"><a class="open" href="/markmap/">生成导图</a><a href="https://github.com/DHLSPACE/markmap">GitHub</a></nav>
+      </article>
+      <article>
+        <span class="group">化工任务书</span>
+        <h2>draw.io</h2>
+        <p>画工艺流程草图、设备关系图和示意图，将编辑结果保存为 .drawio 文件。</p>
+        <nav aria-label="draw.io"><a class="open" href="/drawio/?offline=1&amp;lang=zh">打开绘图</a><a href="https://github.com/DHLSPACE/drawio">GitHub</a></nav>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
