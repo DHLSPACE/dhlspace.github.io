@@ -13,8 +13,8 @@ OUT = ROOT / "_site"
 PRESERVED = ("html-2d-svg-subagent", "date-invite")
 
 JUMP_PAGES = {
-    "bks/index.html", "bks/Energy/index.html", "bks/reading-research/index.html",
-    "bks/recommendations/index.html", "shelf/index.html", "si/index.html",
+    "shelf/bks/index.html", "shelf/bks/Energy/index.html", "shelf/bks/reading-research/index.html",
+    "shelf/bks/recommendations/index.html", "shelf/knowledge/index.html", "shelf/fl/index.html", "si/index.html",
     "business/index.html", "business/anthropic/index.html", "business/us-stocks/index.html",
 }
 
@@ -102,15 +102,19 @@ def build():
         shutil.copytree(ROOT / route, OUT / route)
     for route in ("site-assets", "legacy-assets", "hm", "about", "projects", "links", "sc", "sch-doc"):
         shutil.copytree(PUBLIC / route, OUT / route)
-    for source, route in (("Bks", "bks"), ("Business", "business"), ("shelf", "shelf"), ("si", "si")):
-        shutil.copytree(ROOT / source, OUT / route, ignore=shutil.ignore_patterns("local-knowledge"))
+    for source, route in (("Business", "business"), ("shelf", "shelf"), ("si", "si")):
+        shutil.copytree(ROOT / source, OUT / route, ignore=shutil.ignore_patterns("local-knowledge", "__pycache__"))
 
     wrap_si_chapters()
 
     # Keep the project archives and mirrored source documents byte-identical.
-    for route in ("bks", "business", "shelf", "si"):
+    for route in ("business", "si"):
         for page in (OUT / route).rglob("index.html"):
             add_station_style(page, route)
+    for page in (OUT / "shelf").rglob("index.html"):
+        section = page.relative_to(OUT / "shelf").parts[0]
+        route = {"knowledge": "shelf", "index.html": "collections"}.get(section, section)
+        add_station_style(page, route)
     for route, pages in {
         "sc": ("index.html", "network/index.html", "lab/bimetallic/index.html", "lab/bimetallic/guide.html"),
         "sch-doc": ("index.html", "help.html", "snapshot-guide.html"),
@@ -124,7 +128,9 @@ def build():
     redirect(OUT / "project" / "index.html", "/projects/")
     shutil.copytree(OUT / "business" / "anthropic", OUT / "anthropic")
     redirect(OUT / "anthropic" / "index.html", "/business/anthropic/")
-    case_alias("bks", "Bks")
+    case_alias("shelf/bks", "bks")
+    case_alias("shelf/bks", "Bks")
+    redirect(OUT / "fl" / "index.html", "/shelf/fl/")
     case_alias("business", "Business")
 
 

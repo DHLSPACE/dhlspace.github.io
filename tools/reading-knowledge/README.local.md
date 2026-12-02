@@ -21,4 +21,4 @@ Windows 更新按钮使用 Python 3 的标准库和 [Most Recommended Books 官�
 
 该下载流程使用一个普通网络连接。确认能打开开发者页面，校园代理请按校方提供的系统配置使用。上游临时限流时可间隔后再点更新。本站程序保存书目元数据与来源，不包含电子书正文下载。
 
-网站的 66 条书目源自用户提供的 Good Books 对照表，目录显示了引文来源类型与实际版本核验状态。其他来源的许可见 [线上来源页](https://162383.xyz/Bks/recommendations/sources/)。
+网站的 66 条书目源自用户提供的 Good Books 对照表，目录显示了引文来源类型与实际版本核验状态。其他来源的许可见 [线上来源页](https://162383.xyz/shelf/bks/recommendations/sources/)。

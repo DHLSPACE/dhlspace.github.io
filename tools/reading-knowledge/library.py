@@ -18,9 +18,9 @@ from urllib.request import Request, urlopen
 
 
 REPO = Path(__file__).resolve().parents[2]
-BKS = REPO / 'Bks'
+BKS = REPO / 'shelf' / 'bks'
 PUBLIC = BKS / 'recommendations'
-LOCAL = BKS / 'local-knowledge'
+LOCAL = REPO / 'Bks' / 'local-knowledge'
 RAW = LOCAL / '02-导入与来源'
 DEFAULT_PROFILES = ['elon-musk','warren-buffett','bill-gates','charlie-munger','patrick-collison',
                     'sam-altman','naval-ravikant','barack-obama','ray-dalio']
@@ -301,7 +301,7 @@ def local_files(data):
     embedded = dump(data,True).replace('<','\\u003c')
     scripts = ''.join('<script>'+part.read_text(encoding='utf8')+'</script>' for part in (BKS/'ui/theme.js',PUBLIC/'catalog.js'))
     html = html.replace('</head>','<style>'+css+'</style><script>window.BKS_RECOMMENDATIONS='+embedded+';window.BKS_OFFLINE=true;</script>'+scripts+'</head>')
-    html = html.replace('href="../reading-research/"','href="https://162383.xyz/Bks/reading-research/"').replace('href="../"','href="https://162383.xyz/Bks/"')
+    html = html.replace('href="../reading-research/"','href="https://162383.xyz/shelf/bks/reading-research/"').replace('href="../"','href="https://162383.xyz/shelf/bks/"')
     html = html.replace('href="./sources/"','href="./README.md"').replace('href="./data/musk66-reviewed.csv"','href="./01-书目数据/musk66-reviewed.csv"')
     html = html.replace('href="./" aria-current="page"','href="./Open-Reading-Library.html" aria-current="page"')
     atomic(LOCAL/'Open-Reading-Library.html',html)

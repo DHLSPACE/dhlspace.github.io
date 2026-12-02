@@ -1,6 +1,6 @@
 # Bks 阅读研究
 
-访问 [Reading Research](https://162383.xyz/Bks/reading-research/) 可使用七个独立页面。离线浏览请在 GitHub Pages 仓库根目录启动本地服务，再打开 `http://127.0.0.1:8765/Bks/reading-research/`。
+访问 [Reading Research](https://162383.xyz/shelf/bks/reading-research/) 可使用七个独立页面。离线浏览请在 GitHub Pages 仓库根目录启动本地服务，再打开 `http://127.0.0.1:8765/shelf/bks/reading-research/`。
 
 ```powershell
 python -X utf8 -m http.server 8765 --bind 127.0.0.1

@@ -137,7 +137,7 @@
     const actions = [buttonFor(row)];
     if (window.BKS_OFFLINE && row.seed) actions.push(el('a',{className:'button',href:'./03-个人笔记/'+row.id+'.md'},'个人笔记'));
     if (row.bks) actions.push(el('a',{className:'button',
-      href:(window.BKS_OFFLINE?'https://162383.xyz/Bks/':'../')+'?q='+encodeURIComponent(row.bks)},'查看 Bks 馆藏'));
+      href:(window.BKS_OFFLINE?'https://162383.xyz/shelf/bks/':'../')+'?q='+encodeURIComponent(row.bks)},'查看 Bks 馆藏'));
     fragments.push(el('div',{className:'card-footer'},el('div',{className:'actions'},actions),proof));
     return el('article',{className:'card'},fragments);
   }
