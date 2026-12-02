@@ -1,9 +1,10 @@
 # Bks 阅读研究
 
-访问 [Reading Research](https://162383.xyz/shelf/bks/reading-research/) 可使用七个独立页面。离线浏览请在 GitHub Pages 仓库根目录启动本地服务，再打开 `http://127.0.0.1:8765/shelf/bks/reading-research/`。
+访问 [Reading Research](https://162383.xyz/shelf/bks/reading-research/) 可在 Bks 导航内切换七个专题，每个专题有独立链接。本地预览请在 GitHub Pages 仓库根目录构建并启动服务，再打开 `http://127.0.0.1:8765/shelf/bks/reading-research/`。
 
 ```powershell
-python -X utf8 -m http.server 8765 --bind 127.0.0.1
+python -X utf8 tools/build_site.py
+python -X utf8 -m http.server 8765 --bind 127.0.0.1 --directory _site
 ```
 
 ## 更新和复核
@@ -15,8 +16,8 @@ python -X utf8 -m http.server 8765 --bind 127.0.0.1
 - 日志 JSON 和 CSV 包含个人输入，用户可自行备份。数据与方法页也可导入及恢复研究 JSON。网页就地统计 EPUB，原 EPUB 和提取正文均保存在使用者设备。
 
 ```powershell
-python -X utf8 Bks/reading-research/tools/build_data.py
-node --test Bks/reading-research/tools/model.test.mjs
+python -X utf8 shelf/bks/reading-research/tools/build_data.py
+node --test shelf/bks/reading-research/tools/model.test.mjs
 ```
 
 如有新版研究附件，用 `build_data.py --archive <ZIP>` 替换原情景输入。若有原 EPUB 和中文版本，在同一工作区用 `calibrate.py ../Translate --inspect` 查看各版 spine 后核对规则。最终以 `calibrate.py ../Translate` 重算，再运行 `build_data.py`。

@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafafa">
+  <meta name="theme-color" content="#090909">
   <title>项目 · 162383.xyz</title>
   <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
-  <link rel="stylesheet" href="/site-assets/site.css?v=3">
+  <link rel="stylesheet" href="/shelf/bks/ui/theme.css?v=20261201-mono">
+  <script src="/shelf/bks/ui/theme.js?v=20261201-mono"></script>
+  <link rel="stylesheet" href="/site-assets/site.css?v=4">
 </head>
 <body class="station-page">
   <header class="station-header">
@@ -17,17 +19,85 @@
       <a href="/links/">links</a>
     </nav>
   </header>
-  <main class="station-content">
+  <main class="station-content project-directory">
     <h1><span aria-hidden="true">/</span>projects</h1>
-    <ul class="station-list" aria-label="项目">
-      <li><a href="/si/"><span aria-hidden="true">/</span>si</a></li>
-      <li><a href="/shelf/"><span aria-hidden="true">/</span>shelf</a></li>
-      <li><a href="/shelf/bks/"><span aria-hidden="true">/</span>shelf/bks</a></li>
-      <li><a href="/shelf/fl/"><span aria-hidden="true">/</span>shelf/fl</a></li>
-      <li><a href="/sc/"><span aria-hidden="true">/</span>sc</a></li>
-      <li><a href="/sch-doc/"><span aria-hidden="true">/</span>sch-doc</a></li>
-      <li><a href="/business/"><span aria-hidden="true">/</span>business</a></li>
-    </ul>
+    <nav aria-label="项目目录">
+      <ul class="project-tree">
+        <li class="project-branch">
+          <a href="/shelf/"><strong>Shelf</strong><span>个人藏架</span></a>
+          <details open>
+            <summary aria-label="Shelf 的子项目"></summary>
+            <ul>
+              <li class="project-branch">
+                <a href="/shelf/bks/"><strong>Bks</strong><span>书库</span></a>
+                <details open>
+                  <summary aria-label="Bks 的子项目"></summary>
+                  <ul>
+                    <li><a href="/shelf/bks/recommendations/">名人书单</a></li>
+                    <li class="project-branch">
+                      <a href="/shelf/bks/reading-research/">阅读研究</a>
+                      <details>
+                        <summary aria-label="阅读研究的子页面"></summary>
+                        <ul>
+                          <li><a href="/shelf/bks/reading-research/benchmarks/">各地调查</a></li>
+                          <li><a href="/shelf/bks/reading-research/people/">名人阅读</a></li>
+                          <li><a href="/shelf/bks/reading-research/conversion/">字数换算</a></li>
+                          <li><a href="/shelf/bks/reading-research/planner/">年龄模拟</a></li>
+                          <li><a href="/shelf/bks/reading-research/shelf/">书架与记录</a></li>
+                          <li><a href="/shelf/bks/reading-research/data-center/">数据与方法</a></li>
+                        </ul>
+                      </details>
+                    </li>
+                    <li><a href="/shelf/bks/Energy/">能源与技术史</a></li>
+                  </ul>
+                </details>
+              </li>
+              <li><a href="/shelf/fl/"><strong>FL</strong><span>影视库</span></a></li>
+              <li><a href="/shelf/knowledge/">知识与研究</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="project-branch">
+          <a href="/si/"><strong>SI</strong><span>美国竞业限制与 AI 人才流动</span></a>
+          <details>
+            <summary aria-label="SI 的子页面"></summary>
+            <ul>
+              <li><a href="/si/research/chapters.html">专题章节</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="project-branch">
+          <a href="/sc/"><strong>SC</strong><span>人物研究知识库</span></a>
+          <details>
+            <summary aria-label="SC 的子项目"></summary>
+            <ul>
+              <li><a href="/sc/network/">学术关系网络</a></li>
+              <li><a href="/sc/lab/bimetallic/">双金属催化实验学习</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="project-branch">
+          <a href="/sch-doc/"><strong>Sch-doc</strong><span>化工研途</span></a>
+          <details>
+            <summary aria-label="Sch-doc 的子页面"></summary>
+            <ul>
+              <li><a href="/sch-doc/help.html">使用帮助</a></li>
+              <li><a href="/sch-doc/snapshot-guide.html">快照指南</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="project-branch">
+          <a href="/business/"><strong>Business</strong><span>商业研究</span></a>
+          <details>
+            <summary aria-label="Business 的子项目"></summary>
+            <ul>
+              <li><a href="/business/anthropic/">Anthropic</a></li>
+              <li><a href="/business/us-stocks/">美股研究</a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </nav>
   </main>
 </body>
 </html>

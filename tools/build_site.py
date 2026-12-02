@@ -3,6 +3,7 @@
 import re
 import shutil
 from pathlib import Path
+from urllib.parse import urljoin
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -13,8 +14,7 @@ OUT = ROOT / "_site"
 PRESERVED = ("html-2d-svg-subagent", "date-invite")
 
 JUMP_PAGES = {
-    "shelf/bks/index.html", "shelf/bks/Energy/index.html", "shelf/bks/reading-research/index.html",
-    "shelf/bks/recommendations/index.html", "shelf/knowledge/index.html", "shelf/fl/index.html", "si/index.html",
+    "shelf/knowledge/index.html", "shelf/fl/index.html", "si/index.html",
     "business/index.html", "business/anthropic/index.html", "business/us-stocks/index.html",
 }
 
@@ -26,9 +26,73 @@ DOCK = """<div class="station-dock" role="group" aria-label="页面快捷操作"
 """
 
 THEME = """<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
-<link rel="stylesheet" href="/site-assets/site.css?v=3">
+<link rel="stylesheet" href="/site-assets/site.css?v=4">
 <link rel="stylesheet" href="/site-assets/subsites.css?v=2">
 """
+
+BKS = "/shelf/bks/"
+BKS_SECTIONS = (
+    ("", "个人藏书"), ("recommendations/", "名人书单"),
+    ("reading-research/", "阅读研究"), ("Energy/", "能源与技术史"),
+)
+RESEARCH_TABS = (
+    ("", "总览"), ("benchmarks/", "各地调查"), ("people/", "名人阅读"),
+    ("conversion/", "字数换算"), ("planner/", "年龄模拟"),
+    ("shelf/", "书架与记录"), ("data-center/", "数据与方法"),
+)
+
+
+def bks_links(parent, items, current, section_links=False):
+    links = []
+    for path, label in items:
+        href = parent + path
+        active = ' aria-current="page"' if href == current else ""
+        if section_links and path and current.startswith(href) and not active:
+            active = ' aria-current="location"'
+        links.append(f'<a href="{href}"{active}>{label}</a>')
+    return "\n      ".join(links)
+
+
+def add_bks_navigation(page):
+    html = page.read_text(encoding="utf-8")
+    relative = page.relative_to(OUT / "shelf" / "bks")
+    directory = relative.parent.as_posix()
+    current = BKS if directory == "." else f"{BKS}{directory}/"
+    section = relative.parts[0] if directory != "." else ""
+    secondary = ""
+    for name, label, items in (
+        ("reading-research", "阅读研究专题", RESEARCH_TABS),
+        ("recommendations", "名人书单资料", (("", "查书单"), ("sources/", "来源与本地资料"))),
+    ):
+        hidden = "" if section == name else " hidden"
+        links = bks_links(f"{BKS}{name}/", items, current)
+        secondary += f'\n    <nav class="bks-tabs" data-bks-tabs="{name}" aria-label="{label}"{hidden}>{links}</nav>'
+    shell = f"""<a class="bks-skip" href="#bks-content">跳到正文</a>
+<header class="bks-shell" data-bks-shell>
+  <div class="bks-shell-inner">
+    <div class="bks-mast">
+      <div class="bks-location"><a href="/shelf/">Shelf</a><span aria-hidden="true">/</span><a href="{BKS}">Bks</a></div>
+      <label class="bks-theme"><span>主题</span><select aria-label="主题" data-bks-theme-control>
+        <option value="black">纯黑</option><option value="white">纯白</option><option value="gray">烟灰</option>
+        <option value="gradient">灰阶渐变</option><option value="system">随系统</option>
+      </select></label>
+    </div>
+    <nav class="bks-tabs bks-primary-tabs" aria-label="书库导航">{bks_links(BKS, BKS_SECTIONS, current, True)}</nav>{secondary}
+  </div>
+</header>"""
+    assets = f"""<link rel="stylesheet" href="{BKS}ui/navigation.css">
+<script type="module" src="{BKS}ui/navigation.mjs"></script>
+"""
+    # Styles and the theme loader stay mounted as the browser's URL changes.
+    html = re.sub(r'(<(?:link|script)\b[^>]*?\b(?:href|src)=")([^"]+)"',
+                  lambda m: m[1] + urljoin(current, m[2]) + '"', html, flags=re.I)
+    html = re.sub(r"<!-- bks-nav -->.*?<!-- /bks-nav -->", "", html, count=1, flags=re.S)
+    html = re.sub(r"</head>", assets + "</head>", html, count=1)
+    html = re.sub(r"<body([^>]*)>", lambda m: (
+        '<body class="bks-page">\n' + shell + f'\n<div id="bks-content" tabindex="-1"{m[1]}>'
+    ), html, count=1)
+    html = html.replace("</body>", "</div>\n" + DOCK + "</body>", 1)
+    page.write_text(html, encoding="utf-8", newline="\n")
 
 
 def add_station_style(page, route):
@@ -114,6 +178,8 @@ def build():
     for page in (OUT / "shelf").rglob("index.html"):
         section = page.relative_to(OUT / "shelf").parts[0]
         route = {"knowledge": "shelf", "index.html": "collections"}.get(section, section)
+        if section == "bks":
+            add_bks_navigation(page)
         add_station_style(page, route)
     for route, pages in {
         "sc": ("index.html", "network/index.html", "lab/bimetallic/index.html", "lab/bimetallic/guide.html"),

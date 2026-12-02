@@ -32,8 +32,8 @@ parser.add_argument('--archive', type=Path)
 args = parser.parse_args()
 evidence = json.loads((DATA / 'evidence.json').read_text(encoding='utf-8'))
 calibration = json.loads((DATA / 'calibration.json').read_text(encoding='utf-8'))
-shelf_html = (ROOT.parent / 'index.html').read_text(encoding='utf-8')
-base = json.loads(re.search(r'const BASE\s*=\s*(\[[\s\S]*?\]);', shelf_html)[1])
+shelf_script = (ROOT.parent / 'books.mjs').read_text(encoding='utf-8')
+base = json.loads(re.search(r'const BASE\s*=\s*(\[[\s\S]*?\]);', shelf_script)[1])
 assert len({row['id'] for row in base}) == len(base), 'Duplicate Bks ID'
 n = Counter(row['status'] for row in base)
 shelf = {

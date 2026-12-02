@@ -31,7 +31,7 @@ label {display:grid;gap:.35rem;color:var(--muted);font-size:.93rem}
 .tag,.directory small {color:var(--mint);font-size:.8rem;letter-spacing:.13em;font-weight:750}
 h1,h2,h3,p {margin:0 0 .8rem}
 h1 {font-family:Georgia,"Songti SC","SimSun",serif;font-weight:600;font-size:clamp(2.2rem,7vw,5.2rem);line-height:1.13;letter-spacing:-.055em;text-wrap:balance}
-body:not([data-page=overview]) h1 {font-size:clamp(2rem,5.6vw,4rem)}
+[data-page]:not([data-page=overview]) h1 {font-size:clamp(2rem,5.6vw,4rem)}
 h2 {font-size:clamp(1.3rem,2.8vw,1.8rem);line-height:1.28}
 h3 {font-size:1.12rem}
 .lede {font-size:clamp(1rem,2.4vw,1.22rem);color:var(--muted);max-width:44rem}

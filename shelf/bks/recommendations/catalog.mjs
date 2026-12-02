@@ -1,6 +1,6 @@
-(() => {
+export async function init(view, url) {
   'use strict';
-  const $ = (id) => document.getElementById(id);
+  const $ = (id) => view.querySelector("#"+id);
   const pageSize = 24;
   const storageKey = 'bks-recommendation-saved-v1';
   const labels = {goodbooks:'Good Books',mrb:'Most Recommended Books',shelf:'Shelf Evidence',
@@ -224,7 +224,7 @@
   async function start() {
     dataset=window.BKS_RECOMMENDATIONS;
     if (!dataset) {
-      const response=await fetch('./data/catalog.json');
+      const response=await fetch(new URL('./data/catalog.json', url));
       if (!response.ok) throw new Error('HTTP '+response.status);
       dataset=await response.json();
     }
@@ -234,7 +234,7 @@
       el('span',{},'人物—作品关联 · '+nf.format(names.length)+' 个人物或来源主体'));
     select($('person'),names.map((p)=>[p,personNames[p]?personNames[p]+' · '+p:p]),'所有人物');
     select($('source'),Object.entries(labels),'所有来源');
-    const query=new URLSearchParams(location.search);
+    const query=url.searchParams;
     const requested=query.get('person');
     if (requested && names.includes(requested)) $('person').value=requested;
     if (query.has('q')) $('query').value=query.get('q');
@@ -279,8 +279,8 @@
     render();
   }
 
-  document.addEventListener('DOMContentLoaded',()=>start().catch((error)=>{
+  await start().catch((error)=>{
     $('result-count').textContent='书单数据暂时不可读。';
     console.error(error);
-  }));
-})();
+  });
+}

@@ -188,8 +188,8 @@ def make_dataset():
                 for p in sorted(RAW.iterdir()) if p.is_file() and p.suffix in {'.csv','.json','.md','.LICENSE'}]
     fixes = json_read(PUBLIC/'data/review.json')
     library = json_read(RAW/'openlibrary-isbns.json',{})
-    base_html = (BKS/'index.html').read_text(encoding='utf8')
-    base = json.loads(re.search(r'const BASE\s*=\s*(\[[\s\S]*?\]);',base_html)[1])
+    base_script = (BKS/'books.mjs').read_text(encoding='utf8')
+    base = json.loads(re.search(r'const BASE\s*=\s*(\[[\s\S]*?\]);',base_script)[1])
     shelf = {(title_key(x['original']),author_key(x['author'])):x['id'] for x in base if x.get('original')}
     table, inventory, seed = {}, [], []
     for row in csv_rows(PUBLIC/'data/musk66.tsv','|'):
@@ -299,7 +299,9 @@ def local_files(data):
     html = re.sub(r'<link rel="stylesheet"[^>]*>', '', html)
     html = re.sub(r'<script [^>]*src="[^"]+"[^>]*></script>', '', html)
     embedded = dump(data,True).replace('<','\\u003c')
-    scripts = ''.join('<script>'+part.read_text(encoding='utf8')+'</script>' for part in (BKS/'ui/theme.js',PUBLIC/'catalog.js'))
+    theme = (BKS/'ui/theme.js').read_text(encoding='utf8')
+    catalog = (PUBLIC/'catalog.mjs').read_text(encoding='utf8').replace('export async function init', 'async function init', 1)
+    scripts = f'<script>{theme}</script><script>{catalog}\ndocument.addEventListener("DOMContentLoaded", () => init(document, new URL(location.href)));</script>'
     html = html.replace('</head>','<style>'+css+'</style><script>window.BKS_RECOMMENDATIONS='+embedded+';window.BKS_OFFLINE=true;</script>'+scripts+'</head>')
     html = html.replace('href="../reading-research/"','href="https://162383.xyz/shelf/bks/reading-research/"').replace('href="../"','href="https://162383.xyz/shelf/bks/"')
     html = html.replace('href="./sources/"','href="./README.md"').replace('href="./data/musk66-reviewed.csv"','href="./01-书目数据/musk66-reviewed.csv"')
