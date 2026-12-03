@@ -1,0 +1,23 @@
+[
+  {
+    "repository": "samMint/Sight-and-Sound-Film-Data",
+    "commit": "e8d881d21f5569594be99f363751f8281eebae8e",
+    "path": "dataset.csv",
+    "license": "MIT",
+    "sha256": "d6feb5f180ffdb5cf0df491915b2d0e285e81d647dbe61fd7c731090684faa48"
+  },
+  {
+    "repository": "holmesredding/movieawardsdata",
+    "commit": "e617f8a780d20a516280b35645585e66bdebec83",
+    "path": "oscar-nominations.json",
+    "license": "MIT",
+    "sha256": "b6562caf59a0432b9d7c09f2ad0b42b08ef6a39f07c54dd7b8f48fc311b83bcd"
+  },
+  {
+    "repository": "fivethirtyeight/data",
+    "commit": "4c1ff5e3aef1816ae04af63218015066e186c147",
+    "path": "fandango/fandango_score_comparison.csv",
+    "license": "CC-BY-4.0",
+    "sha256": "f7d626fe7bf22f65f7e862e0aad68c9f228cb05951ce24d862b1638bf70f51f1"
+  }
+]

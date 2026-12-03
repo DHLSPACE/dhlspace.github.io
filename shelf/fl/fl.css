@@ -1,0 +1,99 @@
+.fl-nav {
+  position: sticky;
+  z-index: 4;
+  top: 0;
+  background: var(--bks-bg);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+#library-content, #watch, #film-lists, .library .row { scroll-margin-top: 4rem; }
+.fl-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--soft);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.fl-nav a:is(:hover,[aria-current]) { color: var(--ink); border-color: var(--ink); }
+.fl-actions, .fl-inline { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.fl-actions { margin-block: .85rem; }
+.fl-inline { margin-inline-start: .35rem; color: var(--soft); font-size: .875rem; }
+.library .fl-primary { background: var(--ink); color: var(--panel); font-weight: 600; }
+.library button:is(:hover,:focus-visible) { border-color: var(--bks-accent); }
+.fl-totals { color: var(--soft); font-variant-numeric: tabular-nums; }
+.fl-import-help { margin-block: .5rem 0; font-size: .9rem; color: var(--soft); }
+.fl-import-help p { margin: 0; max-width: 68ch; overflow-wrap: anywhere; }
+.fl-edit { margin-block: .5rem; }
+.fl-state { display: inline-block; margin-inline-start: .65rem; font-size: .8rem; font-weight: 500; color: var(--soft); }
+.fl-entries { list-style: none; padding: 0; margin: 0 0 1rem; }
+.fl-entries li {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  border-block-start: 1px solid var(--rule);
+  padding: .8rem 0;
+}
+.fl-entries li > div { min-width: 0; overflow-wrap: anywhere; }
+.fl-entries li:last-child { border-block-end: 1px solid var(--rule); }
+.fl-entries button { flex: none; }
+.fl-watch-note { white-space: pre-wrap; margin: .4rem 0 0; }
+.fl-dialog {
+  width: min(34rem, calc(100% - 2rem));
+  max-height: 90dvh;
+  padding: clamp(1.05rem, 5vw, 1.8rem);
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+.fl-dialog::backdrop { background: #000a; }
+.fl-editor { display: grid; gap: .85rem; }
+.fl-editor h2, .fl-editor p, .fl-editor .fl-actions { margin: 0; }
+.fl-editor-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }
+.fl-editor label { display: grid; gap: .25rem; color: var(--soft); font-size: .9rem; min-width: 0; }
+.library .fl-editor :is(input,select,textarea) {
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--bks-bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: .45rem .55rem;
+}
+.fl-editor textarea { resize: vertical; }
+.fl-editor [data-editor-message]:empty, #watch-message:empty { display: none; }
+.fl-list-layout { display: grid; grid-template-columns: minmax(190px, .3fr) minmax(0,1fr); gap: 2rem; }
+#film-lists { padding-block-start: 1.4rem; }
+#list-categories { margin-top: 0; }
+.fl-list-picker { display: grid; align-content: start; gap: .35rem; }
+.fl-list-picker button { text-align: start; }
+.fl-list-picker [aria-pressed=true] { background: var(--ink); color: var(--panel); }
+.fl-list-select { display: none; }
+.fl-list-select select {
+  min-width: 0;
+  width: 100%;
+  border-radius: 6px;
+  padding: .45rem .65rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+.fl-list-heading h2 { margin: 0 0 .25rem; }
+.fl-list-heading p { margin: 0 0 .65rem; }
+.fl-list-filter { display: grid; gap: .3rem; margin: .9rem 0; color: var(--soft); }
+.fl-list-filter input { width: 100%; background: var(--panel); color: var(--ink); border: 1px solid var(--rule); padding: .5rem .7rem; border-radius: 6px; }
+.fl-rank { display: inline-block; min-width: 2.3em; margin-inline-end: .35em; font-variant-numeric: tabular-nums; color: var(--soft); }
+.fl-rank-details { font-size: .875rem; color: var(--soft); }
+.fl-rank-details a { text-underline-offset: .23em; }
+.fl-entries .fl-entry-info { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem; }
+@media(max-width:700px) {
+  .fl-list-layout { grid-template-columns: 1fr; gap: 1rem; }
+  .fl-list-picker { display: none; }
+  .fl-list-select { display: grid; gap: .25rem; }
+}

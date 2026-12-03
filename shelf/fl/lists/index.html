@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>影视榜单 · FL</title>
+  <link rel="stylesheet" href="../../bks/ui/theme.css">
+  <script src="../../bks/ui/theme.js"></script>
+  <link rel="stylesheet" href="../../library.css">
+  <link rel="stylesheet" href="../fl.css">
+</head>
+<body class="library">
+  <div class="frame">
+    <header class="mast">
+      <a class="brand" href="/"><img src="/site-assets/logo.png" alt="">162383.xyz</a>
+      <nav aria-label="藏架">
+        <a href="/shelf/">Shelf</a><a href="/shelf/bks/">Bks</a><a href="/shelf/fl/">FL</a>
+        <label class="bks-theme"><span>主题</span><select aria-label="主题" data-bks-theme-control>
+          <option value="black">纯黑</option><option value="white">纯白</option><option value="gray">烟灰</option>
+          <option value="gradient">灰阶渐变</option><option value="system">随系统</option>
+        </select></label>
+      </nav>
+    </header>
+    <main>
+      <section class="library-intro">
+        <h1>影视榜单</h1>
+        <p class="lead">查导演选片、影评人投票、奖项和历史评分。选中一部即可记入自己的观看记录。</p>
+      </section>
+      <nav class="fl-nav" aria-label="影视库导航">
+        <a href="../#library-content">收藏片库</a><a href="../#watch">观看记录</a><a href="./" aria-current="page">影视榜单</a>
+      </nav>
+      <section class="catalogue" id="film-lists">
+        <div class="tabs" id="list-categories" aria-label="榜单分类"></div>
+        <div class="fl-actions">
+          <a href="sources/">来源与数据口径</a>
+          <a href="data/lists.csv" download>下载榜单 CSV</a>
+          <a href="data/lists.json" download>下载榜单 JSON</a>
+        </div>
+        <div class="fl-list-layout">
+          <div id="list-picker" class="fl-list-picker" aria-label="选择榜单"></div>
+          <label class="fl-list-select" hidden>选择榜单<select id="list-select"></select></label>
+          <div>
+            <div class="fl-list-heading" id="list-heading"></div>
+            <div class="filters" id="list-filters" hidden>
+              <label class="search fl-list-filter">榜内搜索<input id="list-query" type="search" placeholder="片名、导演、年份"></label>
+              <label id="list-score-label" hidden>按评分排序<select id="list-score"></select></label>
+            </div>
+            <p id="watch-message" class="muted" role="status"></p>
+            <p id="list-count" class="muted" role="status">正在读取榜单…</p>
+            <ul id="list-results" class="fl-entries"></ul>
+            <button type="button" id="list-more" hidden>显示更多</button>
+          </div>
+        </div>
+        <noscript><p>启用 JavaScript 可按榜单检索，也可直接下载 CSV。</p></noscript>
+      </section>
+    </main>
+    <footer class="foot"><a href="../">返回 FL 收藏片库</a><a href="../#watch">我的观看记录</a></footer>
+  </div>
+  <script src="../watch.js"></script>
+  <script src="lists.js"></script>
+</body>
+</html>
