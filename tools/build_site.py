@@ -166,7 +166,9 @@ def build():
         shutil.copytree(ROOT / route, OUT / route)
     for route in ("site-assets", "legacy-assets", "hm", "about", "projects", "links", "sc", "sch-doc"):
         shutil.copytree(PUBLIC / route, OUT / route)
-    for source, route in (("Business", "business"), ("shelf", "shelf"), ("si", "si")):
+    shutil.copytree(ROOT / "shelf", OUT / "shelf",
+                    ignore=shutil.ignore_patterns("local-knowledge", "__pycache__", "AGENTS.md"))
+    for source, route in (("Business", "business"), ("si", "si")):
         shutil.copytree(ROOT / source, OUT / route, ignore=shutil.ignore_patterns("local-knowledge", "__pycache__"))
 
     wrap_si_chapters()

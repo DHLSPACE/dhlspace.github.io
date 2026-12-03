@@ -1,1 +1,72 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><link rel="stylesheet" href="./ui/theme.css?v=20261201-mono"><script src="./ui/theme.js?v=20261201-mono"></script><title>Bks · Personal Library</title><link rel="stylesheet" href="./books.css" data-bks-style></head><body data-bks-module="./books.mjs"><div class="wrap"><main><p class="eyebrow">Digital Collection · Reading Atlas</p><h1>Bks<span style="color:var(--accent)">.</span> 我的藏书库</h1><p class="lead">以作品为单位管理传记、企业史、科学技术、金融与文明史。保留中英书名、不同电子版本、核验标记与阅读进度；支持检索、筛选、浏览器本地增补和数据导出。</p><section class="metrics"><div class="metric"><b id="mTotal">—</b><small>作品总数</small></div><div class="metric"><b id="mChecked">—</b><small>已核验文件</small></div><div class="metric"><b id="mReading">—</b><small>阅读中</small></div><div class="metric"><b id="mReview">—</b><small>待核对 / 修复</small></div></section><div class="notice">版本与隐私：公开页面仅存书目元数据，不提供 EPUB/PDF 下载。网页“新增”和阅读状态修改仅保存在当前浏览器，不会自动同步 GitHub 或 Notion；导出 JSON 可备份。</div><div class="toolbar"><input id="search" type="search" enterkeyhint="search" aria-label="搜索" placeholder="搜索：书名、英文原名、作者、时代…"><select id="cat"><option value="">全部分类</option></select><select id="status"><option value="">全部阅读状态</option><option>未标记</option><option>待读</option><option>在读</option><option>已读</option><option>暂缓</option></select><button class="btn primary" id="add">＋ 新增书目</button></div><div class="bar"><span id="count"></span><div><button id="sort">书名排序 ⇅</button><button id="export">导出 JSON</button><button id="csv">导出 CSV</button><button id="import">导入 JSON</button><input type="file" id="file" accept=".json,application/json" hidden></div></div><section class="cards" id="cards"></section><footer class="footer">馆藏标记不是阅读完成证明。可直接在 ChatGPT 中提出“把《书名》加入 Bks 和 Notion”，由有权限的连接工作流更新网站与云端记录。<br><span>书目来源：2026-10-29、2026-11-28 iPhone 截图、Apple Books 阅读记录及已上传 EPUB 元数据。</span></footer></main></div><dialog id="modal"><form class="form" method="dialog" id="form"><h2 style="margin:0">新增作品 · Add a book</h2><label>中文书名<input name="title" required maxlength="180" placeholder="例如：石油风云"></label><label>原文书名<input name="original" maxlength="200"></label><label>作者<input name="author" maxlength="180"></label><label>分类<select name="category" id="addcat"></select></label><label>备注<textarea name="note" rows="3" maxlength="700"></textarea></label><p class="muted">保存在此设备当前浏览器；请用“导出 JSON”备份。云端请通过 Notion 或 ChatGPT 更新。</p><div class="formmenu"><button type="button" id="cancel">取消</button><button type="submit" class="btn primary">保存到本机</button></div></form></dialog></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <title>个人藏书 · Bks</title>
+  <link rel="stylesheet" href="./ui/theme.css?v=20261201-mono">
+  <script src="./ui/theme.js?v=20261201-mono"></script>
+  <link rel="stylesheet" href="./books.css" data-bks-style>
+</head>
+<body data-bks-module="./books.mjs">
+  <main class="wrap bks-books">
+    <header class="book-heading">
+      <h1>个人藏书</h1>
+      <button class="book-primary" type="button" id="add">新增书目</button>
+    </header>
+    <div class="book-toolbar">
+      <input id="search" type="search" enterkeyhint="search" aria-label="搜索书目" placeholder="书名、作者或 ISBN">
+      <select id="cat" aria-label="分类"><option value="">全部分类</option></select>
+      <select id="status" aria-label="阅读状态">
+        <option value="">全部状态</option>
+        <option>未标记</option><option>待读</option><option>在读</option><option>已读</option><option>暂缓</option>
+      </select>
+    </div>
+    <div class="book-bar">
+      <p id="count" role="status"></p>
+      <div class="book-actions">
+        <button type="button" id="sort" aria-label="反转书名排序" title="反转书名排序">书名 ↑</button>
+        <details class="book-data">
+          <summary>数据</summary>
+          <div class="book-data-menu">
+            <button type="button" id="import">导入 JSON</button>
+            <button type="button" id="export">导出 JSON</button>
+            <button type="button" id="csv">导出 CSV</button>
+          </div>
+        </details>
+        <div class="book-views" role="group" aria-label="书目视图">
+          <button type="button" data-view="card" aria-pressed="true">卡片</button>
+          <button type="button" data-view="list" aria-pressed="false" aria-label="双行列表">列表</button>
+        </div>
+      </div>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+    <p class="book-feedback" id="book-feedback" role="status" hidden></p>
+    <section class="book-results" id="cards" data-view="card" aria-label="藏书"></section>
+
+    <dialog class="book-dialog" id="book-detail" aria-labelledby="book-detail-title">
+      <div id="book-detail-content"></div>
+    </dialog>
+    <dialog class="book-dialog" id="modal" aria-labelledby="book-form-title">
+      <form class="book-sheet book-form" id="form">
+        <h2 id="book-form-title">新增书目</h2>
+        <div class="book-form-grid">
+          <label>中文书名<input name="title" required maxlength="180"></label>
+          <label>英文书名<input name="original" required maxlength="240"></label>
+          <label>作者<input name="author" maxlength="180"></label>
+          <label>分类<select name="category" id="addcat"><option value="">未分类</option></select></label>
+          <label>中文版 ISBN<input name="isbnZh" maxlength="180" placeholder="多个号码以逗号分隔"></label>
+          <label>英文版 ISBN<input name="isbnEn" maxlength="180" placeholder="多个号码以逗号分隔"></label>
+        </div>
+        <label>备注<textarea name="note" rows="2" maxlength="700"></textarea></label>
+        <p class="book-form-error" id="book-form-error" role="alert" hidden></p>
+        <div class="book-form-actions">
+          <button type="button" id="cancel">取消</button>
+          <button type="submit" class="book-primary">保存到本机</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

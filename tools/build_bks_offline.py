@@ -1,0 +1,41 @@
+"""Build the standalone Bks personal bookshelf from its site sources."""
+
+import re
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parent.parent
+BKS = ROOT / "shelf" / "bks"
+OUTPUT = ROOT.parent / "Shelf" / "Bks" / "打开个人藏书.html"
+
+
+def read(relative):
+    return (BKS / relative).read_text(encoding="utf-8")
+
+
+def inline_assets(page):
+    def inline_style(match):
+        return "<style>\n" + read(match[1]) + "</style>"
+
+    def inline_script(match):
+        return "<script>\n" + read(match[1]) + "</script>"
+
+    page = re.sub(r'<link rel="stylesheet" href="\./([^"?]+)[^"]*"[^>]*>', inline_style, page)
+    return re.sub(r'<script src="\./([^"?]+)[^"]*"></script>', inline_script, page)
+
+
+def build():
+    page = inline_assets(read("index.html"))
+    page = page.replace('<body data-bks-module="./books.mjs">', "<body>", 1)
+    module = read("books.mjs").replace("export function init(", "function init(", 1)
+    module = re.sub(r"</script", lambda match: "<\\/" + match[0][2:], module, flags=re.I)
+    bootstrap = "init(document.body, new URL(location.href));"
+    script = f"<script>\n(() => {{\n{module}\n{bootstrap}\n}})();\n</script>\n"
+    page = page.replace("</body>", script + "</body>", 1)
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(page, encoding="utf-8", newline="\n")
+    return OUTPUT
+
+
+if __name__ == "__main__":
+    print(build())
