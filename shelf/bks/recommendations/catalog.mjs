@@ -3,11 +3,12 @@ export async function init(view, url) {
   const $ = (id) => view.querySelector("#"+id);
   const pageSize = 24;
   const storageKey = 'bks-recommendation-saved-v1';
-  const labels = {goodbooks:'Good Books',mrb:'Most Recommended Books',shelf:'Shelf Evidence',
-    greats:'From The Greats',github:'GitHub CC0 索引',firsthand:'原始出处'};
+  const labels = {firsthand:'原始出处'};
+  const directRelations = new Set(['recommended','read','archive-read','planned','mentioned','series-praise']);
   const personNames = {'Elon Musk':'马斯克','Warren Buffett':'巴菲特','Bill Gates':'比尔·盖茨',
     'Charlie Munger':'芒格','Patrick Collison':'科里森','Sam Altman':'奥尔特曼',
-    'Naval Ravikant':'纳瓦尔','Barack Obama':'奥巴马','Ray Dalio':'瑞·达利欧'};
+    'Naval Ravikant':'纳瓦尔','Barack Obama':'奥巴马','Ray Dalio':'瑞·达利欧',
+    'Charles Darwin':'查尔斯·达尔文','Steve Jobs':'史蒂夫·乔布斯','Jensen Huang':'黄仁勋'};
   let dataset;
   let indexed = [];
   let current = [];
@@ -56,11 +57,13 @@ export async function init(view, url) {
 
   function indexRecord(row) {
     const editions = Object.values(row.editions || {});
-    const fields=[row.titleEn,row.titleZh,row.authorEn,row.authorZh,row.person,row.personZh,
+    const fields=[row.titleEn,row.titleZh,row.authorEn,row.authorZh,row.person,row.personZh,personNames[row.person],
       row.bks,row.id,...(row.aliases || []),...editions.flatMap((e)=>[e.isbn,e.input])].map(canonical);
+    const relations = new Set(row.evidence.map((s)=>s.relation).filter(Boolean));
+    const direct = row.evidence.some((s)=>s.source==='firsthand' || directRelations.has(s.relation));
     return {row,text:fields.join(' '),compact:fields.map((x)=>x.replaceAll(' ','')).join(' '),
-      sources:new Set(row.evidence.map((s)=>s.source)),
-      linked:row.evidence.some((s)=>s.original && s.source!=='github'),
+      sources:new Set(row.evidence.map((s)=>s.source)), relations, direct,
+      linked:direct || row.evidence.some((s)=>s.original && s.source!=='github'),
       verified:editions.some((e)=>['出处已核','目录相符'].includes(e.status)),
       conflict:editions.some((e)=>e.status==='书目冲突' || e.inputConflict),
       hasZh:Boolean(row.editions.zh?.isbn || /[简繁]中/.test(row.translation))};
@@ -72,10 +75,11 @@ export async function init(view, url) {
         $('source').value && !record.sources.has($('source').value) ||
         terms.some((word)=>!record.text.includes(word) && !record.compact.includes(word))) return false;
     const proof = $('proof').value;
-    if (proof==='firsthand' && !record.sources.has('firsthand') ||
+    if (proof==='firsthand' && !record.direct ||
         proof==='linked' && !record.linked ||
         proof==='series' && r.kind!=='series' ||
-        proof==='lead' && (record.linked || record.sources.has('firsthand') || r.kind==='series')) return false;
+        proof==='lead' && (record.linked || record.relations.size || r.kind==='series') ||
+        proof.startsWith('relation:') && !record.relations.has(proof.slice(9))) return false;
     const version = $('version').value;
     return !version || (version==='zh' && record.hasZh) || (version==='verified' && record.verified) ||
       (version==='conflict' && record.conflict) || (version==='bks' && r.bks);
@@ -97,6 +101,8 @@ export async function init(view, url) {
   function citation(item) {
     const label = labels[item.source] || item.source;
     return el('li',{},external(label,item.url), ' · '+item.label+(item.date?' · '+item.date:''),
+      item.locator ? el('div',{className:'caption'},item.locator + (item.publication?' · 出版年 '+item.publication:'')) : null,
+      item.listedAuthor ? el('div',{className:'caption'},'原出处作者标法 '+item.listedAuthor) : null,
       item.note ? el('div',{className:'caption'},item.note) : null,
       item.original ? el('div',{},external(item.source==='github'?'原始入口':'出处链接',item.original)) : null);
   }
@@ -145,7 +151,11 @@ export async function init(view, url) {
   function render({restart = false} = {}) {
     if (restart) page=0;
     const terms=searchTerms($('query').value);
-    current=indexed.filter((entry)=>filtered(entry,terms)).map((entry)=>entry.row);
+    const matches=indexed.filter((entry)=>filtered(entry,terms));
+    if ($('person').value && !seed) {
+      matches.sort((a,b)=>Number(b.relations.size > 0) - Number(a.relations.size > 0));
+    }
+    current=matches.map((entry)=>entry.row);
     const count=Math.ceil(current.length/pageSize);
     page=Math.max(0,Math.min(page,count-1));
     const start=page*pageSize;
@@ -167,7 +177,7 @@ export async function init(view, url) {
     const languages = ['En','Zh'];
     const fields = ['id','person','titleZh','titleEn','authorZh','authorEn','kind','translation',
       ...languages.flatMap((lang)=>Object.keys(editionFields).map((suffix)=>'isbn'+lang+suffix)),
-      'bks','sources','sourceUrls'];
+      'bks','sources','sourceUrls','evidenceTypes','evidenceLocations'];
     const csvValue = (value) => {
       const text=String(value ?? '');
       return '"' + (/^[=+\-@\t\r]/.test(text)?"'"+text:text).replaceAll('"','""') + '"';
@@ -180,6 +190,8 @@ export async function init(view, url) {
       }
       values.sources=[...new Set(r.evidence.map((e)=>e.source))].join(' | ');
       values.sourceUrls=[...new Set(r.evidence.flatMap((e)=>[e.url,e.original]).filter(Boolean))].join(' | ');
+      values.evidenceTypes=[...new Set(r.evidence.filter((e)=>e.relation).map((e)=>e.label))].join(' | ');
+      values.evidenceLocations=[...new Set(r.evidence.map((e)=>e.locator).filter(Boolean))].join(' | ');
       return values;
     });
     const content = type==='csv' ?
@@ -229,14 +241,18 @@ export async function init(view, url) {
       dataset=await response.json();
     }
     const names=[...new Set(dataset.records.map((r)=>r.person))].sort((a,b)=>a.localeCompare(b,'en'));
+    const usedSources=new Set(dataset.records.flatMap((r)=>r.evidence.map((s)=>s.source)));
+    for (const source of dataset.sources) labels[source.id] ??= source.name;
     indexed=dataset.records.map(indexRecord);
     $('catalog-stat').append(el('strong',{},nf.format(dataset.records.length)),
       el('span',{},'人物—作品关联 · '+nf.format(names.length)+' 个人物或来源主体'));
     select($('person'),names.map((p)=>[p,personNames[p]?personNames[p]+' · '+p:p]),'所有人物');
-    select($('source'),Object.entries(labels),'所有来源');
+    select($('source'),Object.entries(labels).filter(([id])=>usedSources.has(id)),'所有来源');
     const query=url.searchParams;
     const requested=query.get('person');
     if (requested && names.includes(requested)) $('person').value=requested;
+    const proof = query.get('proof');
+    if ([...$('proof').options].some((option)=>option.value===proof)) $('proof').value=proof;
     if (query.has('q')) $('query').value=query.get('q');
     seed=query.get('view')==='musk66';
     $('query').addEventListener('input',()=>render({restart:true}));

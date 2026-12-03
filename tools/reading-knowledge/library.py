@@ -28,10 +28,17 @@ PERSON_ZH = {'Elon Musk':'马斯克 埃隆 伊隆','Warren Buffett':'巴菲特 �
              'Charlie Munger':'查理 芒格','Patrick Collison':'帕特里克 科里森','Sam Altman':'山姆 萨姆 奥尔特曼',
              'Naval Ravikant':'纳瓦尔 拉维坎特','Barack Obama':'奥巴马 贝拉克','Ray Dalio':'瑞 达利欧',
              'Jeff Bezos':'杰夫 贝索斯','Steve Jobs':'史蒂夫 乔布斯','Mark Zuckerberg':'扎克伯格',
-             'Stephen King':'斯蒂芬 金','Yuval Noah Harari':'尤瓦尔 赫拉利'}
+             'Stephen King':'斯蒂芬 金','Yuval Noah Harari':'尤瓦尔 赫拉利',
+             'Charles Darwin':'达尔文 查尔斯 达尔文','Jensen Huang':'黄仁勋 黃仁勳'}
 GOOD = 'https://www.goodbooks.io/people/elon-musk'
 BKR = 'https://www.berkshirehathaway.com/letters/letters.html'
 PINNED = 'https://github.com/eyalev/awesome-reading-lists/blob/46fca2f020a993b539789befb712168e4dd1eaa5/lists/warren_buffett.md'
+READING_EVIDENCE = PUBLIC/'data/reading-evidence.csv'
+RELATIONS = {
+    'recommended':'本人推荐', 'read':'本人自述读过或评论', 'archive-read':'已读笔记索引',
+    'planned':'计划阅读书目', 'mentioned':'本人提及或引用', 'series-praise':'作者作品整体评价',
+    'reported':'他人记录', 'editor-list':'出版附录书目',
+}
 
 
 def json_read(path, default=None):
@@ -182,6 +189,24 @@ def mrb_rows(path, inventory):
                    '系列记录用来查阅读顺序；单卷归因需另核。'),kind='series',profile=public)
 
 
+def add_reading_evidence(table, source_info):
+    source_ids = {source['id'] for source in source_info}
+    for line, row in enumerate(csv_rows(READING_EVIDENCE), 2):
+        relation = row['relation']
+        if (not all(row[key] for key in ('person','title','author','locator')) or
+                row['source'] not in source_ids or relation not in RELATIONS or
+                row['kind'] not in {'book','series'} or not url(row['url'])):
+            raise ValueError(f'Invalid reading evidence on line {line}')
+        source = evidence(row['source'],RELATIONS[relation],row['url'],note=row['note'],dated=row['date'])
+        source.update(relation=relation,locator=row['locator'])
+        if row['publication']:
+            source['publication'] = row['publication']
+        if row['listedAuthor'] and row['listedAuthor'] != row['author']:
+            source['listedAuthor'] = row['listedAuthor']
+        item = book(row['title'],row['author'],row['person'],source,kind=row['kind'])
+        join_record(table,item)
+
+
 def make_dataset():
     source_info = json_read(PUBLIC/'data/sources.json')
     raw_meta = [{'file':p.name,'sha256':checksum(p),'bytes':p.stat().st_size}
@@ -230,8 +255,10 @@ def make_dataset():
             source = evidence('github','GitHub 整理线索',PINNED,BKR,note='上游指向股东信总入口，实际逐本证据需定位。')
             join_record(table,book(title,author,'Warren Buffett',source))
 
+    add_reading_evidence(table, source_info)
     records = list(table.values())
     for item in records:
+        item['evidence'].sort(key=lambda source: not source.get('relation'))
         shelf_key = (title_key(item['titleEn']),author_key(item['authorEn']))
         if item['kind'] == 'book' and shelf_key in shelf:
             item['bks'] = shelf[shelf_key]
@@ -245,12 +272,14 @@ def spreadsheet_safe(value):
     return "'" + value if value.startswith(('=','+','-','@','\t','\r')) else value
 
 
-def export_csv(path, records):
+def export_csv(path, records, *, reading_evidence=True):
     with path.open('w',encoding='utf-8-sig',newline='') as file:
         edition_fields = {'':'isbn','Status':'status','Original':'input','Url':'url','OriginalUrl':'inputUrl','Note':'note'}
         keys = ['id','person','personZh','titleEn','titleZh','authorEn','authorZh','kind','translation']
         keys += ['isbn'+lang+suffix for lang in ('En','Zh') for suffix in edition_fields]
         keys += ['bks','sources','sourceUrls']
+        if reading_evidence:
+            keys += ['evidenceTypes','evidenceLocations']
         writer = DictWriter(file,fieldnames=keys)
         writer.writeheader()
         for r in records:
@@ -261,6 +290,9 @@ def export_csv(path, records):
                     data['isbn'+lang+suffix] = version.get(field,'')
             data['sources'] = ' | '.join(dict.fromkeys(s['source'] for s in r['evidence']))
             data['sourceUrls'] = ' | '.join(dict.fromkeys(u for e in r['evidence'] for u in (e['url'],e['original']) if u))
+            if reading_evidence:
+                data['evidenceTypes'] = ' | '.join(dict.fromkeys(e['label'] for e in r['evidence'] if e.get('relation')))
+                data['evidenceLocations'] = ' | '.join(dict.fromkeys(e['locator'] for e in r['evidence'] if e.get('locator')))
             writer.writerow({k:spreadsheet_safe(v) for k,v in data.items()})
 
 
@@ -283,8 +315,10 @@ def local_files(data):
     export_csv(library/'recommendations.csv',data['records'])
     copy2(PUBLIC/'data/musk66.tsv',library/'musk66-input.tsv')
     copy2(PUBLIC/'data/review.json',library/'musk66-review.json')
+    if READING_EVIDENCE.exists():
+        copy2(READING_EVIDENCE,library/READING_EVIDENCE.name)
     rows = [r for r in data['records'] if r.get('seed')]
-    export_csv(library/'musk66-reviewed.csv',rows)
+    export_csv(library/'musk66-reviewed.csv',rows,reading_evidence=False)
     index = ['# 马斯克相关书单 / 66 条', '', '从书目进入笔记模板。来源和 ISBN 状态可在离线检索页面展开。','']
     for r in rows:
         name = r['id']+'.md'
@@ -305,6 +339,7 @@ def local_files(data):
     html = html.replace('</head>','<style>'+css+'</style><script>window.BKS_RECOMMENDATIONS='+embedded+';window.BKS_OFFLINE=true;</script>'+scripts+'</head>')
     html = html.replace('href="../reading-research/"','href="https://162383.xyz/shelf/bks/reading-research/"').replace('href="../"','href="https://162383.xyz/shelf/bks/"')
     html = html.replace('href="./sources/"','href="./README.md"').replace('href="./data/musk66-reviewed.csv"','href="./01-书目数据/musk66-reviewed.csv"')
+    html = html.replace('href="./data/reading-evidence.csv"','href="./01-书目数据/reading-evidence.csv"')
     html = html.replace('href="./" aria-current="page"','href="./Open-Reading-Library.html" aria-current="page"')
     atomic(LOCAL/'Open-Reading-Library.html',html)
 
@@ -411,7 +446,7 @@ def main():
     musk=[r for r in data['records'] if r.get('seed')]
     if args.publish_files:
         atomic(PUBLIC/'data/catalog.json',dump(data,True))
-        export_csv(PUBLIC/'data/musk66-reviewed.csv',musk)
+        export_csv(PUBLIC/'data/musk66-reviewed.csv',musk,reading_evidence=False)
     print(f"{len(data['records'])} person/work records, {len(musk)} supplied books, {len(data['profiles'])} API profiles.")
     print(LOCAL/'Open-Reading-Library.html')
 
