@@ -2,6 +2,7 @@
 
 import re
 import shutil
+from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -58,6 +59,12 @@ def add_bks_navigation(page):
     relative = page.relative_to(OUT / "shelf" / "bks")
     directory = relative.parent.as_posix()
     current = BKS if directory == "." else f"{BKS}{directory}/"
+    if directory == ".":
+        # The bookshelf markup and its assets need to update together.
+        for attribute, asset in (("href", "books.css"), ("data-bks-module", "books.mjs")):
+            contents = (page.parent / asset).read_text(encoding="utf-8")
+            version = sha256(contents.encode("utf-8")).hexdigest()[:12]
+            html = html.replace(f'{attribute}="./{asset}"', f'{attribute}="./{asset}?v={version}"', 1)
     section = relative.parts[0] if directory != "." else ""
     secondary = ""
     for name, label, items in (
@@ -198,6 +205,8 @@ def build():
     redirect(OUT / "anthropic" / "index.html", "/business/anthropic/")
     case_alias("shelf/bks", "bks")
     case_alias("shelf/bks", "Bks")
+    for alias in ("bks", "Bks"):
+        redirect(OUT / alias / "shelf" / "index.html", BKS)
     redirect(OUT / "fl" / "index.html", "/shelf/fl/")
     case_alias("business", "Business")
 
