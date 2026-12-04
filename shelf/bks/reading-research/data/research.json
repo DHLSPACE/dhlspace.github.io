@@ -2103,9 +2103,9 @@
     }
   ],
   "shelf": {
-    "total": 135,
+    "total": 140,
     "statuses": {
-      "未标记": 122,
+      "未标记": 127,
       "已读": 11,
       "在读": 2
     },
@@ -2116,23 +2116,23 @@
       "AZW3": 1
     },
     "categories": {
-      "商业与企业史": 16,
+      "商业与企业史": 17,
       "经济金融": 10,
       "人物传记": 38,
       "文学与其他": 15,
-      "科学技术史": 26,
+      "科学技术史": 29,
       "政治法律": 3,
       "历史与文明": 15,
       "哲学与伦理": 1,
       "科幻小说": 7,
-      "科学与科普": 3,
+      "科学与科普": 4,
       "工程技术": 1
     },
     "verification": {
       "本地文件已核验": 47,
       "文件存在待修复": 4,
       "截图／OCR 待核验": 63,
-      "书目已确认": 21
+      "书目已确认": 26
     },
     "works": [
       {
@@ -3213,6 +3213,46 @@
         "original": "The Selfish Gene",
         "category": "科学与科普",
         "genre": "演化生物学",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-136",
+        "title": "10颗小药丸：植物、粉末与片剂如何重塑世界",
+        "original": "Ten Drugs: How Plants, Powders, and Pills Have Shaped the History of Medicine",
+        "category": "科学技术史",
+        "genre": "医药史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-137",
+        "title": "致命卡特尔：纳粹德国的化学工业巨兽",
+        "original": "Hell’s Cartel: I.G. Farben and the Making of Hitler’s War Machine",
+        "category": "商业与企业史",
+        "genre": "化学工业史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-138",
+        "title": "食物与厨艺",
+        "original": "On Food and Cooking: The Science and Lore of the Kitchen",
+        "category": "科学与科普",
+        "genre": "食物科学",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-139",
+        "title": "阿司匹林传奇",
+        "original": "Aspirin: The Remarkable Story of a Wonder Drug",
+        "category": "科学技术史",
+        "genre": "药物史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-140",
+        "title": "改变世界的分子",
+        "original": "Molecules That Changed the World",
+        "category": "科学技术史",
+        "genre": "有机化学史",
         "status": "未标记"
       }
     ]
