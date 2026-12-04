@@ -2103,29 +2103,36 @@
     }
   ],
   "shelf": {
-    "total": 101,
+    "total": 135,
     "statuses": {
-      "未标记": 88,
+      "未标记": 122,
       "已读": 11,
       "在读": 2
     },
     "formats": {
-      "EPUB": 100,
-      "PDF": 4
+      "EPUB": 120,
+      "PDF": 6,
+      "MOBI": 1,
+      "AZW3": 1
     },
     "categories": {
-      "商业与企业史": 14,
-      "经济金融": 8,
-      "人物传记": 34,
-      "文学与其他": 9,
-      "科学技术史": 22,
-      "政治法律": 2,
-      "历史与文明": 12
+      "商业与企业史": 16,
+      "经济金融": 10,
+      "人物传记": 38,
+      "文学与其他": 15,
+      "科学技术史": 26,
+      "政治法律": 3,
+      "历史与文明": 15,
+      "哲学与伦理": 1,
+      "科幻小说": 7,
+      "科学与科普": 3,
+      "工程技术": 1
     },
     "verification": {
-      "本地文件已核验": 33,
+      "本地文件已核验": 47,
       "文件存在待修复": 4,
-      "截图／OCR 待核验": 64
+      "截图／OCR 待核验": 63,
+      "书目已确认": 21
     },
     "works": [
       {
@@ -2934,6 +2941,278 @@
         "original": "A History of the World in 6 Glasses",
         "category": "历史与文明",
         "genre": "历史／社会",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-102",
+        "title": "说谎",
+        "original": "Lying",
+        "category": "哲学与伦理",
+        "genre": "伦理学随笔",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-103",
+        "title": "兰开斯特与约克：玫瑰战争",
+        "original": "Lancaster and York: The Wars of the Roses",
+        "category": "历史与文明",
+        "genre": "英国史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-104",
+        "title": "世界上最强大的思想",
+        "original": "The Most Powerful Idea in the World: A Story of Steam, Industry, and Invention",
+        "category": "科学技术史",
+        "genre": "工业革命史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-105",
+        "title": "达奇：罗纳德·里根回忆录",
+        "original": "Dutch: A Memoir of Ronald Reagan",
+        "category": "人物传记",
+        "genre": "政治人物传记",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-106",
+        "title": "严厉的月亮",
+        "original": "The Moon Is a Harsh Mistress",
+        "category": "科幻小说",
+        "genre": "科幻小说",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-107",
+        "title": "战争论",
+        "original": "On War",
+        "category": "政治法律",
+        "genre": "军事理论",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-108",
+        "title": "工厂人",
+        "original": "Factory Man: How One Furniture Maker Battled Offshoring, Stayed Local—and Helped Save an American Town",
+        "category": "商业与企业史",
+        "genre": "制造业纪实",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-109",
+        "title": "异象",
+        "original": "Excession",
+        "category": "科幻小说",
+        "genre": "文化系列",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-110",
+        "title": "游戏玩家",
+        "original": "The Player of Games",
+        "category": "科幻小说",
+        "genre": "文化系列",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-111",
+        "title": "武器浮生录",
+        "original": "Use of Weapons",
+        "category": "科幻小说",
+        "genre": "文化系列",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-112",
+        "title": "异乡异客",
+        "original": "Stranger in a Strange Land",
+        "category": "科幻小说",
+        "genre": "科幻小说",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-113",
+        "title": "腓尼基启示录",
+        "original": "Consider Phlebas",
+        "category": "科幻小说",
+        "genre": "文化系列",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-114",
+        "title": "贝多芬：举世共鸣的作曲家",
+        "original": "Beethoven: The Universal Composer",
+        "category": "人物传记",
+        "genre": "音乐家传记",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-115",
+        "title": "亨利八世的六位王后",
+        "original": "The Six Wives of Henry VIII",
+        "category": "历史与文明",
+        "genre": "都铎王朝史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-116",
+        "title": "两年水手生涯（哈佛百年经典第15卷）",
+        "original": "Two Years Before the Mast",
+        "category": "文学与其他",
+        "genre": "航海回忆录",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-117",
+        "title": "铅笔：设计与环境的历史",
+        "original": "The Pencil: A History of Design and Circumstance",
+        "category": "科学技术史",
+        "genre": "设计与工程史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-118",
+        "title": "新机器的灵魂",
+        "original": "The Soul of a New Machine",
+        "category": "科学技术史",
+        "genre": "计算机工程纪实",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-119",
+        "title": "西奥多·罗斯福的崛起",
+        "original": "The Rise of Theodore Roosevelt",
+        "category": "人物传记",
+        "genre": "政治人物传记",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-120",
+        "title": "资本论",
+        "original": "Capital: A Critique of Political Economy",
+        "category": "经济金融",
+        "genre": "政治经济学",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-121",
+        "title": "通往权力之路：叶卡捷琳娜大帝",
+        "original": "Catherine the Great: Portrait of a Woman",
+        "category": "人物传记",
+        "genre": "政治人物传记",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-122",
+        "title": "无比美妙的痛苦",
+        "original": "The Fault in Our Stars",
+        "category": "文学与其他",
+        "genre": "青春小说",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-123",
+        "title": "肖恩·卡罗尔宇宙图景三部曲（套装共3册）",
+        "original": "Sean Carroll’s Universe Trilogy",
+        "category": "科学与科普",
+        "genre": "物理与宇宙学",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-124",
+        "title": "生命3.0：人工智能时代，人类的进化与重生",
+        "original": "Life 3.0: Being Human in the Age of Artificial Intelligence",
+        "category": "科学与科普",
+        "genre": "人工智能",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-125",
+        "title": "阿特拉斯耸耸肩",
+        "original": "Atlas Shrugged",
+        "category": "文学与其他",
+        "genre": "哲学小说",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-126",
+        "title": "从0到1：开启商业与未来的秘密",
+        "original": "Zero to One: Notes on Startups, or How to Build the Future",
+        "category": "商业与企业史",
+        "genre": "创业与创新",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-127",
+        "title": "向风而望",
+        "original": "Look to Windward",
+        "category": "科幻小说",
+        "genre": "文化系列",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-128",
+        "title": "近代科学的起源（1300—1800年）",
+        "original": "The Origins of Modern Science, 1300–1800",
+        "category": "科学技术史",
+        "genre": "科学革命史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-129",
+        "title": "美联储传：一部现代金融史",
+        "original": "The Creature from Jekyll Island: A Second Look at the Federal Reserve",
+        "category": "经济金融",
+        "genre": "中央银行史论",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-130",
+        "title": "疟疾简史：一种热带疾病的形成",
+        "original": "The Making of a Tropical Disease: A Short History of Malaria",
+        "category": "历史与文明",
+        "genre": "疾病史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-131",
+        "title": "通俗石油炼制（第5版）",
+        "original": "Petroleum Refining in Nontechnical Language",
+        "category": "工程技术",
+        "genre": "石油炼制",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-132",
+        "title": "格列佛游记",
+        "original": "Gulliver’s Travels",
+        "category": "文学与其他",
+        "genre": "讽刺小说",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-133",
+        "title": "失乐园",
+        "original": "Paradise Lost",
+        "category": "文学与其他",
+        "genre": "史诗",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-134",
+        "title": "伊利亚特",
+        "original": "The Iliad",
+        "category": "文学与其他",
+        "genre": "古希腊史诗",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-135",
+        "title": "自私的基因",
+        "original": "The Selfish Gene",
+        "category": "科学与科普",
+        "genre": "演化生物学",
         "status": "未标记"
       }
     ]

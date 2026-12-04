@@ -43,7 +43,12 @@
       <input type="file" id="file" accept=".json,application/json" hidden>
     </div>
     <p class="book-feedback" id="book-feedback" role="status" hidden></p>
-    <section class="book-results" id="cards" data-view="card" aria-label="藏书"></section>
+    <details class="book-category-panel">
+      <summary>分类统计 <span id="category-count"></span></summary>
+      <p>占比按全架作品数计算。每本书只计入一个主类，也可同时出现在多个分类。</p>
+      <div class="book-category-cards" id="category-cards"></div>
+    </details>
+    <section class="book-results" id="cards" data-view="card" aria-label="藏书" tabindex="-1"></section>
 
     <dialog class="book-dialog" id="book-detail" aria-labelledby="book-detail-title">
       <div id="book-detail-content"></div>
