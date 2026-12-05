@@ -37,6 +37,7 @@ SHELF = "life/shelf"
 BKS = f"/{SHELF}/bks/"
 BKS_SECTIONS = (
     ("", "个人藏书"), ("recommendations/", "名人书单"),
+    ("business-reading/", "商业书单"),
     ("reading-research/", "阅读研究"), ("Energy/", "能源与技术史"),
 )
 RESEARCH_TABS = (

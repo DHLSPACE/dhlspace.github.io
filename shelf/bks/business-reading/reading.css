@@ -1,0 +1,105 @@
+.business-reading {
+  margin-inline: auto;
+  padding-block: clamp(2rem, 6vw, 4.75rem) 2rem;
+  font: 1rem/1.55 var(--station-sans, system-ui);
+  color: var(--bks-fg);
+}
+.reading-intro { margin-block-end: 1.5rem; }
+.reading-intro h1 {
+  margin: 0;
+  font: 700 clamp(2.2rem, 6.4vw, 4.3rem)/1.15 "Songti SC", Georgia, SimSun, serif;
+}
+.reading-intro p { margin: .65rem 0 0; color: var(--bks-muted); }
+.reading-paths {
+  background: var(--bks-surface);
+  border: 1px solid var(--bks-border);
+  border-radius: .7rem;
+  margin-block-end: 1.25rem;
+  padding-inline: .9rem;
+}
+.reading-paths > summary { cursor: pointer; font-weight: 650; }
+.reading-paths > ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+  list-style: none;
+  margin: 0 0 .9rem;
+  padding: 0;
+}
+.reading-paths li { display: flex; }
+.business-reading :is(input:not([type=checkbox]), select, button) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: .5rem;
+  border: 1px solid var(--bks-border);
+  background: var(--bks-surface);
+  color: var(--bks-fg);
+  font: inherit;
+  padding: .45rem .65rem;
+}
+.business-reading button { cursor: pointer; }
+.business-reading button:is(:hover, [aria-pressed=true]) { background: var(--bks-raised); border-color: var(--bks-accent); }
+.business-reading button:disabled { cursor: default; opacity: .5; }
+.reading-paths button { display: grid; width: 100%; gap: .25rem; align-content: start; text-align: left; }
+.reading-paths button span { color: var(--bks-muted); font-size: .875rem; }
+.reading-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto auto;
+  align-items: end;
+  gap: .65rem;
+}
+.reading-controls label { display: grid; gap: .2rem; min-width: 0; color: var(--bks-muted); font-size: .875rem; }
+.reading-controls :is(select, input[type=search]) { width: 100%; font-size: 1rem; }
+.reading-controls .reading-priority { display: flex; gap: .45rem; align-items: center; min-height: 44px; cursor: pointer; }
+.reading-priority input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--bks-accent); }
+.reading-result-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .35rem .75rem;
+  margin-block: 1.15rem .35rem;
+  color: var(--bks-muted);
+  font-size: .875rem;
+}
+.reading-result-bar p { margin: 0; }
+.reading-group { margin-block: .9rem 1.65rem; }
+.reading-group h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .4rem;
+  margin: 0;
+  padding: .55rem .75rem;
+  border-block: 1px solid var(--bks-border);
+  background: var(--bks-surface);
+  font-size: 1.1rem;
+}
+.reading-group h2 small { flex-shrink: 0; color: var(--bks-muted); font-weight: 400; }
+.reading-group ul { margin: 0; padding: 0; list-style: none; }
+.reading-book {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: .4rem 1rem;
+  padding: .65rem .75rem;
+  border-bottom: 1px solid var(--bks-border);
+  overflow-wrap: anywhere;
+}
+.reading-book h3 { margin: 0; font-size: 1.04rem; line-height: 1.4; }
+.reading-star { margin-inline-start: .45rem; color: var(--bks-strong); font-size: .85rem; }
+.reading-byline, .reading-focus { margin: .1rem 0 0; font-size: .9rem; }
+.reading-byline { color: var(--bks-muted); }
+.reading-isbn { color: var(--bks-muted); font-size: .85rem; }
+.reading-isbn summary { cursor: pointer; }
+.reading-isbn dl { display: grid; grid-template-columns: auto 1fr; gap: .15rem .55rem; width: fit-content; margin: 0 0 .25rem; }
+.reading-isbn dd { margin: 0; font-variant-numeric: tabular-nums; }
+.reading-source { margin-block-start: 1.25rem; color: var(--bks-muted); font-size: .85rem; }
+@media (max-width: 720px) {
+  .reading-paths > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reading-controls { grid-template-columns: minmax(0, 1fr) auto; }
+  .reading-controls label:has(input[type=search]), .reading-controls label:has(select) { grid-column: 1 / -1; }
+}
+@media (max-width: 470px) {
+  .reading-paths > ol, .reading-book { grid-template-columns: minmax(0, 1fr); }
+}

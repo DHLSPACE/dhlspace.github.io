@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <title>商业参考书单 · Bks</title>
+  <link rel="stylesheet" href="../ui/theme.css?v=20261201-mono">
+  <script src="../ui/theme.js?v=20261201-mono"></script>
+  <link rel="stylesheet" href="./reading.css" data-bks-style>
+</head>
+<body data-bks-module="./reading.mjs">
+  <main class="wrap business-reading">
+    <header class="reading-intro">
+      <h1>商业参考书单</h1>
+      <p>从战略、工厂经营与销售，到会计、资本与产业法律。</p>
+    </header>
+
+    <details class="reading-paths">
+      <summary>六步阅读路线</summary>
+      <ol id="reading-paths"></ol>
+    </details>
+
+    <form class="reading-controls" aria-label="筛选参考书目">
+      <label>搜索书目<input id="reading-search" type="search" enterkeyhint="search" placeholder="书名、作者、主题或 ISBN"></label>
+      <label>专题<select id="reading-topic"><option value="">全部专题</option></select></label>
+      <label class="reading-priority"><input id="reading-priority" type="checkbox">仅看 ★</label>
+      <button type="button" id="reading-reset">清除筛选</button>
+    </form>
+
+    <div class="reading-result-bar">
+      <p id="reading-count" role="status" tabindex="-1"></p>
+      <button type="button" id="reading-export">导出当前书单 CSV</button>
+    </div>
+    <div id="reading-results"></div>
+
+    <noscript><p>启用 JavaScript 后即可浏览和筛选参考书目。</p></noscript>
+    <footer class="reading-source">书目、路线与 ★ 标记整理自推荐正文。ISBN 为原文提供的版本线索。</footer>
+
+    <template id="reading-book">
+      <li class="reading-book">
+        <div>
+          <h3><span data-title></span><span class="reading-star" data-star role="img" aria-label="正文标星" hidden>★</span></h3>
+          <p class="reading-byline" data-original lang="en"></p>
+          <p class="reading-byline" data-author></p>
+        </div>
+        <div>
+          <p class="reading-focus" data-focus></p>
+          <details class="reading-isbn" data-editions hidden>
+            <summary>ISBN 版本线索</summary>
+            <dl>
+              <dt>英文版</dt><dd data-isbn-en></dd>
+              <dt>中文版</dt><dd data-isbn-zh></dd>
+            </dl>
+          </details>
+        </div>
+      </li>
+    </template>
+  </main>
+</body>
+</html>
