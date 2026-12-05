@@ -83,6 +83,22 @@ body:has(.bks-books) {
 }
 .book-data-menu button { text-align: left; border-color: transparent; }
 
+.book-page-bar, .book-page-links, .book-page-bar label {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.book-page-bar { justify-content: space-between; flex-wrap: wrap; margin-block: .65rem .75rem; }
+.book-page-bar label { color: var(--bks-muted); white-space: nowrap; }
+.book-page-links { justify-content: end; }
+.book-page-links[hidden] { display: none; }
+.book-page-footer { margin-block-start: .75rem; }
+.book-page-bar select, .book-page-links :is(button, select) {
+  min-height: 2.25rem;
+  padding-inline: .5rem;
+}
+.bks-books .book-page-links button:disabled { opacity: .42; cursor: default; }
+
 .book-category-panel {
   margin: 0 0 .75rem;
   border: 1px solid var(--bks-border);
@@ -259,5 +275,6 @@ body:has(.bks-books) {
   .book-actions :is(button, summary) { padding-inline: .45rem; }
 }
 @media (pointer: coarse) {
-  .book-actions :is(button, summary), .book-fields select { min-height: 2.75rem; }
+  .book-actions :is(button, summary), .book-fields select,
+  .book-page-bar select, .book-page-links :is(button, select) { min-height: 2.75rem; }
 }

@@ -2103,36 +2103,36 @@
     }
   ],
   "shelf": {
-    "total": 140,
+    "total": 150,
     "statuses": {
-      "未标记": 127,
+      "未标记": 137,
       "已读": 11,
       "在读": 2
     },
     "formats": {
-      "EPUB": 120,
-      "PDF": 6,
-      "MOBI": 1,
+      "EPUB": 131,
+      "PDF": 11,
+      "MOBI": 2,
       "AZW3": 1
     },
     "categories": {
-      "商业与企业史": 17,
+      "商业与企业史": 19,
       "经济金融": 10,
       "人物传记": 38,
       "文学与其他": 15,
-      "科学技术史": 29,
+      "科学技术史": 34,
       "政治法律": 3,
-      "历史与文明": 15,
+      "历史与文明": 16,
       "哲学与伦理": 1,
       "科幻小说": 7,
-      "科学与科普": 4,
+      "科学与科普": 6,
       "工程技术": 1
     },
     "verification": {
       "本地文件已核验": 47,
       "文件存在待修复": 4,
       "截图／OCR 待核验": 63,
-      "书目已确认": 26
+      "书目已确认": 36
     },
     "works": [
       {
@@ -3253,6 +3253,86 @@
         "original": "Molecules That Changed the World",
         "category": "科学技术史",
         "genre": "有机化学史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-141",
+        "title": "富饶的地球：弗里茨·哈伯、卡尔·博施与世界粮食生产的变革",
+        "original": "Enriching the Earth: Fritz Haber, Carl Bosch, and the Transformation of World Food Production",
+        "category": "科学技术史",
+        "genre": "农业与化工史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-142",
+        "title": "知识与竞争优势：企业、技术与国家制度的共同演化",
+        "original": "Knowledge and Competitive Advantage: The Coevolution of Firms, Technology, and National Institutions",
+        "category": "商业与企业史",
+        "genre": "产业创新史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-143",
+        "title": "分子展览",
+        "original": "Molecules at an Exhibition: Portraits of Intriguing Materials in Everyday Life",
+        "category": "科学与科普",
+        "genre": "化学科普",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-144",
+        "title": "肥皂、科学与平板电视：液晶史",
+        "original": "Soap, Science, and Flat-Screen TVs: A History of Liquid Crystals",
+        "category": "科学技术史",
+        "genre": "液晶与显示技术史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-145",
+        "title": "消失的勺子",
+        "original": "The Disappearing Spoon: And Other True Tales of Madness, Love, and the History of the World from the Periodic Table of the Elements",
+        "category": "科学与科普",
+        "genre": "化学元素科普",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-146",
+        "title": "色彩的化学史",
+        "original": "The Chemical History of Color",
+        "category": "科学技术史",
+        "genre": "色彩与化学史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-147",
+        "title": "国际化学工业史",
+        "original": "A History of the International Chemical Industry",
+        "category": "科学技术史",
+        "genre": "化学工业史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-148",
+        "title": "化学改变世界",
+        "original": "The Chemical Age: How Chemists Fought Famine and Disease, Killed Millions, and Changed Our Relationship with the Earth",
+        "category": "科学技术史",
+        "genre": "化学与社会史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-149",
+        "title": "甜与权力：糖在近代历史上的地位",
+        "original": "Sweetness and Power: The Place of Sugar in Modern History",
+        "category": "历史与文明",
+        "genre": "饮食史与历史人类学",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-150",
+        "title": "蓄势而成：科学设计公司的故事",
+        "original": "Primed for Success: The Story of Scientific Design Company",
+        "category": "商业与企业史",
+        "genre": "化工企业史",
         "status": "未标记"
       }
     ]

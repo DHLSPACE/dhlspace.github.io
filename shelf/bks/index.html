@@ -48,7 +48,23 @@
       <p>占比按全架作品数计算。每本书只计入一个主类，也可同时出现在多个分类。</p>
       <div class="book-category-cards" id="category-cards"></div>
     </details>
+    <div class="book-page-bar" id="page-top">
+      <label>每页 <select id="page-size" aria-label="每页展示数量">
+        <option value="30">30 部</option><option value="60">60 部</option>
+        <option value="90">90 部</option><option value="120">120 部</option>
+      </select></label>
+      <nav class="book-page-links" aria-label="书架分页" hidden>
+        <button type="button" data-page-step="-1" aria-label="上一页">上页</button>
+        <select data-page-index aria-label="页码"></select>
+        <button type="button" data-page-step="1" aria-label="下一页">下页</button>
+      </nav>
+    </div>
     <section class="book-results" id="cards" data-view="card" aria-label="藏书" tabindex="-1"></section>
+    <nav class="book-page-links book-page-footer" aria-label="书架分页（页尾）" hidden>
+      <button type="button" data-page-step="-1" aria-label="上一页">上页</button>
+      <select data-page-index aria-label="页码"></select>
+      <button type="button" data-page-step="1" aria-label="下一页">下页</button>
+    </nav>
 
     <dialog class="book-dialog" id="book-detail" aria-labelledby="book-detail-title">
       <div id="book-detail-content"></div>

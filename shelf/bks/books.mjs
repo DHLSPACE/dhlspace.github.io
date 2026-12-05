@@ -134,11 +134,21 @@ const BASE=[
   {"id":"bks-133","title":"失乐园","original":"Paradise Lost","author":"John Milton（约翰·弥尔顿）","category":"文学与其他","genre":"史诗","format":[],"verify":"书目已确认","status":"未标记","note":"","date":"2026-12-04","editions":[{"language":"zh","isbn":"9787532756674","label":"上海译文出版社"},{"language":"en","isbn":"9780241240618","label":"Penguin Classics"}]},
   {"id":"bks-134","title":"伊利亚特","original":"The Iliad","author":"Homer（荷马）","category":"文学与其他","genre":"古希腊史诗","format":[],"verify":"书目已确认","status":"未标记","note":"馆藏英文版为 Emily Wilson 译本。","date":"2026-12-04","topics":["历史与文明"],"editions":[{"language":"en","isbn":"9781324001805","label":"W. W. Norton · Emily Wilson 译 · 精装"},{"language":"en","isbn":"9781324076148","label":"W. W. Norton · Emily Wilson 译 · 平装"}],"originalTitle":"Ἰλιάς"},
   {"id":"bks-135","title":"自私的基因","original":"The Selfish Gene","author":"Richard Dawkins（理查德·道金斯）","category":"科学与科普","genre":"演化生物学","format":["EPUB"],"verify":"书目已确认","status":"未标记","note":"","date":"2026-12-04","editions":[{"language":"zh","isbn":"9787508694498","label":"中信出版集团 · 40 周年增订版"},{"language":"en","isbn":"9780198788607","label":"Oxford University Press · 40 周年版"}]},
-  {"id":"bks-136","title":"10颗小药丸：植物、粉末与片剂如何重塑世界","original":"Ten Drugs: How Plants, Powders, and Pills Have Shaped the History of Medicine","author":"Thomas Hager（托马斯·海格）","category":"科学技术史","genre":"医药史","topics":["医学与公共卫生"],"editions":[{"language":"zh","isbn":"9787521744880","label":"中信出版集团"},{"language":"en","isbn":"9781419734403","label":"Abrams Press · 精装"},{"language":"en","isbn":"9781419735226","label":"Abrams Press · 平装"}],"format":[],"verify":"书目已确认","status":"未标记","note":"以十种药物为线索，讲述它们怎样改变医学和日常生活。","date":"2026-12-04"},
-  {"id":"bks-137","title":"致命卡特尔：纳粹德国的化学工业巨兽","original":"Hell’s Cartel: I.G. Farben and the Making of Hitler’s War Machine","author":"Diarmuid Jeffreys（迪尔米德·杰弗里斯）","category":"商业与企业史","genre":"化学工业史","topics":["科学技术史","历史与文明","军事与战略"],"editions":[{"language":"zh","isbn":"9787522813349","label":"社会科学文献出版社 · 甲骨文"},{"language":"en","isbn":"9780747580928","label":"Bloomsbury"},{"language":"en","isbn":"9781466833296","label":"Metropolitan Books · 电子书"}],"format":[],"verify":"书目已确认","status":"未标记","note":"讲述德国法本公司（I.G. Farben）的发展及其与纳粹战争经济的关系。","date":"2026-12-04"},
+  {"id":"bks-136","title":"10颗小药丸：植物、粉末与片剂如何重塑世界","original":"Ten Drugs: How Plants, Powders, and Pills Have Shaped the History of Medicine","author":"Thomas Hager（托马斯·海格）","category":"科学技术史","genre":"医药史","topics":["医学与公共卫生"],"editions":[{"language":"zh","isbn":"9787521744880","label":"中信出版集团"},{"language":"en","isbn":"9781419734403","label":"Abrams Press · 精装"},{"language":"en","isbn":"9781419735226","label":"Abrams Press · 平装"}],"format":["EPUB"],"verify":"书目已确认","status":"未标记","note":"以十种药物为线索，讲述它们怎样改变医学和日常生活。","date":"2026-12-04"},
+  {"id":"bks-137","title":"致命卡特尔：纳粹德国的化学工业巨兽","original":"Hell’s Cartel: I.G. Farben and the Making of Hitler’s War Machine","author":"Diarmuid Jeffreys（迪尔米德·杰弗里斯）","category":"商业与企业史","genre":"化学工业史","topics":["科学技术史","历史与文明","军事与战略"],"editions":[{"language":"zh","isbn":"9787522813349","label":"社会科学文献出版社 · 甲骨文"},{"language":"en","isbn":"9780747580928","label":"Bloomsbury"},{"language":"en","isbn":"9781466833296","label":"Metropolitan Books · 电子书"}],"format":["EPUB"],"verify":"书目已确认","status":"未标记","note":"讲述德国法本公司（I.G. Farben）的发展及其与纳粹战争经济的关系。","date":"2026-12-04"},
   {"id":"bks-138","title":"食物与厨艺","original":"On Food and Cooking: The Science and Lore of the Kitchen","author":"Harold McGee（哈洛德·马基）","category":"科学与科普","genre":"食物科学","topics":["历史与文明"],"editions":[{"language":"zh","isbn":"9787805015552","label":"简中 · 奶、蛋、肉、鱼"},{"language":"zh","isbn":"9787805015538","label":"简中 · 蔬、果、香料、谷物"},{"language":"zh","isbn":"9787805015545","label":"简中 · 面食、酱料、甜点、饮料"},{"language":"zh","isbn":"9786267561324","label":"繁中 · 大家出版 · 三册套书第 2 版"},{"language":"en","isbn":"9780684800011","label":"Scribner · 2004 修订版"}],"format":[],"verify":"书目已确认","status":"未标记","note":"同一作品的中文译本分三册，分别讨论奶、蛋、肉、鱼，蔬、果、香料、谷物，以及面食、酱料、甜点、饮料。","date":"2026-12-04"},
   {"id":"bks-139","title":"阿司匹林传奇","original":"Aspirin: The Remarkable Story of a Wonder Drug","author":"Diarmuid Jeffreys（迪尔米德·杰弗里斯）","category":"科学技术史","genre":"药物史","topics":["医学与公共卫生","商业与企业史"],"editions":[{"language":"zh","isbn":"9787108034090","label":"生活·读书·新知三联书店"},{"language":"zh","isbn":"9787505742581","label":"中国友谊出版公司"},{"language":"en","isbn":"9780747570837","label":"Bloomsbury · 英版副题 The Extraordinary Story of a Wonder Drug"}],"format":[],"verify":"书目已确认","status":"未标记","note":"围绕阿司匹林的发现、工业化和传播讲述药物史。","date":"2026-12-04"},
-  {"id":"bks-140","title":"改变世界的分子","original":"Molecules That Changed the World","author":"K. C. Nicolaou（K. C. 尼古拉乌）、Tamsyn Montagnon（塔姆辛·蒙塔尼翁）","category":"科学技术史","genre":"有机化学史","topics":["科学与科普","医学与公共卫生"],"editions":[{"language":"en","isbn":"9783527309832","label":"Wiley-VCH"}],"format":[],"verify":"书目已确认","status":"未标记","note":"以有代表性的分子为例，讲述化学合成史及其对社会的影响。","date":"2026-12-04"}
+  {"id":"bks-140","title":"改变世界的分子","original":"Molecules That Changed the World","author":"K. C. Nicolaou（K. C. 尼古拉乌）、Tamsyn Montagnon（塔姆辛·蒙塔尼翁）","category":"科学技术史","genre":"有机化学史","topics":["科学与科普","医学与公共卫生"],"editions":[{"language":"en","isbn":"9783527309832","label":"Wiley-VCH"}],"format":[],"verify":"书目已确认","status":"未标记","note":"以有代表性的分子为例，讲述化学合成史及其对社会的影响。","date":"2026-12-04"},
+  {"id":"bks-141","title":"富饶的地球：弗里茨·哈伯、卡尔·博施与世界粮食生产的变革","original":"Enriching the Earth: Fritz Haber, Carl Bosch, and the Transformation of World Food Production","author":"Vaclav Smil（瓦茨拉夫·斯米尔）","category":"科学技术史","genre":"农业与化工史","format":["EPUB","PDF"],"topics":["历史与文明","工程技术"],"editions":[{"language":"en","isbn":"9780262693134","label":"MIT Press · 平装"}],"verify":"书目已确认","status":"未标记","note":"讲述合成氨工业如何影响农业与世界粮食生产。 馆藏含 AI 辅助简体中译本。","date":"2026-12-05"},
+  {"id":"bks-142","title":"知识与竞争优势：企业、技术与国家制度的共同演化","original":"Knowledge and Competitive Advantage: The Coevolution of Firms, Technology, and National Institutions","author":"Johann Peter Murmann（约翰·彼得·穆尔曼）","category":"商业与企业史","genre":"产业创新史","format":["EPUB","PDF"],"topics":["科学技术史","经济金融"],"editions":[{"language":"en","isbn":"9780521813297","label":"Cambridge University Press · 精装"},{"language":"en","isbn":"9780511510953","label":"Cambridge University Press · 电子版"}],"verify":"书目已确认","status":"未标记","note":"以合成染料产业为案例，比较企业能力、技术变化和制度环境的相互影响。 馆藏含 AI 辅助简体中译本。","date":"2026-12-05"},
+  {"id":"bks-143","title":"分子展览","original":"Molecules at an Exhibition: Portraits of Intriguing Materials in Everyday Life","author":"John Emsley（约翰·埃姆斯利）","category":"科学与科普","genre":"化学科普","format":["EPUB","MOBI"],"topics":["能源与材料"],"editions":[{"language":"en","isbn":"9780198502661","label":"Oxford University Press · 精装"},{"language":"en","isbn":"9780198503798","label":"Oxford University Press · 平装"}],"verify":"书目已确认","status":"未标记","note":"从日常用品出发，介绍其中的分子及其性质。 馆藏含 AI 辅助简体中译本。","date":"2026-12-05"},
+  {"id":"bks-144","title":"肥皂、科学与平板电视：液晶史","original":"Soap, Science, and Flat-Screen TVs: A History of Liquid Crystals","author":"David Dunmur（戴维·邓默）、Tim Sluckin（蒂姆·斯勒金）","category":"科学技术史","genre":"液晶与显示技术史","format":["EPUB","PDF"],"topics":["工程技术","能源与材料"],"editions":[{"language":"en","isbn":"9780198700838","label":"Oxford University Press · 平装"}],"verify":"书目已确认","status":"未标记","note":"从液晶的发现讲到液晶显示技术的应用。 馆藏含 AI 辅助简体中译本。","date":"2026-12-05"},
+  {"id":"bks-145","title":"消失的勺子","original":"The Disappearing Spoon: And Other True Tales of Madness, Love, and the History of the World from the Periodic Table of the Elements","author":"Sam Kean（山姆·基恩）","category":"科学与科普","genre":"化学元素科普","format":["EPUB"],"topics":["科学技术史"],"editions":[{"language":"zh","isbn":"9787544841658","label":"接力出版社 · 《元素的盛宴》"},{"language":"zh","isbn":"9787574202122","label":"天津科学技术出版社 · 《元素的盛宴》彩图升级版"},{"language":"en","isbn":"9780316051644","label":"Little, Brown"},{"language":"en","isbn":"9780316089081","label":"Little, Brown · 电子版"}],"verify":"书目已确认","status":"未标记","note":"围绕元素周期表讲述发现、争议与人物故事。 馆藏含 AI 辅助简体中译本。","date":"2026-12-05"},
+  {"id":"bks-146","title":"色彩的化学史","original":"The Chemical History of Color","author":"Mary Virginia Orna（玛丽·弗吉尼娅·奥尔纳）","category":"科学技术史","genre":"色彩与化学史","format":["EPUB"],"topics":["能源与材料","科学与科普"],"editions":[{"language":"en","isbn":"9783642326417","label":"Springer · 平装"},{"language":"en","isbn":"9783642326424","label":"Springer · 电子版"}],"verify":"书目已确认","status":"未标记","note":"从天然颜料和合成染料讲到色彩在化学分析中的应用。 馆藏含 AI 辅助简体中译本。","date":"2026-12-05"},
+  {"id":"bks-147","title":"国际化学工业史","original":"A History of the International Chemical Industry","author":"Fred Aftalion（弗雷德·阿夫塔利翁）","category":"科学技术史","genre":"化学工业史","format":["PDF"],"topics":["商业与企业史","工程技术"],"editions":[{"language":"en","isbn":"9780941901291","label":"Chemical Heritage Press · 修订版"}],"verify":"书目已确认","status":"未标记","note":"从国际视角考察化学科学与化学工业的发展。","date":"2026-12-05"},
+  {"id":"bks-148","title":"化学改变世界","original":"The Chemical Age: How Chemists Fought Famine and Disease, Killed Millions, and Changed Our Relationship with the Earth","author":"Frank A. von Hippel（弗兰克·A. 冯·希佩尔）","category":"科学技术史","genre":"化学与社会史","format":["EPUB"],"topics":["历史与文明","医学与公共卫生"],"editions":[{"language":"zh","isbn":"9787229170752","label":"重庆出版社 · 胡婷婷译"},{"language":"en","isbn":"9780226697246","label":"University of Chicago Press · 精装"},{"language":"en","isbn":"9780226697383","label":"University of Chicago Press · 电子版"}],"verify":"书目已确认","status":"未标记","note":"讨论化学技术怎样改变公共卫生、农业和人与环境的关系。","date":"2026-12-05"},
+  {"id":"bks-149","title":"甜与权力：糖在近代历史上的地位","original":"Sweetness and Power: The Place of Sugar in Modern History","author":"Sidney W. Mintz（西德尼·W. 明茨）","category":"历史与文明","genre":"饮食史与历史人类学","format":["EPUB"],"topics":["经济金融"],"editions":[{"language":"zh","isbn":"9787100062626","label":"商务印书馆"},{"language":"en","isbn":"9780140092332","label":"Penguin Books"}],"verify":"书目已确认","status":"未标记","note":"以糖的生产和消费为线索，追溯种植园、贸易与劳工制度。","date":"2026-12-05"},
+  {"id":"bks-150","title":"蓄势而成：科学设计公司的故事","original":"Primed for Success: The Story of Scientific Design Company","author":"Peter H. Spitz（彼得·H. 斯皮茨）","category":"商业与企业史","genre":"化工企业史","format":["EPUB","PDF"],"topics":["科学技术史","工程技术"],"editions":[{"language":"en","isbn":"9783030123130","label":"Springer · 精装"},{"language":"en","isbn":"9783030123147","label":"Springer · 电子版"}],"verify":"书目已确认","status":"未标记","note":"讲述 Scientific Design Company 的创立及其在石化工艺产业化中的发展。 馆藏含 AI 辅助简体中译本。","date":"2026-12-05"}
 ];
 
 const STATUS = ["未标记", "待读", "在读", "已读", "暂缓"];
@@ -232,12 +242,15 @@ export function init(view, url) {
   const catalogKey = "bks-private-catalog-v1";
   const statusKey = "bks-reading-status-v1";
   const viewKey = "bks-catalog-view-v1";
+  const pageSizeKey = "bks-page-size-v1";
   const $ = id => view.querySelector("#" + id);
   const results = $("cards");
   const dialog = $("book-detail");
   const formDialog = $("modal");
   const form = $("form");
   const search = $("search");
+  const pageSize = $("page-size");
+  const pageLinks = view.querySelectorAll(".book-page-links");
   const dataMenu = view.querySelector(".book-data");
   const viewButtons = view.querySelectorAll(".book-views button");
   const savedBooks = readStorage(catalogKey, []);
@@ -247,6 +260,9 @@ export function init(view, url) {
   let extra = Array.isArray(savedBooks) ? savedBooks : [];
   let layout = readStorage(viewKey, "card") === "list" ? "list" : "card";
   let reverse = false;
+  const savedPageSize = String(readStorage(pageSizeKey, "30"));
+  if ([...pageSize.options].some(option => option.value === savedPageSize)) pageSize.value = savedPageSize;
+  let page = 1;
   let catalog = new Map();
   let detailTrigger;
 
@@ -302,6 +318,20 @@ export function init(view, url) {
       }).join("");
   }
 
+  function updatePageLinks(pageCount) {
+    for (const links of pageLinks) {
+      const picker = links.querySelector("[data-page-index]");
+      if (picker.options.length !== pageCount) {
+        picker.replaceChildren(...Array.from({length: pageCount}, (_, i) =>
+          new Option(`${i + 1} / ${pageCount}`, String(i + 1))));
+      }
+      picker.value = String(page);
+      links.querySelector('[data-page-step="-1"]').disabled = page <= 1;
+      links.querySelector('[data-page-step="1"]').disabled = page >= pageCount;
+      links.hidden = pageCount <= 1;
+    }
+  }
+
   function render() {
     const all = books();
     const query = search.value.trim().toLocaleLowerCase();
@@ -320,11 +350,15 @@ export function init(view, url) {
     catalog = new Map(all.map(book => [book.id, book]));
     results.dataset.view = layout;
     $("count").textContent = list.length === all.length ? `${all.length} 部作品` : `${list.length} / ${all.length} 部作品`;
+    const size = Number(pageSize.value);
+    const pageCount = Math.ceil(list.length / size);
+    page = Math.max(1, Math.min(page, pageCount));
+    updatePageLinks(pageCount);
     if (!list.length) {
       results.innerHTML = '<p class="book-empty">没有匹配的书目</p>';
       return;
     }
-    results.innerHTML = list.map(book => {
+    results.innerHTML = list.slice((page - 1) * size, page * size).map(book => {
       const id = escapeHtml(book.id);
       const category = `<span class="book-category">${escapeHtml(primaryCategory(book))}</span>`;
       const author = `<span class="book-author">${escapeHtml(book.author)}</span>`;
@@ -343,6 +377,35 @@ export function init(view, url) {
   function syncLayout() {
     viewButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.view === layout)));
     render();
+  }
+
+  function firstPage() {
+    page = 1;
+    render();
+  }
+
+  pageSize.addEventListener("change", () => {
+    try { localStorage.setItem(pageSizeKey, JSON.stringify(pageSize.value)); } catch {}
+    firstPage();
+  });
+
+  for (const links of pageLinks) {
+    const picker = links.querySelector("[data-page-index]");
+    function goToPage(number, control) {
+      page = number;
+      render();
+      if (links.classList.contains("book-page-footer")) {
+        $("page-top").scrollIntoView({block: "start"});
+        $("page-top").querySelector("[data-page-index]").focus({preventScroll: true});
+      } else if (control.disabled) {
+        picker.focus({preventScroll: true});
+      }
+    }
+    links.addEventListener("click", event => {
+      const button = event.target.closest("[data-page-step]");
+      if (button) goToPage(page + Number(button.dataset.pageStep), button);
+    });
+    picker.addEventListener("change", () => goToPage(Number(picker.value), picker));
   }
 
   for (const button of viewButtons) {
@@ -376,7 +439,7 @@ export function init(view, url) {
     $("cat").value = button.dataset.categoryFilter;
     $("status").value = "";
     search.value = "";
-    render();
+    firstPage();
     results.focus({preventScroll: true});
     results.scrollIntoView({block: "start"});
   });
@@ -430,13 +493,13 @@ export function init(view, url) {
     }
   });
 
-  search.addEventListener("input", render);
-  $("cat").addEventListener("change", render);
-  $("status").addEventListener("change", render);
+  search.addEventListener("input", firstPage);
+  $("cat").addEventListener("change", firstPage);
+  $("status").addEventListener("change", firstPage);
   $("sort").addEventListener("click", () => {
     reverse = !reverse;
     $("sort").textContent = reverse ? "书名 ↓" : "书名 ↑";
-    render();
+    firstPage();
   });
 
   function download(name, content, type) {
@@ -522,7 +585,7 @@ export function init(view, url) {
     search.value = title;
     $("cat").value = "";
     $("status").value = "";
-    render();
+    firstPage();
     feedback("已添加到本机藏书。");
   });
 
