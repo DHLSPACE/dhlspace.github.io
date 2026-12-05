@@ -163,7 +163,11 @@ def build_semester(life):
     semester = life / "school" / "semester"
     records = read_records(semester / "semester.xlsx")
     data = json.dumps(records, ensure_ascii=False, separators=(",", ":"))
-    (semester / "data.js").write_text(f"globalThis.semesterRecords = {data};\n", encoding="utf-8")
+    (semester / "data.js").write_text(f"globalThis.semesterRecords = {data};\n", encoding="utf-8", newline="\n")
+    # Keep cache keys the same on Windows checkouts and the Linux Pages build.
+    for name in ("semester.css", "semester.js"):
+        asset = semester / name
+        asset.write_text(asset.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
     hashes = {
         name: sha256((semester / name).read_bytes()).hexdigest()[:12]
         for name in ("semester.css", "semester.js", "data.js", "semester.xlsx")
@@ -178,11 +182,11 @@ def build_semester(life):
       <ul class="station-list">
         <li><a href="/life/school/"><span aria-hidden="true">/</span>school</a></li>
         <li><a href="/life/shelf/"><span aria-hidden="true">/</span>shelf</a></li>
-      </ul>"""), encoding="utf-8")
+      </ul>"""), encoding="utf-8", newline="\n")
     (life / "school" / "index.html").write_text(page("School", """<h1><span aria-hidden="true">/</span>school</h1>
       <ul class="station-list"><li><a href="/life/school/semester/"><span aria-hidden="true">/</span>semester</a></li></ul>
       <p class="school-context">国内外高校培养方案、课程、教材与实践资料。</p>""",
-      parent='<a href="/life/">Life</a>', assets=style), encoding="utf-8")
+      parent='<a href="/life/">Life</a>', assets=style), encoding="utf-8", newline="\n")
 
     tabs = {"": "总览", **{key: value[0] for key, value in SECTIONS.items()}}
     for key, label in tabs.items():
@@ -224,5 +228,5 @@ def build_semester(life):
             folder = semester
         (folder / "index.html").write_text(
             page("Semester" if not key else label + " | Semester", header + nav_html + section,
-                 parent=links, assets=style + (scripts if key else "")), encoding="utf-8",
+                 parent=links, assets=style + (scripts if key else "")), encoding="utf-8", newline="\n",
         )
