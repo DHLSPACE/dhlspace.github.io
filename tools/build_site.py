@@ -6,6 +6,8 @@ from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urljoin
 
+from build_semester import build_semester
+
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
@@ -15,7 +17,7 @@ OUT = ROOT / "_site"
 PRESERVED = ("html-2d-svg-subagent", "date-invite")
 
 JUMP_PAGES = {
-    "shelf/knowledge/index.html", "shelf/fl/index.html", "si/index.html",
+    "life/shelf/knowledge/index.html", "life/shelf/fl/index.html", "si/index.html",
     "business/index.html", "business/anthropic/index.html", "business/us-stocks/index.html",
 }
 
@@ -31,7 +33,8 @@ THEME = """<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="stylesheet" href="/site-assets/subsites.css?v=2">
 """
 
-BKS = "/shelf/bks/"
+SHELF = "life/shelf"
+BKS = f"/{SHELF}/bks/"
 BKS_SECTIONS = (
     ("", "个人藏书"), ("recommendations/", "名人书单"),
     ("reading-research/", "阅读研究"), ("Energy/", "能源与技术史"),
@@ -56,7 +59,7 @@ def bks_links(parent, items, current, section_links=False):
 
 def add_bks_navigation(page):
     html = page.read_text(encoding="utf-8")
-    relative = page.relative_to(OUT / "shelf" / "bks")
+    relative = page.relative_to(OUT / SHELF / "bks")
     directory = relative.parent.as_posix()
     current = BKS if directory == "." else f"{BKS}{directory}/"
     if directory == ".":
@@ -78,7 +81,7 @@ def add_bks_navigation(page):
 <header class="bks-shell" data-bks-shell>
   <div class="bks-shell-inner">
     <div class="bks-mast">
-      <div class="bks-location"><a href="/shelf/">Shelf</a><span aria-hidden="true">/</span><a href="{BKS}">Bks</a></div>
+      <div class="bks-location"><a href="/life/">Life</a><span aria-hidden="true">/</span><a href="/{SHELF}/">Shelf</a><span aria-hidden="true">/</span><a href="{BKS}">Bks</a></div>
       <label class="bks-theme"><span>主题</span><select aria-label="主题" data-bks-theme-control>
         <option value="black">纯黑</option><option value="white">纯白</option><option value="gray">烟灰</option>
         <option value="gradient">灰阶渐变</option><option value="system">随系统</option>
@@ -157,6 +160,16 @@ def case_alias(route, previous):
         redirect(page, target)
 
 
+def update_shelf_links():
+    attribute = re.compile(r"""(\b(?:href|src)=["'](?:https://162383\.xyz)?)/shelf/""")
+    for route in (SHELF, "about", "projects", "links"):
+        for page in (OUT / route).rglob("*.html"):
+            html = page.read_text(encoding="utf-8")
+            updated = attribute.sub(lambda match: f"{match[1]}/{SHELF}/", html)
+            if html != updated:
+                page.write_text(updated, encoding="utf-8", newline="\n")
+
+
 def build():
     if OUT.is_symlink() or OUT.resolve().parent != ROOT:
         raise ValueError(f"Unsafe build directory: {OUT}")
@@ -171,10 +184,12 @@ def build():
 
     for route in PRESERVED:
         shutil.copytree(ROOT / route, OUT / route)
-    for route in ("site-assets", "legacy-assets", "hm", "about", "projects", "links", "sc", "sch-doc"):
+    for route in ("site-assets", "legacy-assets", "hm", "about", "projects", "links", "sc", "sch-doc", "life"):
         shutil.copytree(PUBLIC / route, OUT / route)
-    shutil.copytree(ROOT / "shelf", OUT / "shelf",
+    shutil.copytree(ROOT / "shelf", OUT / SHELF,
                     ignore=shutil.ignore_patterns("local-knowledge", "__pycache__", "AGENTS.md"))
+    build_semester(OUT / "life")
+    update_shelf_links()
     for source, route in (("Business", "business"), ("si", "si")):
         shutil.copytree(ROOT / source, OUT / route, ignore=shutil.ignore_patterns("local-knowledge", "__pycache__"))
 
@@ -184,8 +199,8 @@ def build():
     for route in ("business", "si"):
         for page in (OUT / route).rglob("index.html"):
             add_station_style(page, route)
-    for page in (OUT / "shelf").rglob("index.html"):
-        section = page.relative_to(OUT / "shelf").parts[0]
+    for page in (OUT / SHELF).rglob("index.html"):
+        section = page.relative_to(OUT / SHELF).parts[0]
         route = {"knowledge": "shelf", "index.html": "collections"}.get(section, section)
         if section == "bks":
             add_bks_navigation(page)
@@ -203,11 +218,12 @@ def build():
     redirect(OUT / "project" / "index.html", "/projects/")
     shutil.copytree(OUT / "business" / "anthropic", OUT / "anthropic")
     redirect(OUT / "anthropic" / "index.html", "/business/anthropic/")
-    case_alias("shelf/bks", "bks")
-    case_alias("shelf/bks", "Bks")
+    case_alias(SHELF, "shelf")
+    case_alias(f"{SHELF}/bks", "bks")
+    case_alias(f"{SHELF}/bks", "Bks")
     for alias in ("bks", "Bks"):
         redirect(OUT / alias / "shelf" / "index.html", BKS)
-    redirect(OUT / "fl" / "index.html", "/shelf/fl/")
+    redirect(OUT / "fl" / "index.html", f"/{SHELF}/fl/")
     case_alias("business", "Business")
 
 
