@@ -2103,25 +2103,26 @@
     }
   ],
   "shelf": {
-    "total": 150,
+    "total": 172,
     "statuses": {
-      "未标记": 137,
+      "未标记": 159,
       "已读": 11,
       "在读": 2
     },
     "formats": {
-      "EPUB": 131,
-      "PDF": 11,
+      "EPUB": 161,
+      "PDF": 25,
       "MOBI": 2,
-      "AZW3": 1
+      "AZW3": 1,
+      "TXT": 1
     },
     "categories": {
-      "商业与企业史": 19,
-      "经济金融": 10,
-      "人物传记": 38,
+      "商业与企业史": 27,
+      "经济金融": 14,
+      "人物传记": 40,
       "文学与其他": 15,
-      "科学技术史": 34,
-      "政治法律": 3,
+      "科学技术史": 41,
+      "政治法律": 4,
       "历史与文明": 16,
       "哲学与伦理": 1,
       "科幻小说": 7,
@@ -2132,7 +2133,7 @@
       "本地文件已核验": 47,
       "文件存在待修复": 4,
       "截图／OCR 待核验": 63,
-      "书目已确认": 36
+      "书目已确认": 58
     },
     "works": [
       {
@@ -3333,6 +3334,182 @@
         "original": "Primed for Success: The Story of Scientific Design Company",
         "category": "商业与企业史",
         "genre": "化工企业史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-151",
+        "title": "规模与范围：工业资本主义的原动力",
+        "original": "Scale and Scope: The Dynamics of Industrial Capitalism",
+        "category": "商业与企业史",
+        "genre": "比较企业史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-152",
+        "title": "莱纳斯·鲍林与生命的化学",
+        "original": "Linus Pauling and the Chemistry of Life",
+        "category": "人物传记",
+        "genre": "化学家传记",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-153",
+        "title": "彩虹制造者：西欧合成染料工业的起源",
+        "original": "The Rainbow Makers: The Origins of the Synthetic Dyestuffs Industry in Western Europe",
+        "category": "科学技术史",
+        "genre": "染料工业史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-154",
+        "title": "图像与实在：凯库勒、科普与科学想象力",
+        "original": "Image and Reality: Kekulé, Kopp, and the Scientific Imagination",
+        "category": "科学技术史",
+        "genre": "化学思想史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-155",
+        "title": "加成、消除与取代：发现与发展",
+        "original": "Addition, Elimination and Substitution: Markovnikov, Hofmann, Zaitsev and Walden: Discovery and Development",
+        "category": "科学技术史",
+        "genre": "有机化学反应史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-156",
+        "title": "追寻分子",
+        "original": "Chasing the Molecule",
+        "category": "科学技术史",
+        "genre": "有机化学理论史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-157",
+        "title": "专利法要义：简明指南（第5版）",
+        "original": "Patent Law Essentials: A Concise Guide",
+        "category": "政治法律",
+        "genre": "美国专利法",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-158",
+        "title": "实验、模型与纸上工具：十九世纪有机化学的文化",
+        "original": "Experiments, Models, Paper Tools: Cultures of Organic Chemistry in the Nineteenth Century",
+        "category": "科学技术史",
+        "genre": "化学实验与表征史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-159",
+        "title": "静悄悄的革命：赫尔曼·科尔贝与有机化学",
+        "original": "The Quiet Revolution: Hermann Kolbe and the Science of Organic Chemistry",
+        "category": "科学技术史",
+        "genre": "有机化学史与科学家传记",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-160",
+        "title": "卡内基钢铁公司史：从创立到扩张的内幕",
+        "original": "The History of the Carnegie Steel Company: An Inside Review of Its Humble Origin and Impressive Growth",
+        "category": "商业与企业史",
+        "genre": "钢铁企业史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-161",
+        "title": "一生足矣：尼龙发明者华莱士·卡罗瑟斯",
+        "original": "Enough for One Lifetime: Wallace Carothers, Inventor of Nylon",
+        "category": "人物传记",
+        "genre": "化学家传记",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-162",
+        "title": "药物发现史",
+        "original": "Drug Discovery: A History",
+        "category": "科学技术史",
+        "genre": "药物史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-163",
+        "title": "谈判力",
+        "original": "Getting to Yes: Negotiating Agreement Without Giving In",
+        "category": "商业与企业史",
+        "genre": "谈判与沟通",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-164",
+        "title": "交易的世界：金钱、权力与大宗商品交易商",
+        "original": "The World for Sale: Money, Power, and the Traders Who Barter the Earth’s Resources",
+        "category": "经济金融",
+        "genre": "大宗商品贸易史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-165",
+        "title": "风险投资史",
+        "original": "The Power Law: Venture Capital and the Making of the New Future",
+        "category": "经济金融",
+        "genre": "风险投资史",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-166",
+        "title": "投资最重要的事：顶尖价值投资者的忠告",
+        "original": "The Most Important Thing: Uncommon Sense for the Thoughtful Investor",
+        "category": "经济金融",
+        "genre": "投资与风险",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-167",
+        "title": "金钱心理学：财富、人性和幸福的永恒真相",
+        "original": "The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness",
+        "category": "经济金融",
+        "genre": "财富与行为金融",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-168",
+        "title": "格鲁夫给经理人的第一课",
+        "original": "High Output Management",
+        "category": "商业与企业史",
+        "genre": "组织与运营管理",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-169",
+        "title": "商业模式新生代",
+        "original": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+        "category": "商业与企业史",
+        "genre": "商业模式设计",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-170",
+        "title": "创新者的窘境",
+        "original": "The Innovator’s Dilemma: When New Technologies Cause Great Firms to Fail",
+        "category": "商业与企业史",
+        "genre": "创新管理",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-171",
+        "title": "竞争战略",
+        "original": "Competitive Strategy: Techniques for Analyzing Industries and Competitors",
+        "category": "商业与企业史",
+        "genre": "产业分析与竞争战略",
+        "status": "未标记"
+      },
+      {
+        "id": "bks-172",
+        "title": "好战略，坏战略",
+        "original": "Good Strategy/Bad Strategy: The Difference and Why It Matters",
+        "category": "商业与企业史",
+        "genre": "企业战略",
         "status": "未标记"
       }
     ]
