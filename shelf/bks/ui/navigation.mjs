@@ -131,6 +131,7 @@ async function show(url, traversing = false, fromShell = false) {
       title.focus({preventScroll: true});
     }
     position(url, traversing ? page.scroll : 0);
+    page.view.dispatchEvent(new CustomEvent('bks:activate', {detail: url}));
   } catch {
     if (request === revision) {
       if (traversing) location.reload();

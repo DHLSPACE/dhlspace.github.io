@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "books",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "category_id": {
+        "type": "string"
+      },
+      "category_zh": {
+        "type": "string"
+      },
+      "additional_categories": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "title_zh_reference": {
+        "type": "string"
+      },
+      "authors": {
+        "type": "string"
+      },
+      "year_raw": {
+        "type": "string"
+      },
+      "isbn_en_raw": {
+        "type": "string"
+      },
+      "isbn_checksum": {
+        "type": "string"
+      },
+      "chinese_edition_status": {
+        "type": "string"
+      },
+      "priority": {
+        "type": "string"
+      },
+      "reading_status": {
+        "type": "string"
+      },
+      "reading_value": {
+        "type": "string"
+      },
+      "source_round": {
+        "type": "string"
+      },
+      "occurrence_ids": {
+        "type": "string"
+      },
+      "existing_book_id": {
+        "type": "string"
+      },
+      "import_action": {
+        "type": "string"
+      },
+      "source_url": {
+        "type": "string"
+      },
+      "worldcat_search": {
+        "type": "string"
+      },
+      "verification": {
+        "type": "string"
+      },
+      "notes": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "category_id",
+      "category_zh",
+      "additional_categories",
+      "title",
+      "title_zh_reference",
+      "authors",
+      "year_raw",
+      "isbn_en_raw",
+      "isbn_checksum",
+      "chinese_edition_status",
+      "priority",
+      "reading_status",
+      "reading_value",
+      "source_round",
+      "occurrence_ids",
+      "existing_book_id",
+      "import_action",
+      "source_url",
+      "worldcat_search",
+      "verification",
+      "notes"
+    ],
+    "additionalProperties": false
+  }
+}

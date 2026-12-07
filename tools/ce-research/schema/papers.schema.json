@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "papers",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "category_id": {
+        "type": "string"
+      },
+      "category_zh": {
+        "type": "string"
+      },
+      "category_en": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "authors": {
+        "type": "string"
+      },
+      "year": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "document_type": {
+        "type": "string"
+      },
+      "doi": {
+        "type": "string"
+      },
+      "url": {
+        "type": "string"
+      },
+      "alternate_url": {
+        "type": "string"
+      },
+      "priority": {
+        "type": "string"
+      },
+      "core_order": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "marks": {
+        "type": "string"
+      },
+      "reading_status": {
+        "type": "string"
+      },
+      "reading_value": {
+        "type": "string"
+      },
+      "source_round": {
+        "type": "string"
+      },
+      "verification": {
+        "type": "string"
+      },
+      "access_status": {
+        "type": "string"
+      },
+      "notes": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "category_id",
+      "category_zh",
+      "category_en",
+      "title",
+      "authors",
+      "year",
+      "document_type",
+      "doi",
+      "url",
+      "alternate_url",
+      "priority",
+      "core_order",
+      "marks",
+      "reading_status",
+      "reading_value",
+      "source_round",
+      "verification",
+      "access_status",
+      "notes"
+    ],
+    "additionalProperties": false
+  }
+}

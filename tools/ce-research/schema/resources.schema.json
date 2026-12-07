@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "resources",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "category": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "title_zh_reference": {
+        "type": "string"
+      },
+      "url": {
+        "type": "string"
+      },
+      "search_url": {
+        "type": "string"
+      },
+      "description": {
+        "type": "string"
+      },
+      "verification": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "category",
+      "title",
+      "title_zh_reference",
+      "url",
+      "search_url",
+      "description",
+      "verification",
+      "status"
+    ],
+    "additionalProperties": false
+  }
+}

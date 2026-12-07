@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 from build_semester import build_semester
+from ce_research import build_research
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,6 +40,7 @@ BKS_SECTIONS = (
     ("", "个人藏书"), ("recommendations/", "名人书单"),
     ("business-reading/", "商业书单"),
     ("reading-research/", "阅读研究"), ("Energy/", "能源与技术史"),
+    ("research/", "化工、技术与文明"),
 )
 RESEARCH_TABS = (
     ("", "总览"), ("benchmarks/", "各地调查"), ("people/", "名人阅读"),
@@ -189,6 +191,7 @@ def build():
         shutil.copytree(PUBLIC / route, OUT / route)
     shutil.copytree(ROOT / "shelf", OUT / SHELF,
                     ignore=shutil.ignore_patterns("local-knowledge", "__pycache__", "AGENTS.md"))
+    build_research(OUT / SHELF / "bks" / "research" / "catalog.json")
     build_semester(OUT / "life")
     update_shelf_links()
     for source, route in (("Business", "business"), ("si", "si")):

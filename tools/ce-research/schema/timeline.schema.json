@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "timeline",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "date_raw": {
+        "type": "string"
+      },
+      "category": {
+        "type": "string"
+      },
+      "event": {
+        "type": "string"
+      },
+      "people_institutions": {
+        "type": "string"
+      },
+      "description": {
+        "type": "string"
+      },
+      "related_ids": {
+        "type": "string"
+      },
+      "verification": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "date_raw",
+      "category",
+      "event",
+      "people_institutions",
+      "description",
+      "related_ids",
+      "verification"
+    ],
+    "additionalProperties": false
+  }
+}

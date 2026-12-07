@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "elements",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "group": {
+        "type": "string"
+      },
+      "symbol": {
+        "type": "string"
+      },
+      "name_zh": {
+        "type": "string"
+      },
+      "industrial_applications": {
+        "type": "string"
+      },
+      "search_url": {
+        "type": "string"
+      },
+      "notes": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "group",
+      "symbol",
+      "name_zh",
+      "industrial_applications",
+      "search_url",
+      "notes"
+    ],
+    "additionalProperties": false
+  }
+}

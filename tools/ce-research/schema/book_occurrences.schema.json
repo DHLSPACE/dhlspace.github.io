@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "book_occurrences",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "occurrence_id": {
+        "type": "string"
+      },
+      "book_id": {
+        "type": "string"
+      },
+      "round": {
+        "type": "string"
+      },
+      "category": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "title_zh_reference": {
+        "type": "string"
+      },
+      "authors": {
+        "type": "string"
+      },
+      "year_raw": {
+        "type": "string"
+      },
+      "isbn_raw": {
+        "type": "string"
+      },
+      "reading_value": {
+        "type": "string"
+      },
+      "priority": {
+        "type": "string"
+      },
+      "priority_origin": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "occurrence_id",
+      "book_id",
+      "round",
+      "category",
+      "title",
+      "title_zh_reference",
+      "authors",
+      "year_raw",
+      "isbn_raw",
+      "reading_value",
+      "priority",
+      "priority_origin"
+    ],
+    "additionalProperties": false
+  }
+}

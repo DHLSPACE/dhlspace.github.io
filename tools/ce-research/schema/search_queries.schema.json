@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "search_queries",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "category": {
+        "type": "string"
+      },
+      "query": {
+        "type": "string"
+      },
+      "google_scholar": {
+        "type": "string"
+      },
+      "semantic_scholar": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "category",
+      "query",
+      "google_scholar",
+      "semantic_scholar"
+    ],
+    "additionalProperties": false
+  }
+}
