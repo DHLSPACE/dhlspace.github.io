@@ -1,0 +1,174 @@
+{
+  "errors": [],
+  "warnings": [],
+  "baseline_counts": {
+    "bibliography": 40,
+    "case_studies": 8,
+    "claims": 164,
+    "entity_aliases": 1,
+    "historical_metrics": 8,
+    "information_products": 2,
+    "organizations": 294,
+    "patents": 9,
+    "people": 143,
+    "plants": 12,
+    "product_routes": 10,
+    "relations": 151,
+    "research_queue": 12,
+    "research_topics": 3,
+    "revision_log": 9,
+    "roles": 18,
+    "sources": 95,
+    "technologies": 61,
+    "timeline": 142,
+    "transactions": 6
+  },
+  "baseline_sha256": "001b0fd68fe08ffa0e29df2bb96748147a5a704d3b1e61d212185d2c4c6757e8",
+  "total_record_ids": 1796,
+  "table_counts": {
+    "organizations": 366,
+    "people": 162,
+    "technologies": 78,
+    "information_products": 2,
+    "roles": 18,
+    "sources": 137,
+    "relations": 212,
+    "timeline": 163,
+    "claims": 318,
+    "patents": 10,
+    "bibliography": 51,
+    "research_topics": 3,
+    "plants": 24,
+    "product_routes": 18,
+    "case_studies": 19,
+    "historical_metrics": 14,
+    "transactions": 12,
+    "research_queue": 24,
+    "revision_log": 141,
+    "entity_aliases": 1,
+    "identity_periods": 18,
+    "technology_families": 5
+  },
+  "status_counts": {
+    "organizations": {
+      "sourced_anchor": 129,
+      "lead_only": 237
+    },
+    "people": {
+      "sourced_anchor": 84,
+      "lead_only": 78
+    },
+    "technologies": {
+      "lead_only": 35,
+      "sourced_anchor": 43
+    },
+    "information_products": {
+      "not_applicable": 2
+    },
+    "roles": {
+      "not_applicable": 18
+    },
+    "sources": {
+      "not_applicable": 137
+    },
+    "relations": {
+      "sourced_anchor": 210,
+      "conflicting_source": 1,
+      "lead_only": 1
+    },
+    "timeline": {
+      "sourced_anchor": 162,
+      "conflicting_source": 1
+    },
+    "claims": {
+      "sourced_anchor": 317,
+      "superseded": 1
+    },
+    "patents": {
+      "metadata_anchor": 10
+    },
+    "bibliography": {
+      "bibliographic_anchor": 30,
+      "lead_only": 21
+    },
+    "research_topics": {
+      "lead_only": 3
+    },
+    "plants": {
+      "sourced_anchor": 24
+    },
+    "product_routes": {
+      "sourced_anchor": 18
+    },
+    "case_studies": {
+      "sourced_anchor": 19
+    },
+    "historical_metrics": {
+      "sourced_anchor": 14
+    },
+    "transactions": {
+      "sourced_anchor": 11,
+      "conflicting_source": 1
+    },
+    "research_queue": {
+      "lead_only": 24
+    },
+    "revision_log": {
+      "not_applicable": 141
+    },
+    "entity_aliases": {
+      "not_applicable": 1
+    },
+    "identity_periods": {
+      "sourced_anchor": 17,
+      "conflicting_source": 1
+    },
+    "technology_families": {
+      "sourced_anchor": 4,
+      "lead_only": 1
+    }
+  },
+  "scope": "Structural and referential checks; no assertion of full factual verification.",
+  "generated_files": 31,
+  "generated_mismatches": [],
+  "manifest": {
+    "organizations": 366,
+    "people": 162,
+    "technologies": 78,
+    "information_products": 2,
+    "roles": 18,
+    "sources": 137,
+    "relations": 212,
+    "timeline": 163,
+    "claims": 318,
+    "patents": 10,
+    "bibliography": 51,
+    "research_topics": 3,
+    "plants": 24,
+    "product_routes": 18,
+    "case_studies": 19,
+    "historical_metrics": 14,
+    "transactions": 12,
+    "research_queue": 24,
+    "revision_log": 141,
+    "entity_aliases": 1,
+    "identity_periods": 18,
+    "technology_families": 5,
+    "organizations_sourced": 129,
+    "people_sourced": 84,
+    "technologies_sourced": 43,
+    "bibliography_sourced": 30,
+    "sources_retrieved": 111,
+    "sources_local_book": 14,
+    "sources_v03_checked": 68,
+    "sources_v03_new": 42,
+    "graph_nodes": 608,
+    "graph_edges": 210,
+    "graph_candidate_edges": 2,
+    "extended_graph_nodes": 903,
+    "extended_graph_edges": 457,
+    "schema_version": "0.3",
+    "as_of": "2026-12-11"
+  },
+  "result": "PASS"
+}

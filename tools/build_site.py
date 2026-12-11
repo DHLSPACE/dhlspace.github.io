@@ -8,6 +8,7 @@ from urllib.parse import urljoin
 
 from build_semester import build_semester
 from ce_research import build_research
+from build_cii_site import build_cii
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -195,7 +196,11 @@ def build():
     build_semester(OUT / "life")
     update_shelf_links()
     for source, route in (("Business", "business"), ("si", "si")):
-        shutil.copytree(ROOT / source, OUT / route, ignore=shutil.ignore_patterns("local-knowledge", "__pycache__"))
+        omitted = ["local-knowledge", "__pycache__"]
+        if source == "Business":
+            omitted.append("CEB")
+        shutil.copytree(ROOT / source, OUT / route, ignore=shutil.ignore_patterns(*omitted))
+    build_cii(ROOT / "Business" / "CEB", OUT / "cii")
 
     wrap_si_chapters()
 

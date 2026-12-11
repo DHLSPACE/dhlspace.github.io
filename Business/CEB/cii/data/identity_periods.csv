@@ -1,0 +1,19 @@
+﻿id,entity_id,valid_from,valid_to,label,identity_scope,source_ids,note,verification,interval_semantics,record_origin,last_editorial_review
+IP01,basf,1865,1925,BASF before IG Farben,historical_corporation,S102,1925失去独立公司身份,sourced_anchor,half-open when both bounds are precise; year-only approximate; blank end unknown,v0.3,2026-12-11
+IP02,basf,1925,1952,BASF sites inside IG Farben,sites_not_independent_corporation,S102,年报归IG Farben,sourced_anchor,half-open when both bounds are precise; year-only approximate; blank end unknown,v0.3,2026-12-11
+IP03,basf,1952,,Re-established BASF,successor_corporation,S102,当前法人名称、注册地另核,sourced_anchor,half-open when both bounds are precise; year-only approximate; blank end unknown,v0.3,2026-12-11
+IP04,uop,1914,1919,National Hydrocarbon Company,historical_predecessor,S98,前身另有实体ID,sourced_anchor,half-open when both bounds are precise; year-only approximate; blank end unknown,v0.3,2026-12-11
+IP05,uop,1919,2005,Universal Oil Products / UOP (historic),historical_business,S10,不将其当作现代Honeywell法律名,sourced_anchor,half-open when both bounds are precise; year-only approximate; blank end unknown,v0.3,2026-12-11
+IP06,uop,2005,,Honeywell UOP,brand_or_business,S08,Honeywell收购后的业务名称；期间结构仍待核,sourced_anchor,half-open when both bounds are precise; year-only approximate; blank end unknown,v0.3,2026-12-11
+IP07,scientific-design,1946,1963,Scientific Design startup,historical_company,S96,独立创业时期,sourced_anchor,half-open when both bounds are precise; year-only approximate; blank end unknown,v0.3,2026-12-11
+IP08,scientific-design,1963,1982,SD within Halcon,historical_business,S96,间接集团归属变化，直接法律持股另核,sourced_anchor,half-open when both bounds are precise; year-only approximate; blank end unknown,v0.3,2026-12-11
+IP09,scientific-design,1982,2003,SD ownership sequence unresolved,unresolved,S82,Denka/Mobay/Linde具体交割待原件,conflicting_source,half-open when both bounds are precise; year-only approximate; blank end unknown,v0.3,2026-12-11
+IP10,scientific-design,2003,2022,SABIC / Süd-Chemie → Clariant joint venture,historical_jv_interest,S02,2011 Clariant接替间接持股,sourced_anchor,half-open when both bounds are precise; year-only approximate; blank end unknown,v0.3,2026-12-11
+IP11,scientific-design,2022-04-14,,SABIC full ownership following acquisition,dated_status,S119,结束日未知，不代表永恒有效,sourced_anchor,half-open when both bounds are precise; year-only approximate; blank end unknown,v0.3,2026-12-11
+IP12,dupont,,2017-08-31,Historical DuPont before DowDuPont,historical_company,S18,早期尼龙、研发与当前DuPont法人分段展示,sourced_anchor,half-open when both bounds are precise; year-only approximate; blank end unknown,v0.3,2026-12-11
+IP13,dupont,2019,,DuPont after separation,successor_group,S18;S19,2025 Qnity业务分拆另列交易,sourced_anchor,half-open when both bounds are precise; year-only approximate; blank end unknown,v0.3,2026-12-11
+IP14,dow,,2017-08-31,Historical Dow,historical_company,S18,历史集团并购前阶段,sourced_anchor,half-open when both bounds are precise; year-only approximate; blank end unknown,v0.3,2026-12-11
+IP15,dow,2019-04-01,,Dow after separation,successor_group,S18,非原有所有业务的连续所有权,sourced_anchor,half-open when both bounds are precise; year-only approximate; blank end unknown,v0.3,2026-12-11
+IP16,cma,1979,2011,CMAI precursor,historical_predecessor,S122,CMAI独立ID,sourced_anchor,half-open when both bounds are precise; year-only approximate; blank end unknown,v0.3,2026-12-11
+IP17,cma,2011,2022-06-01,IHS / IHS Markit / S&P base chemicals lineage,historical_business,S122,非所有IHS信息产品,sourced_anchor,half-open when both bounds are precise; year-only approximate; blank end unknown,v0.3,2026-12-11
+IP18,cma,2022-06-01,,"CMA by OPIS, Dow Jones business",dated_status,S123,交易后名称，不推断以后全部归属,sourced_anchor,half-open when both bounds are precise; year-only approximate; blank end unknown,v0.3,2026-12-11

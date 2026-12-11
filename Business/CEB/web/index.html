@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="化工企业、人物、技术、装置、文献与历史证据研究知识库。">
+  <title>公司企业研究（化工） · CEB / CII</title>
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="../life/shelf/bks/ui/theme.css">
+  <script src="../life/shelf/bks/ui/theme.js"></script>
+  <link rel="stylesheet" href="../site-assets/site.css?v=4">
+  <link rel="stylesheet" href="./cii.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body class="station-page">
+  <a class="cii-skip" href="#workspace">跳到研究区</a>
+  <header class="station-header">
+    <a class="station-brand" href="../" aria-label="162383.xyz 首页"><img class="station-logo" src="../site-assets/logo.png" width="38" height="38" alt="">162383.xyz</a>
+    <nav class="station-nav" aria-label="站点导航">
+      <a href="../projects/" aria-current="location">projects</a>
+      <a href="../about/">about</a>
+      <a href="../links/">links</a>
+    </nav>
+  </header>
+  <div class="cii-shell">
+    <header class="cii-heading">
+      <div>
+        <div class="cii-crumb"><a href="../business/">Business</a><span aria-hidden="true">/</span><span>CEB</span></div>
+        <h1>公司企业研究（化工）</h1>
+        <p>Chemistry Engineering Business <span aria-hidden="true">·</span> <span id="release">CII</span></p>
+      </div>
+      <label class="bks-theme"><span>主题</span><select aria-label="主题" data-bks-theme-control>
+        <option value="black">纯黑</option><option value="white">纯白</option><option value="gray">烟灰</option>
+        <option value="gradient">灰阶渐变</option><option value="system">随系统</option>
+      </select></label>
+    </header>
+    <div class="cii-grid" id="layout">
+      <nav id="sections" class="cii-nav" aria-label="知识库栏目"></nav>
+      <main id="workspace" tabindex="-1">
+        <form id="search" class="cii-search" role="search" hidden>
+          <label for="query" class="sr-only">检索化工知识库</label>
+          <input id="query" name="q" type="search" placeholder="中文、英文、别名、ID 或专利号" autocomplete="off">
+          <button type="submit">检索</button>
+          <a id="all-search" class="cii-button" href="?view=search">全库</a>
+        </form>
+        <h2 id="view-title" tabindex="-1">研究总览</h2>
+        <div id="results"><p role="status">正在载入研究数据…</p></div>
+        <noscript><p>启用 JavaScript 可检索此知识库，或下载 <a href="./data/organizations.csv">企业 CSV</a> 与 <a href="./docs/MASTER_RESEARCH_REPORT.md">研究总报告</a>。</p></noscript>
+      </main>
+      <aside id="context" class="cii-context" aria-label="研究资料"></aside>
+      <dialog id="detail" aria-labelledby="detail-title">
+        <header class="detail-head">
+          <span id="detail-kind"></span>
+          <button type="button" id="close-detail" aria-label="关闭详情">关闭</button>
+        </header>
+        <div id="detail-body"></div>
+      </dialog>
+    </div>
+  </div>
+  <div id="announce" class="sr-only" role="status" aria-live="polite"></div>
+</body>
+</html>

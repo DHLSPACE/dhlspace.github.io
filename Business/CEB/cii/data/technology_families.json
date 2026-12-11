@@ -1,0 +1,57 @@
+[
+  {
+    "id": "TF01",
+    "parent_technology_id": "T19",
+    "child_technology_id": "T62",
+    "relationship": "family_member",
+    "source_ids": "S103",
+    "note": "尼龙66技术分支",
+    "verification": "sourced_anchor",
+    "record_origin": "v0.3",
+    "last_editorial_review": "2026-12-11"
+  },
+  {
+    "id": "TF02",
+    "parent_technology_id": "T19",
+    "child_technology_id": "T63",
+    "relationship": "family_member",
+    "source_ids": "",
+    "note": "尼龙6技术分支，待核历史",
+    "verification": "lead_only",
+    "record_origin": "v0.3",
+    "last_editorial_review": "2026-12-11"
+  },
+  {
+    "id": "TF03",
+    "parent_technology_id": "T25",
+    "child_technology_id": "T64",
+    "relationship": "family_member",
+    "source_ids": "S105",
+    "note": "DICP DMTO分支",
+    "verification": "sourced_anchor",
+    "record_origin": "v0.3",
+    "last_editorial_review": "2026-12-11"
+  },
+  {
+    "id": "TF04",
+    "parent_technology_id": "T12",
+    "child_technology_id": "T65",
+    "relationship": "related_route",
+    "source_ids": "S64",
+    "note": "相关历史替代原料路线，非PX商业工艺子步骤",
+    "verification": "sourced_anchor",
+    "record_origin": "v0.3",
+    "last_editorial_review": "2026-12-11"
+  },
+  {
+    "id": "TF05",
+    "parent_technology_id": "T16",
+    "child_technology_id": "T66",
+    "relationship": "family_member",
+    "source_ids": "S112",
+    "note": "HPPO特定供应方路线",
+    "verification": "sourced_anchor",
+    "record_origin": "v0.3",
+    "last_editorial_review": "2026-12-11"
+  }
+]
