@@ -1,0 +1,142 @@
+﻿id,entity_id,field,old_value,new_value,reason,source_ids,record_origin,last_editorial_review
+REV001,alfred-salter,name_en,Alfred Salter,Alfred Saffer,原v0.1误录Salter；保留稳定ID,S90;S64,v0.2,
+REV002,alfred-salter,name_zh,阿尔弗雷德·索尔特,阿尔弗雷德·萨弗,中文音译随英文正名,S90,v0.2,
+REV003,PAT01,inventors,Ralph Landau; Alfred Salter,Ralph Landau; Alfred Saffer,核对专利原名,S64,v0.2,
+REV004,PAT01,publication_date,1958,1958-05-06,补全日期,S64,v0.2,
+REV005,sohio,historical_anchor,Sohio工艺专利与BP关联,1950年代开发丙烯氨氧化；其腈类业务经BP于2005出售给INEOS,原书全文或独立来源补强,S88,v0.2,
+REV006,eastman,historical_anchor,Kodak分拆与煤化工,1920 Kodak购入木材干馏厂；1983 Kingsport煤基乙酰化学品投产；1994独立上市,原书全文或独立来源补强,S89,v0.2,
+REV007,standard-indiana,historical_anchor,曾购买SD的PTA工艺全球权利,其化工业务购买Mid-Century技术；SD保留若干境外许可权，非所有权利无条件让渡,原书全文或独立来源补强,S76,v0.2,
+REV008,landau,research_anchor,1916—2004；MIT博士、Kellogg、1946共同创建SD,1937 Penn本科；1941 MIT Sc.D.；Kellogg/Kellex；1946共同创建SD；退休后Stanford研究技术经济增长,原书全文或独立来源补强,S73;S83,v0.2,
+REV009,T12,research_anchor,聚酯原料；Mid-Century工艺,Saffer/Barker US2833816A核心芳香氧化专利；SD开发粗TPA氧化，Amoco另开发纯化,原书全文或独立来源补强,S90;S76,v0.2,
+REV010,B01,title,Primed for Success: The Story of Scientific Design Company,Primed for Success: The Story of Scientific Design Company: How Chemical Engineers Created the Petrochemical Industry,本轮核对书目元数据,S01,v0.3,2026-12-11
+REV011,B01,isbn_or_identifier,978-3-030-12313-0; ebook 978-3-030-12314-7,hardcover 978-3-030-12313-0; eBook 978-3-030-12314-7; softcover 978-3-030-12316-1,本轮核对书目元数据,S01,v0.3,2026-12-11
+REV012,B01,edition_note,,Springer Cham; first edition 2019; eBook 2019-02-15; hardcover 2019-05-07; softcover 2020-08-14; XXI + 197 pp.,本轮核对书目元数据,S01,v0.3,2026-12-11
+REV013,B03,verification,lead_only,bibliographic_anchor,本轮核对出版商或目录元数据,S129,v0.3,2026-12-11
+REV014,B03,title,The Innovator's Dilemma,The Innovator's Dilemma: When New Technologies Cause Great Firms to Fail,本轮核对书目元数据,S129,v0.3,2026-12-11
+REV015,B03,isbn_or_identifier,,9780875845852,本轮核对书目元数据,S129,v0.3,2026-12-11
+REV016,B03,url,,https://books.google.com/books?id=FQbezgEACAAJ,本轮核对书目元数据,S129,v0.3,2026-12-11
+REV017,B03,edition_note,,"Harvard Business School Press, 1997; 286 pp. (catalogue)",本轮核对书目元数据,S129,v0.3,2026-12-11
+REV018,B05,isbn_or_identifier,,9780471859857,本轮核对书目元数据,S127,v0.3,2026-12-11
+REV019,B05,url,,https://www.wiley-vch.de/en/areas-interest/natural-sciences/petrochemicals-978-0-471-85985-7,本轮核对书目元数据,S127,v0.3,2026-12-11
+REV020,B05,edition_note,,"Wiley, 1988; publisher page reports 624 pages",本轮核对书目元数据,S127,v0.3,2026-12-11
+REV021,B06,title,"The Chemical Industry at the Millennium: Maturity, Restructuring, and Globalization","The Chemical Industry at the Millenium: Maturity, Restructuring, and Globalization",本轮核对书目元数据,S128,v0.3,2026-12-11
+REV022,B06,author,Peter H. Spitz (editor; verify edition),Peter H. Spitz (editor),本轮核对书目元数据,S128,v0.3,2026-12-11
+REV023,B06,isbn_or_identifier,,9780941901345,本轮核对书目元数据,S128,v0.3,2026-12-11
+REV024,B06,url,,https://books.google.com/books?id=YDZPAAAAMAAJ,本轮核对书目元数据,S128,v0.3,2026-12-11
+REV025,B06,edition_note,,"Chemical Heritage Press, 2003; catalogue spells Millenium; verify physical title page before standardizing",本轮核对书目元数据,S128,v0.3,2026-12-11
+REV026,B11,verification,lead_only,bibliographic_anchor,本轮核对出版商或目录元数据,S130,v0.3,2026-12-11
+REV027,B11,isbn_or_identifier,,hardcover 9780521813297; paperback 9780521684156; eBook 9780511510953,本轮核对书目元数据,S130,v0.3,2026-12-11
+REV028,B11,url,,https://doi.org/10.1017/CBO9780511510953,本轮核对书目元数据,S130,v0.3,2026-12-11
+REV029,B11,edition_note,,"Cambridge UP; 2003 original, later formats; DOI",本轮核对书目元数据,S130,v0.3,2026-12-11
+REV030,B15,verification,lead_only,bibliographic_anchor,本轮核对出版商或目录元数据,S131,v0.3,2026-12-11
+REV031,B15,year,2001,2000,本轮核对书目元数据,S131,v0.3,2026-12-11
+REV032,B15,isbn_or_identifier,,hardcover 9780262194495; paperback 9780262693134,本轮核对书目元数据,S131,v0.3,2026-12-11
+REV033,B15,url,,https://mitpress.mit.edu/9780262194495/enriching-the-earth/,本轮核对书目元数据,S131,v0.3,2026-12-11
+REV034,B15,edition_note,,MIT Press lists hardcover release 2000-12-18; 2001 commonly cited bibliographic/copyright year; paperback 2004-02-27. Keep both date conventions.,本轮核对书目元数据,S131,v0.3,2026-12-11
+REV035,B23,verification,lead_only,bibliographic_anchor,本轮核对出版商或目录元数据,S126,v0.3,2026-12-11
+REV036,B23,isbn_or_identifier,,DOI 10.1016/0048-7333(86)90027-2,本轮核对书目元数据,S126,v0.3,2026-12-11
+REV037,B23,url,,https://doi.org/10.1016/0048-7333(86)90027-2,本轮核对书目元数据,S126,v0.3,2026-12-11
+REV038,B23,edition_note,,"Research Policy 15(6), 285–305, Dec 1986; abstract/metadata only",本轮核对书目元数据,S126,v0.3,2026-12-11
+REV039,landau,research_anchor,1937 Penn本科；1941 MIT Sc.D.；Kellogg/Kellex；1946共同创建SD；退休后Stanford研究技术经济增长,1937 Penn化工本科；1941 MIT Sc.D.；1941 Kellogg；1943 Kellex；1945返Kellogg；1946与Rehnberg创办SD；1963任Halcon总裁；1975董事长；1982出售Halcon。,补充来源支持的历史锚点,S96,v0.3,2026-12-11
+REV040,bob-egbert,research_anchor,MIT化工博士；Union Carbide经验；1957退出（本人回忆）；参与EO、顺酐、Mid-Century,MIT化工博士及Union Carbide经验（v0.2）；SD早期第三合伙人，奖项机构把三人合称共同创办；1957退出细节继承Spitz当事人回忆，未重新核实。,补充来源支持的历史锚点,S97,v0.3,2026-12-11
+REV041,rehnberg,research_anchor,与Landau在Oak Ridge相识，战后共同创办SD,与Landau在Kellogg战时工程环境相识，1946共同创办SD；详细履历待核,补充来源支持的历史锚点,S05,v0.3,2026-12-11
+REV042,perkin,verification,lead_only,sourced_anchor,补充来源支持的历史锚点,S106,v0.3,2026-12-11
+REV043,perkin,research_anchor,合成苯胺紫、染料创业,1856发现合成紫染料；1857开办Greenford Green工厂；师从Hofmann，后出售企业从事研究。,补充来源支持的历史锚点,S106,v0.3,2026-12-11
+REV044,hoffmann,verification,lead_only,sourced_anchor,补充来源支持的历史锚点,S106,v0.3,2026-12-11
+REV045,hoffmann,research_anchor,苯胺染料、化工人才,Hofmann指导Perkin开展化学研究，Perkin于1856发现mauve；德国化学教育体系是进一步研究线索。,补充来源支持的历史锚点,S106,v0.3,2026-12-11
+REV046,haber,verification,lead_only,sourced_anchor,补充来源支持的历史锚点,S101,v0.3,2026-12-11
+REV047,haber,research_anchor,氨合成实验室突破；战争伦理专题,在Karlsruhe发展实验室合成氨方法；BASF团队在Bosch领导下完成工业化。,补充来源支持的历史锚点,S101,v0.3,2026-12-11
+REV048,bosch,verification,lead_only,sourced_anchor,补充来源支持的历史锚点,S101,v0.3,2026-12-11
+REV049,bosch,research_anchor,合成氨高压放大、管理与工业研发,BASF合成氨工业化负责人；Oppau首套装置1913-09-09投运；高压机械与材料工程是关键。,补充来源支持的历史锚点,S101,v0.3,2026-12-11
+REV050,carothers,verification,lead_only,sourced_anchor,补充来源支持的历史锚点,S103,v0.3,2026-12-11
+REV051,carothers,research_anchor,尼龙与高分子研究,1928加入DuPont研究体系；其聚合物研究促成尼龙；首套Seaford装置1939-12-15开始商业生产。,补充来源支持的历史锚点,S103,v0.3,2026-12-11
+REV052,liu-zhongmin,verification,lead_only,sourced_anchor,补充来源支持的历史锚点,S105,v0.3,2026-12-11
+REV053,liu-zhongmin,research_anchor,甲醇制烯烃技术转化,领导DICP的DMTO示范团队；2006示范、2010商业装置是分阶段放大案例。,补充来源支持的历史锚点,S105,v0.3,2026-12-11
+REV054,solvay-founder,verification,lead_only,sourced_anchor,补充来源支持的历史锚点,S109,v0.3,2026-12-11
+REV055,solvay-founder,research_anchor,氨碱法与工业集团,1863围绕设备和操作取得第二次专利，参与创立Solvay；从已知化学原理到可用工业流程。,补充来源支持的历史锚点,S109,v0.3,2026-12-11
+REV056,teece,verification,lead_only,sourced_anchor,补充来源支持的历史锚点,S126,v0.3,2026-12-11
+REV057,teece,research_anchor,创新获利、互补资产与动态能力,1986 Research Policy文章研究模仿、可获利性、互补资产、整合与许可；具体机制须读全文。,补充来源支持的历史锚点,S126,v0.3,2026-12-11
+REV058,christensen,verification,lead_only,sourced_anchor,补充来源支持的历史锚点,S129,v0.3,2026-12-11
+REV059,christensen,research_anchor,创新者的窘境与颠覆式创新,1997出版The Innovator’s Dilemma；作为创新理论阅读入口，不能将所有技术替代等同于颠覆。,补充来源支持的历史锚点,S129,v0.3,2026-12-11
+REV060,curme,research_anchor,1921 Clendenin乙烯及衍生物工业化团队领导者,1914 Mellon Institute工业研究奖学金；1920担任Carbide and Carbon Chemicals经理兼首席化学家，推动乙烯平台。,补充来源支持的历史锚点,S37,v0.3,2026-12-11
+REV061,topsoe-founder,research_anchor,1913—2013；1940创办公司、1943生产催化剂,1936毕业于丹麦Polytechnical Institute；1940创办咨询工程企业；1943设小型催化剂生产设施。,补充来源支持的历史锚点,S15,v0.3,2026-12-11
+REV062,clariant,historical_anchor,2011收购Süd-Chemie；2022出售SD剩余50%,2011收购Süd-Chemie而间接取得SD合资50%权益；2022-04-14完成出售。,补充来源支持的历史锚点,S04,v0.3,2026-12-11
+REV063,halcon,historical_anchor,1963年SD成为其子公司；1967年与ARCO组建Oxirane,1963形成控股体系：SD工程许可、Catalytic Development制造、SD Plants建设；1975 Landau任董事长；1982出售Texas Eastern。,补充来源支持的历史锚点,S96,v0.3,2026-12-11
+REV064,solvay,verification,lead_only,sourced_anchor,补充来源支持的历史锚点,S110,v0.3,2026-12-11
+REV065,solvay,historical_anchor,氨碱法与集团拆分,1863从氨碱技术商业化创立；2023-12-09特种业务部分分拆至Syensqo。,补充来源支持的历史锚点,S110,v0.3,2026-12-11
+REV066,syensqo,verification,lead_only,sourced_anchor,补充来源支持的历史锚点,S111,v0.3,2026-12-11
+REV067,syensqo,historical_anchor,Solvay分拆,2023-12-09 Solvay特种业务部分分拆完成；独立法人/当前业务另核。,补充来源支持的历史锚点,S111,v0.3,2026-12-11
+REV068,ici,verification,lead_only,sourced_anchor,补充来源支持的历史锚点,S115,v0.3,2026-12-11
+REV069,ici,historical_anchor,1926合并、Zeneca拆分、2008交易核证,1926由Nobel Industries、Brunner Mond、United Alkali、British Dyestuffs合并成立；1993 Zeneca拆分；收购交割及后续业务须用公司档案核对。,补充来源支持的历史锚点,S115,v0.3,2026-12-11
+REV070,evonik,verification,lead_only,sourced_anchor,补充来源支持的历史锚点,S112,v0.3,2026-12-11
+REV071,evonik,historical_anchor,Degussa、Hüls、RAG传承,与Uhde共同开发HPPO；2008年SKC蔚山商业装置开车；其它业务归属另核。,补充来源支持的历史锚点,S112,v0.3,2026-12-11
+REV072,thyssenkrupp-uhde,verification,lead_only,sourced_anchor,补充来源支持的历史锚点,S112,v0.3,2026-12-11
+REV073,thyssenkrupp-uhde,historical_anchor,Friedrich Uhde与集团重组,Uhde与Evonik共同开发及授权HPPO；2008年SKC蔚山商业装置；历史名称与现行法人不混同。,补充来源支持的历史锚点,S112,v0.3,2026-12-11
+REV074,cas-dicp,verification,lead_only,sourced_anchor,补充来源支持的历史锚点,S105,v0.3,2026-12-11
+REV075,cas-dicp,historical_anchor,DMTO工业化、合作授权,1980年代研究DMTO；2006示范；2010神华包头商业装置投运；2016中煤蒙大装置开车。,补充来源支持的历史锚点,S105,v0.3,2026-12-11
+REV076,cma,verification,lead_only,sourced_anchor,补充来源支持的历史锚点,S123,v0.3,2026-12-11
+REV077,cma,historical_anchor,IHS Markit资产剥离与Dow Jones归属,2022-06-01 News Corp完成从S&P Global Market Intelligence收购Base Chemicals业务，改称Chemical Market Analytics by OPIS；纳入Dow Jones。,补充来源支持的历史锚点,S123,v0.3,2026-12-11
+REV078,basf,historical_anchor,1865染料起家；1913合成氨投产；1925参与IG Farben,1865起源；1913 Oppau合成氨；1925并入IG Farben后不再作为独立公司，1952重新成立；用历史阶段区别法人。,补充来源支持的历史锚点,S102,v0.3,2026-12-11
+REV079,scientific-design,historical_anchor,1946创办；1963归入Halcon；2003出售给SABIC与Süd-Chemie合资；2022 SABIC收购剩余股份,1946 Landau与Rehnberg创办，Egbert为早期第三合伙人；1963 Halcon控股体系；2003转至SABIC/Süd-Chemie合资；2022 SABIC收购剩余权益。,补充来源支持的历史锚点,S96,v0.3,2026-12-11
+REV080,T02,verification,lead_only,sourced_anchor,补充来源支持的历史锚点,S109,v0.3,2026-12-11
+REV081,T02,research_anchor,纯碱、盐化工,氨碱法：1863设备及操作专利是商业化关键；早期基础反应并非Solvay首次发现。,补充来源支持的历史锚点,S109,v0.3,2026-12-11
+REV082,T03,verification,lead_only,sourced_anchor,补充来源支持的历史锚点,S106,v0.3,2026-12-11
+REV083,T03,research_anchor,染料工业、合成有机化学,1856 Perkin发现mauve，1857工厂商业化；仅指首个商业化合成染料，不等同所有染料首次发现。,补充来源支持的历史锚点,S106,v0.3,2026-12-11
+REV084,T16,verification,lead_only,sourced_anchor,补充来源支持的历史锚点,S112,v0.3,2026-12-11
+REV085,T16,research_anchor,共产品路线对照；过氧化氢供应,丙烯与过氧化氢制PO；2008 SKC蔚山商业开车，Evonik/Uhde共同授权；与PO/SM、PO/TBA联产经济性对照。,补充来源支持的历史锚点,S112,v0.3,2026-12-11
+REV086,T16,historical_time_note,,2008 SKC Ulsan 商业开车,许可方及业主公告,S112;S113,v0.3,2026-12-11
+REV087,T18,verification,lead_only,sourced_anchor,补充来源支持的历史锚点,S116,v0.3,2026-12-11
+REV088,T18,research_anchor,自由基聚合、高压工程,ICI 1933高压实验发现PE，1938完善制造；Wallerscote首套全规模装置的压缩机馆藏可核。,补充来源支持的历史锚点,S116,v0.3,2026-12-11
+REV089,T19,verification,lead_only,sourced_anchor,补充来源支持的历史锚点,S103,v0.3,2026-12-11
+REV090,T19,research_anchor,己内酰胺、己二酸及己二胺,聚酰胺技术族：DuPont的尼龙66与尼龙6不同；DuPont商业尼龙生产1939年开始。具体尼龙6史另建节点。,补充来源支持的历史锚点,S103,v0.3,2026-12-11
+REV091,T25,research_anchor,甲醇、分子筛、乙烯及丙烯,MTO技术族；DICP DMTO 2006示范、2010包头商业装置；UOP MTO为另一研发/授权传承，不能混同。,补充来源支持的历史锚点,S105,v0.3,2026-12-11
+REV092,T12,name_zh,对二甲苯液相氧化制PTA,对二甲苯液相氧化制粗TPA,氧化产物为粗TPA，PTA还需纯化T57；纠正把氧化直接等同纯化,S90,v0.3,2026-12-11
+REV093,T13,historical_time_note,1960 SD商业化节点,1953 SD设计的EO装置（继承书中）；1960官网商业化里程碑,保留不同事件口径，不能推定全球首次,S02,v0.3,2026-12-11
+REV094,PAT01,technology_id,T12,T65,该专利明确对二异丙苯而不是PX氧化路线,S64,v0.3,2026-12-11
+REV095,PAT04,inventors,,Allan S. Hay,补齐专利元数据缺失发明人,S69,v0.3,2026-12-11
+REV096,E007,relation_type,founded,cofounded,Spitz与Bob Davis共同创业，避免单人创办含义,S84,v0.3,2026-12-11
+REV097,E007,note,咨询创业,与Bob Davis共同创办Chem Systems；详见E122,S84,,v0.3,2026-12-11
+REV098,E024,identity_note,,1919历史Universal Oil Products公司名称，非现代Honeywell品牌的法律更名；当前品牌沿用同一研究ID,S10,,v0.3,2026-12-11
+REV099,E008,valid_from,,1963,SD成为Halcon子公司历史节点,S02,v0.3,2026-12-11
+REV100,E008,identity_note,,1982 Halcon售予Texas Eastern后间接控制变化；SD直接法人关系的结束日期未核,S96,,v0.3,2026-12-11
+REV101,E012,note,Amoco Chemical购买Mid-Century技术，SD保留若干境外许可权；原书未披露确切成交价,Standard Oil Indiana/Amoco集团层级描述，与E107为同一1958权利交易的两层视角；海外保留权见Spitz，SHI概述称worldwide rights，具体地域条款待合同核对。,S76;S05,,v0.3,2026-12-11
+REV102,E142,event_semantics,historical_event_or_relation,license_award_announcement,公告不是许可签署日或投产,S95,v0.3,2026-12-11
+REV103,E142,date_basis,inherited_text,web posting 2022-04-08; dateline 2022-04-06; signing date unknown,区分发布和正文日期,S95,v0.3,2026-12-11
+REV104,PL12,license_award_date,,2022-04-08,网页发布日期；正文4月6日；签约及投产日期不据此确定,S95,v0.3,2026-12-11
+REV105,PL12,date_basis,inherited_text,web posting 2022-04-08; dateline 2022-04-06; exact signing date unknown,许可公告日期拆分,S95,v0.3,2026-12-11
+REV106,E136,note,原书年表；交割文件待查,Spitz所载1982收购由NAE纪念传记独立支持；价格和确切交割日待核,S96,,v0.3,2026-12-11
+REV107,E103,date_basis,inherited_text,US filing year 1955; patent aggregator priority 1954-05-03,专利发明归属不等同于发明日,S90,v0.3,2026-12-11
+REV108,E104,date_basis,inherited_text,US filing year 1955; patent aggregator priority 1954-05-03,专利发明归属不等同于发明日,S90,v0.3,2026-12-11
+REV109,TX06,price_basis,"announced 50% stake valuation, not final cash settlement",announced valuation of 50% JV equity stake (USD 130m); not final net proceeds,Clariant分开公告估值和最终净现金流,S04;S119,v0.3,2026-12-11
+REV110,M08,metric,announced enterprise valuation,announced total SD valuation,原公告仅称价值/估值，未定义为enterprise value，避免和EV混同,S04,v0.3,2026-12-11
+REV111,M08,basis,Clariant announcement; 100% valuation; not actual final settlement,"USD 260m overall valuation reported by Clariant, not enterprise value unless defined, not final settlement",估值口径澄清,S04,v0.3,2026-12-11
+REV112,E156,relation_type,formed_subsidiary,organized_business,组织业务不证明法律成立日期,S96,v0.3,2026-12-11
+REV113,E157,relation_type,formed_subsidiary,organized_business,组织业务不证明法律成立日期,S96,v0.3,2026-12-11
+REV114,E192,relation_type,co_invented,developed_competing_patent,独立竞争专利，不声称共同发明SD路线,S69,v0.3,2026-12-11
+REV115,E196,relation_type,commercialized,built_commercial_plant,来源证实建成并准备投产，而非精确商业开车日,S88,v0.3,2026-12-11
+REV116,E197,relation_type,developed,developed_industrial_application,与Haber/Bosch原始工艺发明区分,S15,v0.3,2026-12-11
+REV117,honeywell-mat,entity_type,company,research_label,非独立法人，研究标签,,v0.3,2026-12-11
+REV118,honeywell-mat,identity_scope,organization_or_group,research_label_not_legal_entity,不允许按法人计数或推断股权,,v0.3,2026-12-11
+REV119,honeywell-environmental,entity_type,company,research_label,非独立法人，研究标签,,v0.3,2026-12-11
+REV120,honeywell-environmental,identity_scope,organization_or_group,research_label_not_legal_entity,不允许按法人计数或推断股权,,v0.3,2026-12-11
+REV121,aveva-e3d,entity_type,company,research_label,非独立法人，研究标签,,v0.3,2026-12-11
+REV122,aveva-e3d,identity_scope,organization_or_group,research_label_not_legal_entity,不允许按法人计数或推断股权,,v0.3,2026-12-11
+REV123,E110,event_semantics,historical_event_or_relation,relationship_with_startup_reference,岩国装置投产年；许可签约时间未知,S76,v0.3,2026-12-11
+REV124,E110,date_basis,inherited_text,岩国装置投产年；许可签约时间未知,岩国装置投产年；许可签约时间未知,S76,v0.3,2026-12-11
+REV125,E110,event_date_or_period,1958,,岩国装置投产年；许可签约时间未知,S76,v0.3,2026-12-11
+REV126,E110,date_precision,year,period_or_unknown,岩国装置投产年；许可签约时间未知,S76,v0.3,2026-12-11
+REV127,E111,event_semantics,historical_event_or_relation,relationship_with_startup_reference,EO装置投产年；设计合同时间未知,S75,v0.3,2026-12-11
+REV128,E111,date_basis,inherited_text,EO装置投产年；设计合同时间未知,EO装置投产年；设计合同时间未知,S75,v0.3,2026-12-11
+REV129,E111,event_date_or_period,1953,,EO装置投产年；设计合同时间未知,S75,v0.3,2026-12-11
+REV130,E111,date_precision,year,period_or_unknown,EO装置投产年；设计合同时间未知,S75,v0.3,2026-12-11
+REV131,E105,event_semantics,historical_event_or_relation,original_patent_assignee,专利授权公布年，不代表现权属,S90,v0.3,2026-12-11
+REV132,E105,date_basis,inherited_text,专利授权公布年，不代表现权属,专利授权公布年，不代表现权属,S90,v0.3,2026-12-11
+REV133,E118,event_semantics,historical_event_or_relation,patent_filing_reference,专利申请年，不代表首次发明或投产,S92,v0.3,2026-12-11
+REV134,E118,date_basis,inherited_text,专利申请年，不代表首次发明或投产,专利申请年，不代表首次发明或投产,S92,v0.3,2026-12-11
+REV135,E129,event_semantics,historical_event_or_relation,patent_filing_reference,专利申请年，不代表首次发明或投产,S93,v0.3,2026-12-11
+REV136,E129,date_basis,inherited_text,专利申请年，不代表首次发明或投产,专利申请年，不代表首次发明或投产,S93,v0.3,2026-12-11
+REV137,E012,event_date_or_period,,1958,集团层视角与TX01同一事件；权利地域范围待核,S05;S76,v0.3,2026-12-11
+REV138,E012,date_precision,period_or_unknown,year,仅有年份,S05;S76,v0.3,2026-12-11
+REV139,E012,date_basis,inherited_text,reported transaction year,不补充日期,S05;S76,v0.3,2026-12-11
+REV140,T08,research_anchor,乙烯、聚合物与衍生物,乙烯、聚合物与衍生物；早期乙烷热裂解史料不必然等同现代蒸汽裂解详细工艺。,技术族与历史工程区分,S37,v0.3,2026-12-11
+REV141,PL12,license_award_date,2022-04-08,,网页发布日期并非签约日,S95,v0.3,2026-12-11

@@ -1,0 +1,15 @@
+﻿id,entity_id,period,metric,value,unit,basis,source_ids,source_locator,verification,record_origin,last_editorial_review
+M01,scientific-design,1968,EO plants licensed,40,plants,cumulative; SD 1968 brochure quoted in book,S75,p.85,sourced_anchor,v0.2,
+M02,scientific-design,1968,EO license clients,21,clients,cumulative; SD brochure,S75,p.85,sourced_anchor,v0.2,
+M03,scientific-design,1968,direct oxidation EO technology share,35,percent,historical SD brochure definition; not current,S75,p.85,sourced_anchor,v0.2,
+M04,scientific-design,1968,EO capacity in operation or under design,2590000000,lb/year,combines operating and under-design plants; not realized output,S75,p.85,sourced_anchor,v0.2,
+M05,oxirane,1970s,MEG estimated capital cost initial,130000000,USD nominal,historical project estimate; not inflation adjusted,S81,ch.12,sourced_anchor,v0.2,
+M06,oxirane,1970s,MEG revised capital cost,178000000,USD nominal,historical revised estimate; not inflation adjusted,S81,ch.12,sourced_anchor,v0.2,
+M07,scientific-design,2020,sales,121000000,CHF,Clariant disclosure; entire SD JV,S04,2022-02-02 announcement,sourced_anchor,v0.2,
+M08,scientific-design,2022,announced total SD valuation,260000000,USD,"USD 260m overall valuation reported by Clariant, not enterprise value unless defined, not final settlement",S04,2022-02-02 announcement,sourced_anchor,v0.2,2026-12-11
+M09,scientific-design,2022-04-14,Clariant net cash inflow,139400000,USD,"50% stake plus profit-sharing, before tax and transaction costs; not company valuation",S119,completion release,sourced_anchor,v0.3,2026-12-11
+M10,cma,FY ended 2021-11-30,reported Base Chemicals revenue,65000000,USD,"historical target business annual revenue; approximate, not FY2026",S123,acquisition announcement,sourced_anchor,v0.3,2026-12-11
+M11,aspentech,2025-03-12,remaining-share cash consideration,265,USD/share,per share; not total deal consideration,S24,completion announcement,sourced_anchor,v0.3,2026-12-11
+M12,dupont,1938–1939,Seaford plant construction cost,8000000,USD nominal,historical reported plant cost; not inflation adjusted,S103,ACS Nylon landmark,sourced_anchor,v0.3,2026-12-11
+M13,sohio,1959–1960,Lima plant reported construction cost,10000000,USD nominal,historical ACS report; not inflation adjusted,S88,commercial plant section,sourced_anchor,v0.3,2026-12-11
+M14,topsoe,1943,initial small catalyst production facility,1,facility,company-history event count; not capacity,S15,1940s,sourced_anchor,v0.3,2026-12-11

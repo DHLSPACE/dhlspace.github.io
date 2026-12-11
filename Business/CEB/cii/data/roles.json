@@ -1,0 +1,182 @@
+[
+  {
+    "id": "R01",
+    "name_zh": "科研及技术转移",
+    "name_en": "Research and technology transfer",
+    "business_model": "研究经费、专利、技术转移",
+    "moat": "人才、基础知识、实验室",
+    "deliverable": "论文、专利、概念验证",
+    "record_origin": "v0.2",
+    "last_editorial_review": ""
+  },
+  {
+    "id": "R02",
+    "name_zh": "工艺技术授权",
+    "name_en": "Process licensing",
+    "business_model": "许可费、工程包、催化剂、服务",
+    "moat": "工艺IP、诀窍、运行参考业绩",
+    "deliverable": "PDP、保证条款、培训",
+    "record_origin": "v0.2",
+    "last_editorial_review": ""
+  },
+  {
+    "id": "R03",
+    "name_zh": "中试及放大",
+    "name_en": "Pilot and scale-up",
+    "business_model": "研发合同、设施使用、项目费",
+    "moat": "放大经验、测试设施",
+    "deliverable": "物料衡算、放大数据、验证报告",
+    "record_origin": "v0.2",
+    "last_editorial_review": ""
+  },
+  {
+    "id": "R04",
+    "name_zh": "工程与总承包",
+    "name_en": "Engineering and EPC",
+    "business_model": "设计费、EPCM、EPC款",
+    "moat": "项目管理、跨专业工程能力",
+    "deliverable": "FEED、采购、施工、试车",
+    "record_origin": "v0.2",
+    "last_editorial_review": ""
+  },
+  {
+    "id": "R05",
+    "name_zh": "原料与能源",
+    "name_en": "Feedstocks and energy",
+    "business_model": "商品销售、长协",
+    "moat": "资源、管道、物流",
+    "deliverable": "原料规格与供货",
+    "record_origin": "v0.2",
+    "last_editorial_review": ""
+  },
+  {
+    "id": "R06",
+    "name_zh": "基础化工生产",
+    "name_en": "Bulk and integrated production",
+    "business_model": "商品制造销售差价",
+    "moat": "规模、能量物料整合",
+    "deliverable": "乙烯、化肥、树脂等",
+    "record_origin": "v0.2",
+    "last_editorial_review": ""
+  },
+  {
+    "id": "R07",
+    "name_zh": "特种及精细化工",
+    "name_en": "Specialty and fine chemicals",
+    "business_model": "应用价值定价、产品销售",
+    "moat": "配方、纯度、客户认证",
+    "deliverable": "功能材料与配方",
+    "record_origin": "v0.2",
+    "last_editorial_review": ""
+  },
+  {
+    "id": "R08",
+    "name_zh": "合同研发与生产",
+    "name_en": "CDMO and toll manufacturing",
+    "business_model": "FTE、里程碑、合同制造",
+    "moat": "柔性产能、质量和法规",
+    "deliverable": "工艺验证、合格批次",
+    "record_origin": "v0.2",
+    "last_editorial_review": ""
+  },
+  {
+    "id": "R09",
+    "name_zh": "催化剂与吸附剂",
+    "name_en": "Catalysts and adsorbents",
+    "business_model": "耗材销售、服务、再生",
+    "moat": "催化配方、成型、寿命",
+    "deliverable": "催化剂、性能报告",
+    "record_origin": "v0.2",
+    "last_editorial_review": ""
+  },
+  {
+    "id": "R10",
+    "name_zh": "专有工艺设备",
+    "name_en": "Proprietary process equipment",
+    "business_model": "设备、备件、维护",
+    "moat": "热工与机械设计、专利",
+    "deliverable": "设备包与保证",
+    "record_origin": "v0.2",
+    "last_editorial_review": ""
+  },
+  {
+    "id": "R11",
+    "name_zh": "通用设备及零部件",
+    "name_en": "General equipment and components",
+    "business_model": "设备、备件、维修",
+    "moat": "可靠性、服务网络",
+    "deliverable": "泵、阀、密封、轴承",
+    "record_origin": "v0.2",
+    "last_editorial_review": ""
+  },
+  {
+    "id": "R12",
+    "name_zh": "工业气体与公用工程",
+    "name_en": "Industrial gases and utilities",
+    "business_model": "气体销售、现场长协",
+    "moat": "装置、管网、客户密度",
+    "deliverable": "气体、蒸汽、可靠供应",
+    "record_origin": "v0.2",
+    "last_editorial_review": ""
+  },
+  {
+    "id": "R13",
+    "name_zh": "仪表与工业控制",
+    "name_en": "Instrumentation and automation",
+    "business_model": "系统销售、集成、升级",
+    "moat": "装机基础、控制与安全",
+    "deliverable": "DCS、SIS、仪表",
+    "record_origin": "v0.2",
+    "last_editorial_review": ""
+  },
+  {
+    "id": "R14",
+    "name_zh": "工业及流程软件",
+    "name_en": "Industrial and process software",
+    "business_model": "订阅、许可、服务",
+    "moat": "模型、数据、集成",
+    "deliverable": "模拟、优化、设计数据",
+    "record_origin": "v0.2",
+    "last_editorial_review": ""
+  },
+  {
+    "id": "R15",
+    "name_zh": "行业情报与咨询",
+    "name_en": "Market intelligence and consulting",
+    "business_model": "报告、数据库、顾问费",
+    "moat": "技术经济知识、市场数据",
+    "deliverable": "TEA、PEP、市场研究",
+    "record_origin": "v0.2",
+    "last_editorial_review": ""
+  },
+  {
+    "id": "R16",
+    "name_zh": "贸易分销与物流",
+    "name_en": "Trading distribution and logistics",
+    "business_model": "佣金、价差、服务费",
+    "moat": "渠道、信用、仓储",
+    "deliverable": "交付、库存与运输",
+    "record_origin": "v0.2",
+    "last_editorial_review": ""
+  },
+  {
+    "id": "R17",
+    "name_zh": "检验安全及标准",
+    "name_en": "Testing safety and standards",
+    "business_model": "认证、检验、会员与服务",
+    "moat": "资质、标准、独立性",
+    "deliverable": "检验报告、安全审查",
+    "record_origin": "v0.2",
+    "last_editorial_review": ""
+  },
+  {
+    "id": "R18",
+    "name_zh": "资本与项目融资",
+    "name_en": "Capital and project finance",
+    "business_model": "利息、保险费、股权收益",
+    "moat": "资本、风险管理",
+    "deliverable": "贷款、保单、投资决策",
+    "record_origin": "v0.2",
+    "last_editorial_review": ""
+  }
+]

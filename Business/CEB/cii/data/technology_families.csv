@@ -1,0 +1,6 @@
+﻿id,parent_technology_id,child_technology_id,relationship,source_ids,note,verification,record_origin,last_editorial_review
+TF01,T19,T62,family_member,S103,尼龙66技术分支,sourced_anchor,v0.3,2026-12-11
+TF02,T19,T63,family_member,,尼龙6技术分支，待核历史,lead_only,v0.3,2026-12-11
+TF03,T25,T64,family_member,S105,DICP DMTO分支,sourced_anchor,v0.3,2026-12-11
+TF04,T12,T65,related_route,S64,相关历史替代原料路线，非PX商业工艺子步骤,sourced_anchor,v0.3,2026-12-11
+TF05,T16,T66,family_member,S112,HPPO特定供应方路线,sourced_anchor,v0.3,2026-12-11

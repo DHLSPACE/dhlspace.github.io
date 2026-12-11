@@ -1,0 +1,25 @@
+﻿id,title,research_query,source_ids,verification,priority,record_origin,last_editorial_review,target_ids,acceptance_evidence
+RQ01,BIOS / FIAT / CIOS战后工业技术报告,British Intelligence Objectives Sub-Committee ethylene oxide report; FIAT BASF phthalic anhydride report,S73;S75,lead_only,P1,v0.2,,,
+RQ02,SD前员工创业与人才流动,Egbert memoir; Chem Systems Robert Davis; Mendolia Baldwin CasChem Cambrex,S76;S84;S86,lead_only,P1,v0.2,,,
+RQ03,1981–2003 SD法人、专利与资产交割,Texas Eastern Halcon Denka Mobay Linde Scientific Design corporate filings,S82;S02,lead_only,P1,v0.2,,,
+RQ04,SD历史授权清单,1962 and 1968 Scientific Design sales brochure; 40 EO plants 21 customers in 1968,S75;S84,lead_only,P1,v0.2,,,
+RQ05,PTA现代技术及中国装置,"INEOS Aromatics INVISTA PTA licensing China plant announcements, EPC and operating status",S94,lead_only,P1,v0.2,,,
+RQ06,工艺许可法律与商业模式,Halcon ANIC SNAM dispute patent know-how; Montoro Oxirane Repsol arbitration court record,S75;S80,lead_only,P1,v0.2,,,
+RQ07,全球供需与工程经济数据库,Chem Systems PERP NexantECA PEP CEH sources definitions price bases,S28;S29;S84,lead_only,P1,v0.2,,,
+RQ08,工艺专利系列,US patent families Halcon MEG 3715389 3907874; ammonia large plants ICI Kellogg; SHOP,S81;S78,lead_only,P1,v0.2,,,
+RQ09,战时政府资产转民用,War Assets Administration synthetic rubber plant sales 1945–1955; Petrotex,S74,lead_only,P1,v0.2,,,
+RQ10,现代工艺安全及项目管理,"CCPS process safety scale-up, MOC, design basis, FEED and EPC contracting",S81;S82,lead_only,P1,v0.2,,,
+RQ11,SD原书错误与矛盾,"p.181 chapter intro Texas Eastern in 1987 vs chronology 1982 Texas Eastern, 1987 Denka; 1982–1887 typo on p.185",S82,lead_only,P1,v0.2,,,
+RQ12,中国案例实际运行状态,"Yulong EO/EG commissioning, owner environmental approvals, EPC package, design capacity",S95,lead_only,P1,v0.2,,,
+RQ13,SD历史权利与地域条款,Mid Century Amoco 1958 rights agreement archives; license territory Japan France,S05;S76,lead_only,P1,v0.3,2026-12-11,scientific-design;amoco-chemical;T12,原始合同或当年交易记录；区分worldwide rights与保留许可。
+RQ14,SD 1982至2003链条,Texas Eastern Halcon Denka Mobay Linde acquisition corporate archive 1982 1987 1990 2003,S96;S82,lead_only,P1,v0.3,2026-12-11,scientific-design;halcon;texas-eastern;denka;mobay;linde-ag,至少一项交割原件及独立史料；不强行填空。
+RQ15,裕龙两套EO/EG装置,山东裕龙 EO EG 102万吨 2024 2025 2026 第一套 第二套 开车 环评 竣工验收,S95;S125,lead_only,P1,v0.3,2026-12-11,yulong-petrochemical;scientific-design;T14,业主、政府验收或开车公告，逐套核实；二手目录不能升级。
+RQ16,Topsoe催化剂工厂和时间口径,Topsoe historic annual reports Frederikssund Houston site opening commissioning,S15,lead_only,P2,v0.3,2026-12-11,topsoe,不同历史资料的建厂/注册/投产年份分别核对。
+RQ17,Ziegler/Natta技术史及首套PP工厂,Nobel 1963 chemistry Ziegler Natta Montecatini first polypropylene plant 1957 patents,,lead_only,P1,v0.3,2026-12-11,T17;ziegler;natta;montecatini,诺奖官方、档案、专利与首套装置。
+RQ18,ICI与Zeneca及AkzoNobel,ICI historical annual reports Akzo Nobel 2008 acquisition closing AstraZeneca 1999 Zeneca,S115,lead_only,P1,v0.3,2026-12-11,ici;zeneca;akzonobel,博物馆概述有可疑年份，不复制为已核事实；确认签约/交割。
+RQ19,Teece和Christensen理论证据,Teece appropriability complementary assets Christensen disruptive innovation distinction,S126,lead_only,P1,v0.3,2026-12-11,teece;christensen,全文与研究案例，分清解释性假说和历史事实。
+RQ20,Catalyst与吸附剂商业模型,industrial catalyst replacement cycle regeneration metal leasing FCC continuous addition commercial terms,,lead_only,P1,v0.3,2026-12-11,topsoe;grace;jm-ct;scientific-design,按固定床/流化床等工况分开，避免统一寿命或毛利。
+RQ21,工业工程设备与图纸标准,PDP FEED EPC equipment specifications P&ID control narrative ASME API owner vendor boundaries,,lead_only,P2,v0.3,2026-12-11,sulzer;alfa-laval;htri;asme;api,真实公开交付物/标准目录，不上传保密工程图。
+RQ22,中国产业技术商业化比较,DICP DMTO Sinopec SMTO MTO technology first commercial plant licensor ownership,S105,lead_only,P1,v0.3,2026-12-11,cas-dicp;sinopec-ripp;sinopec-sript;T25,每个独立技术族、项目业主、容量口径及来源。
+RQ23,信息服务业务谱系,CMAI IHS Markit OPIS Dow Jones NexantECA Chem Systems PERP S&P PEP CEH,S123;S122,lead_only,P1,v0.3,2026-12-11,chem-systems;nexant;nexanteca;cma;spglobal;I01;I02,区分公司并购、品牌传承、产品服务和数据库。
+RQ24,IG Farben历史责任,IG Farben Nuremberg trials forced labor Auschwitz historical archives BASF Bayer Hoechst independent sources,S102,lead_only,P1,v0.3,2026-12-11,ig-farben;basf;bayer;hoechst,独立档案及公司史，不能仅作中性商业合并叙述。

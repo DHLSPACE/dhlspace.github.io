@@ -1,0 +1,19 @@
+﻿id,technology_id,feedstocks,intermediates,products,catalyst_family,downstream,source_ids,source_locator,notes,verification,record_origin,last_editorial_review
+PR01,T12,p-xylene; air,crude TPA,TPA,transition-metal/bromine oxidation system,DMT or purified TPA → polyester,S76;S90,pp.99–104 Fig.7.4,氧化与纯化不可混同,sourced_anchor,v0.2,
+PR02,T57,crude TPA; hydrogen,purified acid,PTA,Pd/C,PTA + MEG → PET,S76,p.103 Fig.7.4,精制环节独立建模；不提供工厂操作参数,sourced_anchor,v0.2,
+PR03,T13,ethylene; oxygen,EO,EO,silver-based catalyst,MEG; EO derivatives,S75,pp.77–85 Fig.6.4,与氯醇法对照,sourced_anchor,v0.2,
+PR04,T14,EO; water,glycols,MEG; DEG; TEG,process-dependent,PET; antifreeze,S75,Fig.6.4,区分EO与EG工段,sourced_anchor,v0.2,
+PR05,T49,cyclohexane,cyclohexanol/cyclohexanone (KA oil),nylon intermediates,boric acid assisted oxidation,adipic acid; caprolactam,S77,pp.112–118 Fig.8.2,不是直接生产尼龙,sourced_anchor,v0.2,
+PR06,T15,propylene; ethylbenzene or isobutane,organic hydroperoxide,PO plus styrene or TBA,route-dependent epoxidation catalysts,polyether polyols; polyurethane,S77;S80,Fig.8.5; pp.155–158,联合产品价格共同决定经济性,sourced_anchor,v0.2,
+PR07,T52,ethylene; oxygen; acetic acid,ethylene glycol acetates,MEG,acetoxylation catalyst system,polyester,S81,pp.166–176 Fig.12.2,历史失败路线；不作工艺指导,sourced_anchor,v0.2,
+PR08,T53,coal-derived synthesis gas,methanol; methyl acetate,acetic anhydride,carbonylation,cellulose acetate,S82;S89,Fig.13.1; ACS history,原料与现有基础设施影响经济性,sourced_anchor,v0.2,
+PR09,T41,propylene; ammonia; air,direct ammoxidation,acrylonitrile,bismuth-molybdate family,acrylic fibre; ABS; nitrile rubber,S88;S93,ACS discovery account,催化与工业放大证据分别保存,sourced_anchor,v0.2,
+PR10,T61,maleic anhydride,maleic acid,fumaric acid,isomerization,resins and other chemical uses,S75,Fig.6.7,产品与顺酐本身分别建模,sourced_anchor,v0.2,
+PR11,T04,nitrogen; hydrogen,,ammonia,industrial synthesis catalyst family,fertilizers / other nitrogen chemicals,S101,来源相关工艺描述；定性概念图,定性合成回路；不包含制氢路线、实际操作条件或经济性。,sourced_anchor,v0.3,2026-12-11
+PR12,T08,ethane / light hydrocarbons,,ethylene,"thermal cracking, no catalyst in cracking furnace",polyethylene / EO / derivatives,S37,来源相关工艺描述；定性概念图,概念产品流；不同裂解原料产物组合不同。,sourced_anchor,v0.3,2026-12-11
+PR13,T62,diamine; dicarboxylic acid,polyamide melt,nylon 66 fiber,condensation polymerization,textiles / engineering polymers,S137,来源相关工艺描述；定性概念图,专利描述聚酰胺技术族；不等于当前商业详细配方。,sourced_anchor,v0.3,2026-12-11
+PR14,T66,propylene; hydrogen peroxide,,propylene oxide; water,HPPO oxidation catalyst,polyurethane precursors,S114,来源相关工艺描述；定性概念图,定性流程；过氧化氢供应及回收另计；不直接等同整体LCA。,sourced_anchor,v0.3,2026-12-11
+PR15,T64,methanol,light olefin mixture,ethylene; propylene; water,acid catalyst,polyolefins,S105,来源相关工艺描述；定性概念图,进料规模与产品产能不可直接作为收率。,sourced_anchor,v0.3,2026-12-11
+PR16,T02,salt; ammonia; carbon dioxide,sodium bicarbonate,sodium carbonate,ammonia recycle (not net catalyst claim),glass / detergents,S109,来源相关工艺描述；定性概念图,简化工业链，省略回收及副产物流。,sourced_anchor,v0.3,2026-12-11
+PR17,T65,p-diisopropylbenzene; oxygen,,terephthalic acid,metal/bromine oxidation family,polyester research,S64,来源相关工艺描述；定性概念图,不同于现代PX工艺；仅作历史专利路线。,sourced_anchor,v0.3,2026-12-11
+PR18,T18,ethylene,,polyethylene,high-pressure radical polymerization,film / cable insulation,S116,来源相关工艺描述；定性概念图,高压PE路线，概念图非操作规程。,sourced_anchor,v0.3,2026-12-11
