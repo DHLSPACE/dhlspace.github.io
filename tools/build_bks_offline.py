@@ -24,10 +24,18 @@ def inline_assets(page):
     return re.sub(r'<script src="\./([^"?]+)[^"]*"></script>', inline_script, page)
 
 
+def bundled_books():
+    specifier = 'import { PENDING } from "./to-be-listed/civilizations.mjs";'
+    module = read("books.mjs")
+    if module.count(specifier) != 1:
+        raise ValueError("Missing pending catalog import")
+    return module.replace(specifier, read("to-be-listed/civilizations.mjs").removeprefix("export "))
+
+
 def build():
     page = inline_assets(read("index.html"))
     page = page.replace('<body data-bks-module="./books.mjs">', "<body>", 1)
-    module = read("books.mjs").replace("export function init(", "function init(", 1)
+    module = bundled_books().replace("export function init(", "function init(", 1)
     module = re.sub(r"</script", lambda match: "<\\/" + match[0][2:], module, flags=re.I)
     bootstrap = "init(document.body, new URL(location.href));"
     script = f"<script>\n(() => {{\n{module}\n{bootstrap}\n}})();\n</script>\n"

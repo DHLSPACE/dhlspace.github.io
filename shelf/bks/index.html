@@ -15,6 +15,11 @@
       <h1>个人藏书</h1>
       <button class="book-primary" type="button" id="add">新增书目</button>
     </header>
+    <div class="shelf-tabs" role="group" aria-label="书目归属">
+      <button type="button" data-shelf-tab="library" aria-pressed="true">已入藏 <span id="owned-total"></span></button>
+      <button type="button" data-shelf-tab="to-be-listed" aria-pressed="false" lang="en">To Be Listed <span id="pending-total"></span></button>
+    </div>
+    <p id="pending-info" hidden>待入藏书目不计入个人藏书。下载后，可在书目详情中选择「加入藏书」。</p>
     <div class="book-toolbar">
       <input id="search" type="search" enterkeyhint="search" aria-label="搜索书目" placeholder="书名、作者或 ISBN">
       <select id="cat" aria-label="分类"><option value="">全部分类</option></select>

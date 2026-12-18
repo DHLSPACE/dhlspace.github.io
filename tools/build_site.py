@@ -6,6 +6,7 @@ from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urljoin
 
+from build_bks_offline import bundled_books
 from build_semester import build_semester
 from ce_research import build_research
 from build_cii_site import build_cii
@@ -192,6 +193,7 @@ def build():
         shutil.copytree(PUBLIC / route, OUT / route)
     shutil.copytree(ROOT / "shelf", OUT / SHELF,
                     ignore=shutil.ignore_patterns("local-knowledge", "__pycache__", "AGENTS.md"))
+    (OUT / SHELF / "bks" / "books.mjs").write_text(bundled_books(), encoding="utf-8", newline="\n")
     build_research(OUT / SHELF / "bks" / "research" / "catalog.json")
     build_semester(OUT / "life")
     update_shelf_links()
