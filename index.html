@@ -8,6 +8,13 @@
   <title>162383.xyz</title>
   <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
   <link rel="stylesheet" href="/site-assets/site.css?v=3">
+  <style>
+    .business-list { border-top: 1px solid var(--station-line); min-width: 0; }
+    .business-list summary { cursor: pointer; padding: clamp(1rem, 3vw, 2rem) 0; color: #ccc; }
+    .station-routes .business-list a { font-size: 1rem; line-height: 1.6; letter-spacing: normal; }
+    .business-list summary:hover { color: white; }
+    @media(max-width:600px){.business-list { grid-column: 1/-1; }}
+  </style>
   <script type="module" src="/site-assets/particle.js?v=2"></script>
 </head>
 <body class="station-home">
@@ -33,6 +40,13 @@
         <a href="/sc/"><span aria-hidden="true">/</span>sc</a>
         <a href="/sch-doc/"><span aria-hidden="true">/</span>sch-doc</a>
         <a href="/business/"><span aria-hidden="true">/</span>business</a>
+        <details class="business-list">
+          <summary>商业研究项目</summary>
+          <a href="/business/cedc/">CEDC · 化工设计竞赛</a>
+          <a href="/cii/">CEB · 化工企业研究</a>
+          <a href="/business/anthropic/">Anthropic</a>
+          <a href="/business/us-stocks/">美股研究</a>
+        </details>
       </nav>
       <div class="station-directory-foot">
         <nav class="station-nav" aria-label="站点导航">
