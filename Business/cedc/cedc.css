@@ -43,3 +43,7 @@ footer {border-top:1px solid #ccc;margin-top:32px}
  details ul {padding-left:1.3em}
  summary {font-size:15px}
 }
+
+/* references nav */
+@media(max-width:760px){header nav:last-child{gap:0 10px;justify-content:space-between}header nav:last-child a{padding-inline:0}}
+@media(max-width:375px){header nav:last-child{font-size:13px;gap:0 4px}}
