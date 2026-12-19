@@ -173,7 +173,10 @@ const BASE=[
   {"id":"bks-172","title":"好战略，坏战略","original":"Good Strategy/Bad Strategy: The Difference and Why It Matters","author":"Richard Rumelt（理查德·鲁梅尔特）","category":"商业与企业史","genre":"企业战略","format":["EPUB"],"editions":[{"language":"zh","isbn":"9787508679303","label":"中信出版集团 · 畅销版"},{"language":"en","isbn":"9780307886231","label":"Crown Currency · 精装"}],"verify":"书目已确认","status":"未标记","note":"用企业案例解释战略如何从诊断问题、制定方针落到协调行动。","date":"2026-12-07"}
 ];
 
-import { PENDING } from "./to-be-listed/civilizations.mjs";
+import { PENDING as CIVILIZATIONS } from "./to-be-listed/civilizations.mjs";
+import { PSYCHOLOGY } from "./to-be-listed/psychology.mjs";
+
+const PENDING = [...CIVILIZATIONS, ...PSYCHOLOGY];
 
 const STATUS = ["未标记", "待读", "在读", "已读", "暂缓"];
 const EDITION_LANGUAGES = {zh: "中文版 ISBN", en: "英文版 ISBN"};

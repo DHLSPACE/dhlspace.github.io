@@ -25,11 +25,20 @@ def inline_assets(page):
 
 
 def bundled_books():
-    specifier = 'import { PENDING } from "./to-be-listed/civilizations.mjs";'
     module = read("books.mjs")
-    if module.count(specifier) != 1:
-        raise ValueError("Missing pending catalog import")
-    return module.replace(specifier, read("to-be-listed/civilizations.mjs").removeprefix("export "))
+    for filename, exported, name in (
+        ("civilizations", "PENDING", "CIVILIZATIONS"),
+        ("psychology", "PSYCHOLOGY", "PSYCHOLOGY"),
+    ):
+        binding = exported if name == exported else f"{exported} as {name}"
+        path = f"to-be-listed/{filename}.mjs"
+        specifier = f'import {{ {binding} }} from "./{path}";'
+        data = read(path)
+        prefix = f"export const {exported} = "
+        if module.count(specifier) != 1 or not data.startswith(prefix):
+            raise ValueError(f"Invalid pending catalog import for {path}")
+        module = module.replace(specifier, f"const {name} = " + data.removeprefix(prefix))
+    return module
 
 
 def build():
