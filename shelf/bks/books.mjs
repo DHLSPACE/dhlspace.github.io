@@ -244,6 +244,13 @@ function bookCategories(book) {
     .map(topic => topic.trim()).filter(Boolean)])];
 }
 
+// Includes existing library works and items shared with other collections.
+const studyBooks = new Set([
+  ...PHYSICS_MATH.map(book => book.id),
+  ...[218,226,240,244,219,15,92,128,90,68,104,36,63,93,37,47,50,35,48,51,123,29,75,96,17,33,41,557,49,118,124,82].map(n => "bks-" + String(n).padStart(3,"0"))
+]);
+const studyURL = location.protocol === "file:" ? "./To Be Listed/物理学与数学/专题阅读.html" : "./physics-math/";
+
 function bookDetails(book, pending) {
   const editions = bookEditions(book);
   const isbnFields = Object.entries(EDITION_LANGUAGES).map(([key, label]) => {
@@ -268,6 +275,7 @@ function bookDetails(book, pending) {
     ${isbnFields}
     ${note ? `<dt>备注</dt><dd class="book-note">${escapeHtml(note)}</dd>` : ""}
     ${book.collection ? `<dt>归属</dt><dd><button type="button" data-transfer="${escapeHtml(book.id)}">${pending ? "加入藏书" : "移回 To Be Listed"}</button> <small>仅保存在此浏览器</small></dd>` : ""}
+    ${studyBooks.has(book.id) ? `<dt>专题阅读</dt><dd><a href="${studyURL}?book=${book.id}">物理学与数学 · 关联资料 ↗</a></dd>` : ""}
     <dt>阅读状态</dt>
     <dd><select data-reading-id="${escapeHtml(book.id)}" aria-label="阅读状态">
       ${STATUS.map(status => `<option${book.status === status ? " selected" : ""}>${status}</option>`).join("")}
@@ -302,6 +310,9 @@ export function init(view, url) {
   let pending = url.searchParams.get("tab") === "to-be-listed" ||
     (!url.searchParams.has("tab") && category && PENDING.some(book => bookCategories(book).includes(category))
       && !BASE.some(book => bookCategories(book).includes(category)));
+  const requestedBook = url.searchParams.get("book");
+  if (studyBooks.has(requestedBook)) pending = pendingIds.has(requestedBook) && !listed.has(requestedBook);
+  $("pm-entry").href = studyURL;
   const tabButtons = view.querySelectorAll("[data-shelf-tab]");
   let extra = Array.isArray(savedBooks) ? savedBooks : [];
   let layout = readStorage(viewKey, "card") === "list" ? "list" : "card";
@@ -334,6 +345,7 @@ export function init(view, url) {
     for (const button of tabButtons) {
       button.setAttribute("aria-pressed", String((button.dataset.shelfTab === "to-be-listed") === Boolean(pending)));
     }
+    $("pm-entry").hidden = !pending;
     $("pending-info").hidden = !pending;
     $("add").hidden = Boolean(pending);
     $("import").hidden = Boolean(pending);
@@ -517,7 +529,11 @@ export function init(view, url) {
     }
     const card = event.target.closest(".book-card, [data-category-book]");
     if (!card) return;
-    const book = catalog.get(card.dataset.bookId);
+    showBook(card.dataset.bookId, card);
+  });
+
+  function showBook(id, card) {
+    const book = catalog.get(id);
     detailTrigger = card;
     $("book-detail-content").innerHTML = `<div class="book-sheet">
       <header class="book-detail-header">
@@ -529,7 +545,7 @@ export function init(view, url) {
       ${bookDetails(book, pending)}
     </div>`;
     dialog.showModal();
-  });
+  }
 
   $("category-cards").addEventListener("click", event => {
     const button = event.target.closest("[data-category-filter]");
@@ -753,4 +769,7 @@ export function init(view, url) {
   if (category && [...$("cat").options].some(option => option.value === category)) $("cat").value = category;
   search.value = url.searchParams.get("q") || "";
   syncLayout();
+  if (studyBooks.has(requestedBook) && catalog.has(requestedBook)) {
+    showBook(requestedBook, search);
+  }
 }

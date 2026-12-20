@@ -1,3 +1,5 @@
+.bks-books #pm-entry:not([hidden]) { display:block; padding:.75rem 0; }
+.bks-books #pm-entry, .book-fields a { color:inherit; text-underline-offset:.2em; }
 body:has(.bks-books) {
   margin: 0;
   background: var(--bks-bg);
