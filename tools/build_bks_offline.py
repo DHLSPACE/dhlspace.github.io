@@ -29,6 +29,7 @@ def bundled_books():
     for filename, exported, name in (
         ("civilizations", "PENDING", "CIVILIZATIONS"),
         ("psychology", "PSYCHOLOGY", "PSYCHOLOGY"),
+        ("physics-math", "PHYSICS_MATH", "PHYSICS_MATH"),
     ):
         binding = exported if name == exported else f"{exported} as {name}"
         path = f"to-be-listed/{filename}.mjs"

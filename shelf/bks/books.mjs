@@ -175,8 +175,9 @@ const BASE=[
 
 import { PENDING as CIVILIZATIONS } from "./to-be-listed/civilizations.mjs";
 import { PSYCHOLOGY } from "./to-be-listed/psychology.mjs";
+import { PHYSICS_MATH } from "./to-be-listed/physics-math.mjs";
 
-const PENDING = [...CIVILIZATIONS, ...PSYCHOLOGY];
+const PENDING = [...CIVILIZATIONS, ...PSYCHOLOGY, ...PHYSICS_MATH];
 
 const STATUS = ["未标记", "待读", "在读", "已读", "暂缓"];
 const EDITION_LANGUAGES = {zh: "中文版 ISBN", en: "英文版 ISBN"};
