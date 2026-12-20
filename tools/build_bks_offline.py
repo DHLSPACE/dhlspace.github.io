@@ -42,13 +42,13 @@ def bundled_books():
     return module
 
 
-def build_study():
-    target = OUTPUT.parent / "To Be Listed" / "物理学与数学" / "专题阅读.html"
+def build_study(section, title):
+    target = OUTPUT.parent / "To Be Listed" / title / "专题阅读.html"
     target.parent.mkdir(parents=True, exist_ok=True)
-    html = read("physics-math/index.html").replace("../ui/", "./ui/").replace("./study.css", "./physics-math/study.css")
+    html = read(f"{section}/index.html").replace("../physics-math/", "./physics-math/").replace("../ui/", "./ui/").replace("./study.css", "./physics-math/study.css")
     html = inline_assets(html)
-    data = read("physics-math/data.mjs").removeprefix("export ")
-    module = read("physics-math/study.mjs").replace('import { DATA } from "./data.mjs";', data, 1)
+    data = read(f"{section}/data.mjs").removeprefix("export ")
+    module = read(f"{section}/study.mjs").replace('import { DATA } from "./data.mjs";', data, 1)
     module = module.replace("export function init(", "function init(", 1)
     module = re.sub(r"</script", lambda match: "<\\/" + match[0][2:], module, flags=re.I)
     script = "<script>\n(() => {\n" + module + "\ninit(document.body, new URL(location.href));\n})();\n</script>"
@@ -56,7 +56,8 @@ def build_study():
 
 
 def build():
-    build_study()
+    build_study("physics-math", "物理学与数学")
+    build_study("psychology", "心理学与人类心智")
     page = inline_assets(read("index.html"))
     page = page.replace('<body data-bks-module="./books.mjs">', "<body>", 1)
     module = bundled_books().replace("export function init(", "function init(", 1)
