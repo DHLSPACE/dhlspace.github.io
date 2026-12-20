@@ -58,6 +58,7 @@ def build_study(section, title):
 def build():
     build_study("physics-math", "物理学与数学")
     build_study("psychology", "心理学与人类心智")
+    build_study("civilizations", "文明史与思想史")
     page = inline_assets(read("index.html"))
     page = page.replace('<body data-bks-module="./books.mjs">', "<body>", 1)
     module = bundled_books().replace("export function init(", "function init(", 1)

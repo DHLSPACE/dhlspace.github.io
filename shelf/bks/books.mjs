@@ -256,7 +256,12 @@ const psychologyBooks = new Set([
   ...PSYCHOLOGY.map(book => book.id), "bks-222", "bks-223",
   "bks-005", "bks-006", "bks-016", "bks-019", "bks-038", "bks-045", "bks-049", "bks-050", "bks-056", "bks-057", "bks-061", "bks-068", "bks-070", "bks-071", "bks-076", "bks-081", "bks-092", "bks-094", "bks-123", "bks-124", "bks-133", "bks-135", "bks-136", "bks-150", "bks-162", "bks-167", "bks-168", "bks-172", "bks-208", "bks-219"
 ]);
-const hasStudy = id => studyBooks.has(id) || psychologyBooks.has(id);
+const civilizationURL = location.protocol === "file:" ? "./To Be Listed/文明史与思想史/专题阅读.html" : "./civilizations/";
+const civilizationBooks = new Set([
+  ...CIVILIZATIONS.map(book => book.id),
+  "bks-046", "bks-062", "bks-060", "bks-134", "bks-015", "bks-090", "bks-095", "bks-061", "bks-136", "bks-128", "bks-101", "bks-100", "bks-033", "bks-064", "bks-078"
+]);
+const hasStudy = id => studyBooks.has(id) || psychologyBooks.has(id) || civilizationBooks.has(id);
 
 function bookDetails(book, pending) {
   const editions = bookEditions(book);
@@ -284,6 +289,7 @@ function bookDetails(book, pending) {
     ${book.collection ? `<dt>归属</dt><dd><button type="button" data-transfer="${escapeHtml(book.id)}">${pending ? "加入藏书" : "移回 To Be Listed"}</button> <small>仅保存在此浏览器</small></dd>` : ""}
     ${studyBooks.has(book.id) ? `<dt>专题阅读</dt><dd><a href="${studyURL}?book=${book.id}">物理学与数学 · 关联资料 ↗</a></dd>` : ""}
     ${psychologyBooks.has(book.id) ? `<dt>专题阅读</dt><dd><a href="${psychologyURL}?book=${book.id}">心理学与人类心智 · 关联资料 ↗</a></dd>` : ""}
+    ${civilizationBooks.has(book.id) ? `<dt>专题阅读</dt><dd><a href="${civilizationURL}?book=${book.id}">文明史与思想史 · 关联资料 ↗</a></dd>` : ""}
     <dt>阅读状态</dt>
     <dd><select data-reading-id="${escapeHtml(book.id)}" aria-label="阅读状态">
       ${STATUS.map(status => `<option${book.status === status ? " selected" : ""}>${status}</option>`).join("")}
@@ -322,6 +328,7 @@ export function init(view, url) {
   if (hasStudy(requestedBook)) pending = pendingIds.has(requestedBook) && !listed.has(requestedBook);
   $("pm-entry").href = studyURL;
   $("psy-entry").href = psychologyURL;
+  $("civ-entry").href = civilizationURL;
   const tabButtons = view.querySelectorAll("[data-shelf-tab]");
   let extra = Array.isArray(savedBooks) ? savedBooks : [];
   let layout = readStorage(viewKey, "card") === "list" ? "list" : "card";
@@ -356,6 +363,7 @@ export function init(view, url) {
     }
     $("pm-entry").hidden = !pending;
     $("psy-entry").hidden = !pending;
+    $("civ-entry").hidden = !pending;
     $("pending-info").hidden = !pending;
     $("add").hidden = Boolean(pending);
     $("import").hidden = Boolean(pending);
