@@ -1,0 +1,9 @@
+html{scrollbar-gutter:stable}
+body{font-variant-numeric:tabular-nums}
+header.cedc-top,header.cedc-top nav{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;background:none;color:#555;font:400 14px/1.85 var(--station-sans,system-ui,sans-serif);padding:0;margin:0;border:0}
+header.cedc-top{justify-content:space-between;padding:15px 0}
+header.cedc-top nav a{display:inline-flex;align-items:center;min-height:44px;font:inherit;color:inherit;padding:0;margin:0;text-decoration:none;white-space:nowrap}
+header.cedc-top nav a:is(:hover,[aria-current]){text-decoration:underline;color:#245a48;text-underline-offset:5px}
+@media(max-width:930px){header.cedc-top{padding:4px 0 8px}header.cedc-top nav{width:100%;justify-content:space-between;gap:0 4px}header.cedc-top nav:last-child{border-top:1px solid #ddd}}
+@media(max-width:415px){header.cedc-top nav:last-child{font-size:clamp(12px,3.38vw,14px)}}
+@media(max-width:355px){header.cedc-top nav:last-child{display:grid;grid-template-columns:1fr 1.65fr 1fr 1fr;gap:0 2px;font-size:12px}header.cedc-top nav:last-child a{justify-content:center}}

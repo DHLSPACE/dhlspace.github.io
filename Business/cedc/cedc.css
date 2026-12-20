@@ -1,3 +1,4 @@
+@import url("./navigation.css?v=1");
 * {box-sizing:border-box}
 body {margin:auto; width:min(1060px,90%); color:#212321; background:#f7f7f7; font:16px/1.85 system-ui,sans-serif}
 header,footer,nav {display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
@@ -31,8 +32,8 @@ footer {border-top:1px solid #ccc;margin-top:32px}
  .lead {grid-template-columns:1fr;gap:28px}
  header {padding:4px 0 8px;gap:0}
  nav {width:100%;justify-content:space-between;gap:0 4px}
- header nav:last-child {border-top:1px solid #ddd;justify-content:start;gap:24px}
- header nav:last-child a {padding-inline:4px}
+ header:not(.cedc-top) nav:last-child {border-top:1px solid #ddd;justify-content:start;gap:24px}
+ header:not(.cedc-top) nav:last-child a {padding-inline:4px}
  .full-name {font:12px/1.5 system-ui,sans-serif;letter-spacing:0}
  .lead {gap:20px;padding:22px}
  .lead h1 {margin:16px 0}
@@ -43,7 +44,3 @@ footer {border-top:1px solid #ccc;margin-top:32px}
  details ul {padding-left:1.3em}
  summary {font-size:15px}
 }
-
-/* references nav */
-@media(max-width:760px){header nav:last-child{gap:0 10px;justify-content:space-between}header nav:last-child a{padding-inline:0}}
-@media(max-width:375px){header nav:last-child{font-size:13px;gap:0 4px}}

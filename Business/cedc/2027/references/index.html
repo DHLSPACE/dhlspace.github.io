@@ -6,7 +6,7 @@
 <title>苯胺的清洁生产 · 文献与书目 ｜ CEDC 2027</title>
 <style>
 *{box-sizing:border-box}
-body{margin:auto;width:min(1150px,91%);background:#f7f7f7;color:#202a26;font:16px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+body{margin:auto;width:min(1060px,90%);background:#f7f7f7;color:#202a26;font:16px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
 a{color:#145b47;text-underline-offset:.23em}
 :focus-visible{outline:3px solid #3d866b;outline-offset:2px}
 nav,footer,.bar,.filters,.sources{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap}
@@ -15,19 +15,19 @@ nav a,footer a,.sources a{display:inline-flex;align-items:center;min-height:44px
 nav a{text-decoration:none;color:#32473e}
 nav a:first-child{font-weight:700;margin-right:auto}
 a:hover{text-decoration:underline}
-header{background:#152d26;color:white;padding:clamp(22px,4vw,48px);display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;border-left:6px solid #94bba5}
-header span,.num,.id{font:14px/1.5 Consolas,monospace;letter-spacing:.06em}
+header{background:#191d1c;color:white;padding:clamp(22px,4vw,48px);display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+header span,.num,.id{font:14px/1.5 system-ui,sans-serif;letter-spacing:.06em}
 header span{color:#acd8c1}
 h1{font-size:clamp(30px,4vw,46px);line-height:1.25;margin:10px 0}
 header p{margin:0;color:#cfdfd7;font-size:14px}
 .stats{display:flex;gap:24px;color:#c1d6c9;font-size:14px}
-.stats b{display:block;color:white;font:500 30px/1.4 Georgia,serif}
+.stats b{display:block;color:white;font:600 30px/1.4 system-ui}
 main{display:grid;grid-template-columns:220px minmax(0,1fr);gap:36px;margin-top:32px}
 aside>div{position:sticky;top:14px}
 button,select,input{font:inherit;border:1px solid #c5d0ca;min-height:44px;background:white;color:inherit;border-radius:4px;padding:6px 11px;max-width:100%}
 button,select{cursor:pointer}
 aside button{display:flex;width:100%;align-items:center;justify-content:space-between;background:transparent;border:none;border-radius:0;border-bottom:1px solid #dce2df;font-size:15px}
-aside button[aria-pressed=true]{background:#204f3e;color:white}
+aside button[aria-current=true]{background:#191d1c;color:white}
 button:hover{background:#e0eee7}
 #topic{display:none}
 .filters{gap:8px}
@@ -57,21 +57,31 @@ footer{border-top:1px solid #b9c6bf;margin:40px 0 15px;justify-content:space-bet
 @media(max-width:850px){aside{display:none}#topic{display:block}main{display:block;margin-top:20px}.stats b{display:inline;font-size:21px;margin-right:6px}nav{gap:6px 12px}.bar{gap:4px 8px}}
 @media(max-width:600px){.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.filters>*{width:100%;min-width:0}#topic{grid-column:span 2}nav{font-size:13px}nav a:first-child{margin-right:0}header{padding:20px 16px;gap:12px}.stats{gap:14px}summary{grid-template-columns:31px minmax(0,1fr) 14px;gap:7px}.meta{padding:0 4px 16px 38px}.id{font-size:12px}summary strong{font-size:16px}.sources a{display:block;padding:11px 0}h2{margin-top:16px}footer{padding-right:38px}}
 @media print{nav,form,aside,#up,.bar{display:none}main{display:block}details{break-inside:avoid}}
+body{font-variant-numeric:tabular-nums;color:#212321}
+.stats b,.id,.num,header span{font-family:inherit;letter-spacing:0}
+header span{color:#b7ddc8}
+#topic{display:block}aside>div{max-height:calc(100vh - 36px);overflow:auto}
+aside button{padding:10px 12px;min-height:48px;text-align:left}
+aside button:disabled{opacity:.4;cursor:default}
+#up{background:#191d1c}
+@media(min-width:851px){.filters select{min-width:0;flex:1}#topic{flex:1.45}}
+@media(max-width:850px){aside{display:block;position:sticky;top:0;background:#f7f7f7;z-index:4;margin-bottom:14px}aside>div{display:flex;overflow:auto;scrollbar-width:thin}aside button{width:auto;flex:none;gap:8px;font-size:14px;min-height:44px}section,details,form{scroll-margin-top:64px}}
+@media print{aside{display:none}}
 </style>
-</head>
+<link rel="stylesheet" href="../../navigation.css?v=1"></head>
 <body id="start">
-<nav aria-label="导航"><a href="../../index.html">CEDC　/　竞赛总览</a><a href="../index.html">2027 · 苯胺</a><a href="./index.html">文献目录</a></nav>
-<header><div><span>CEDC　/　2027　·　苯胺的清洁生产</span><h1>文献与书目</h1><p>按设计任务编排。历届要求供对照，标准请核对适用范围和版本。</p></div><div class="stats"><div><b>90</b>条资料</div><div><b>18</b>部图书</div><div><b>26</b>个 DOI</div></div></header>
+<header class="cedc-top"><nav aria-label="站点路径"><a href="../../../../index.html#directory">162383</a> / <a href="../../../../projects/index.html">Projects</a> / <a href="../../../../business/index.html">Business</a> / <a href="../../index.html">CEDC</a></nav><nav aria-label="竞赛栏目"><a href="../../index.html">竞赛总览</a><a href="../../2027/index.html">2027 · 第二十一届</a><a href="../../2027/references/index.html" aria-current="page">文献目录</a><a href="../../awards/index.html">历届获奖</a></nav></header>
+<header><div><span>CEDC　/　2027　·　苯胺的清洁生产</span><h1>文献与书目</h1><p>按设计任务编排。历届要求供对照，标准请核对适用范围和版本。</p></div><div class="stats"><div><b>150</b>条资料</div><div><b>19</b>部图书</div><div><b>40</b>个 DOI</div></div></header>
 <main>
-<aside aria-label="主题"><div><button value="">全部主题<span class="num">90</span></button><button value="A">任务书与设计入门<span class="num">5</span></button><button value="B">工业路线与产品<span class="num">8</span></button><button value="C">催化与反应器<span class="num">12</span></button><button value="D">物性与分离<span class="num">6</span></button><button value="E">物热衡算与能量集成<span class="num">11</span></button><button value="F">软件使用与发展史<span class="num">11</span></button><button value="G">选址、总图与经济<span class="num">13</span></button><button value="H">环保与污染控制<span class="num">8</span></button><button value="I">安全与职业健康<span class="num">10</span></button><button value="J">染料与化工产业史<span class="num">6</span></button></div></aside>
+<aside aria-label="主题"><div><button value="">全部主题<span class="num">150</span></button><button value="A">任务书与设计入门<span class="num">5</span></button><button value="B">工业路线与产品<span class="num">11</span></button><button value="C">催化与反应器<span class="num">33</span></button><button value="D">物性与分离<span class="num">10</span></button><button value="E">物热衡算与能量集成<span class="num">16</span></button><button value="F">软件使用与发展史<span class="num">12</span></button><button value="G">选址、总图与经济<span class="num">19</span></button><button value="H">环保与污染控制<span class="num">14</span></button><button value="I">安全与职业健康<span class="num">14</span></button><button value="J">染料与化工产业史<span class="num">16</span></button></div></aside>
 <div>
 <form role="search">
 <input id="q" type="search" aria-label="检索文献" placeholder="搜索题名、作者、关键词、DOI 或标准号" autocomplete="off">
-<div class="filters"><select id="topic" aria-label="主题"><option value="">全部主题</option><option value="A">任务书与设计入门</option><option value="B">工业路线与产品</option><option value="C">催化与反应器</option><option value="D">物性与分离</option><option value="E">物热衡算与能量集成</option><option value="F">软件使用与发展史</option><option value="G">选址、总图与经济</option><option value="H">环保与污染控制</option><option value="I">安全与职业健康</option><option value="J">染料与化工产业史</option></select><select id="type" aria-label="类型"><option value="">全部类型</option><option value="竞赛">竞赛</option><option value="图书">图书</option><option value="论文">论文</option><option value="专章">专章</option><option value="标准">标准</option><option value="专利">专利</option><option value="数据库">数据库</option><option value="政策">政策</option><option value="软件">软件</option><option value="案例">案例</option><option value="史料">史料</option></select><select id="lang" aria-label="语言"><option value="">全部语言</option><option value="中">中文</option><option value="英">英文</option></select><select id="level" aria-label="层次"><option value="">全部层次</option><option value="A">先读</option><option value="B">进阶</option><option value="C">拓展</option></select><button id="reset" type="reset">清除筛选</button></div>
+<div class="filters"><select id="topic" aria-label="主题"><option value="">全部主题</option><option value="A">任务书与设计入门</option><option value="B">工业路线与产品</option><option value="C">催化与反应器</option><option value="D">物性与分离</option><option value="E">物热衡算与能量集成</option><option value="F">软件使用与发展史</option><option value="G">选址、总图与经济</option><option value="H">环保与污染控制</option><option value="I">安全与职业健康</option><option value="J">染料与化工产业史</option></select><select id="type" aria-label="类型"><option value="">全部类型</option><option value="竞赛">竞赛</option><option value="图书">图书</option><option value="论文">论文</option><option value="专章">专章</option><option value="标准">标准</option><option value="专利">专利</option><option value="数据库">数据库</option><option value="政策">政策</option><option value="案例">案例</option><option value="软件">软件</option><option value="史料">史料</option></select><select id="lang" aria-label="语言"><option value="">全部语言</option><option value="中">中文</option><option value="英">英文</option></select><select id="level" aria-label="层次"><option value="">全部层次</option><option value="A">先读</option><option value="B">进阶</option><option value="C">拓展</option></select><button id="reset" type="reset">清除筛选</button></div>
 </form>
 <div class="bar"><output aria-live="polite" id="count"></output><span>展开条目查看出处与编号</span></div>
 <p id="empty" hidden>没有匹配条目。试试减少关键词，或清除筛选。</p>
-<section><h2>任务书与设计入门<span class="num">5 条</span></h2>
+<section id="part-A"><h2>任务书与设计入门<span class="num">5 条</span></h2>
 <details id="A01" data-topic="A" data-type="竞赛" data-lang="中" data-level="A">
 <summary><span class="id">A01</span><span><strong>第二十一届选题 · 竞赛委员会和专家委员会联席会议通报</strong><small><em>先读</em> · 竞赛 · 中文 · 2026 · 全国大学生化工设计竞赛</small></span></summary>
 <div class="meta"><p>2026-12-14</p><p>苯胺的清洁生产 选题</p><div class="sources"><a href="https://iche.zju.edu.cn/a/ssdt/1699.html">来源 ↗</a></div></div></details>
@@ -88,7 +98,7 @@ footer{border-top:1px solid #b9c6bf;margin:40px 0 15px;justify-content:space-bet
 <summary><span class="id">A05</span><span><strong>Chemical Engineering Design, 3rd ed.</strong><small><em>进阶</em> · 图书 · 英文 · 2021 · Gavin Towler / Ray Sinnott</small></span></summary>
 <div class="meta"><p>Butterworth-Heinemann</p><p>流程设计 经济论证 设备估价</p><div class="sources">ISBN 9780128211793 <a href="https://shop.elsevier.com/books/chemical-engineering-design/towler/978-0-12-821179-3">来源 ↗</a></div></div></details>
 </section>
-<section><h2>工业路线与产品<span class="num">8 条</span></h2>
+<section id="part-B"><h2>工业路线与产品<span class="num">11 条</span></h2>
 <details id="B01" data-topic="B" data-type="论文" data-lang="中" data-level="A">
 <summary><span class="id">B01</span><span><strong>苯胺生产技术研究进展及市场分析</strong><small><em>先读</em> · 论文 · 中文 · 2023 · 谢同</small></span></summary>
 <div class="meta"><p>石油化工技术与经济 39(1) · 15–19</p><p>气相 液相 市场 MDI</p><div class="sources"></div></div></details>
@@ -113,8 +123,17 @@ footer{border-top:1px solid #b9c6bf;margin:40px 0 15px;justify-content:space-bet
 <details id="B08" data-topic="B" data-type="论文" data-lang="英" data-level="C">
 <summary><span class="id">B08</span><span><strong>Aniline Production by Dual Function Catalysis</strong><small><em>拓展</em> · 论文 · 英文 · 1971 · Leon M. Polinski / Ernest A. Harvey</small></span></summary>
 <div class="meta"><p>Ind. Eng. Chem. Prod. Res. Dev. 10(4) · 365–369</p><p>双功能催化 技术史</p><div class="sources"><a href="https://doi.org/10.1021/i360040a003">DOI 10.1021/i360040a003 ↗</a></div></div></details>
+<details id="B09" data-topic="B" data-type="论文" data-lang="英" data-level="B">
+<summary><span class="id">B09</span><span><strong>Nitro Compounds, Aromatic</strong><small><em>进阶</em> · 论文 · 英文 · 2000 · Gerald Booth</small></span></summary>
+<div class="meta"><p>Ullmann&#x27;s Encyclopedia of Industrial Chemistry</p><p>硝基苯上游</p><div class="sources"><a href="https://doi.org/10.1002/14356007.a17_411">DOI 10.1002/14356007.a17_411 ↗</a></div></div></details>
+<details id="B10" data-topic="B" data-type="专利" data-lang="英" data-level="B">
+<summary><span class="id">B10</span><span><strong>Process for synthesizing aniline</strong><small><em>进阶</em> · 专利 · 英文 · 1983 · Clarence D. Chang / William H. Lang</small></span></summary>
+<div class="meta"><p>US4380669A · 1983-04-19</p><p>苯酚氨化</p><div class="sources"><a href="https://patents.google.com/patent/US4380669A/en">来源 ↗</a></div></div></details>
+<details id="B11" data-topic="B" data-type="专利" data-lang="英" data-level="C">
+<summary><span class="id">B11</span><span><strong>Coproduction of aniline and diphenylamine</strong><small><em>拓展</em> · 专利 · 英文 · 1983 · Nand K. Kochar / Brian J. Ozero</small></span></summary>
+<div class="meta"><p>US4404399A · 1983-09-13</p><p>联产二苯胺</p><div class="sources"><a href="https://patents.google.com/patent/US4404399A/en">来源 ↗</a></div></div></details>
 </section>
-<section><h2>催化与反应器<span class="num">12 条</span></h2>
+<section id="part-C"><h2>催化与反应器<span class="num">33 条</span></h2>
 <details id="C01" data-topic="C" data-type="论文" data-lang="中" data-level="A">
 <summary><span class="id">C01</span><span><strong>负载型金属催化剂在硝基苯液相加氢合成苯胺中的应用研究进展</strong><small><em>先读</em> · 论文 · 中文 · 2026 · 曾政凯、龚浩强、蔡进军</small></span></summary>
 <div class="meta"><p>湘潭大学学报（自然科学版）48(1) · 72–89</p><p>液相 负载型催化剂 综述</p><div class="sources"><a href="https://doi.org/10.13715/j.issn.2096-644X.20250824.0001">DOI 10.13715/j.issn.2096-644X.20250824.0001 ↗</a></div></div></details>
@@ -151,8 +170,71 @@ footer{border-top:1px solid #b9c6bf;margin:40px 0 15px;justify-content:space-bet
 <details id="C12" data-topic="C" data-type="论文" data-lang="中" data-level="A">
 <summary><span class="id">C12</span><span><strong>多段流化床技术用于多相催化与纳米材料合成过程</strong><small><em>先读</em> · 论文 · 中文 · 2010 · 骞伟中、魏飞、王垚、罗国华、金涌、汪展文</small></span></summary>
 <div class="meta"><p>化工学报 61(9) · 2186–2191</p><p>硝基苯气相加氢 工业应用</p><div class="sources"><a href="https://hgxb.cip.com.cn/CN/abstract/abstract9253.shtml">来源 ↗</a></div></div></details>
+<details id="C13" data-topic="C" data-type="论文" data-lang="中" data-level="A">
+<summary><span class="id">C13</span><span><strong>硝基苯气相加氢制苯胺装置长周期运行影响因素探讨</strong><small><em>先读</em> · 论文 · 中文 · 2013 · 谭彦衍</small></span></summary>
+<div class="meta"><p>化学工程师 2013(5)</p><p>南化 南京 气相 流化床运行 失活</p><div class="sources"><a href="https://m.fx361.com/news/2013/0809/21027607.html">来源 ↗</a></div></div></details>
+<details id="C14" data-topic="C" data-type="论文" data-lang="英" data-level="A">
+<summary><span class="id">C14</span><span><strong>Liquid-phase hydrogenation of nitrobenzene in a slurry reactor</strong><small><em>先读</em> · 论文 · 英文 · 1986 · Fritz Turek / Rainer Geike / Rüdiger Lange</small></span></summary>
+<div class="meta"><p>Chemical Engineering and Processing: Process Intensification · 20 · 213-219</p><p>液相浆态床</p><div class="sources"><a href="https://doi.org/10.1016/0255-2701(86)80005-8">DOI 10.1016/0255-2701(86)80005-8 ↗</a></div></div></details>
+<details id="C15" data-topic="C" data-type="论文" data-lang="英" data-level="A">
+<summary><span class="id">C15</span><span><strong>Commercial catalysts screening for liquid phase nitrobenzene hydrogenation</strong><small><em>先读</em> · 论文 · 英文 · 2016 · Clara Sá Couto 等</small></span></summary>
+<div class="meta"><p>Clara Sá Couto / Luis M. Madeira / Clemente Pedro Nunes / Paulo Araújo</p><p>Applied Catalysis A: General · 522 · 152-164</p><p>液相工业催化剂</p><div class="sources"><a href="https://doi.org/10.1016/j.apcata.2016.04.032">DOI 10.1016/j.apcata.2016.04.032 ↗</a></div></div></details>
+<details id="C16" data-topic="C" data-type="论文" data-lang="英" data-level="A">
+<summary><span class="id">C16</span><span><strong>Liquid-Phase Hydrogenation of Nitrobenzene in a Tubular Reactor: Parametric Study of the Operating Conditions Influence</strong><small><em>先读</em> · 论文 · 英文 · 2017 · Clara Sá Couto 等</small></span></summary>
+<div class="meta"><p>Clara Sá Couto / Luis M. Madeira / Clemente Pedro Nunes / Paulo Araújo</p><p>Industrial &amp; Engineering Chemistry Research · 56 · 3231-3242</p><p>液相管式反应器</p><div class="sources"><a href="https://doi.org/10.1021/acs.iecr.7b00403">DOI 10.1021/acs.iecr.7b00403 ↗</a></div></div></details>
+<details id="C17" data-topic="C" data-type="论文" data-lang="英" data-level="B">
+<summary><span class="id">C17</span><span><strong>Hydrogenation of Nitrobenzene over a Pd/Al2O3 Catalyst – Mechanism and Effect of the Main Operating Conditions</strong><small><em>进阶</em> · 论文 · 英文 · 2015 · Clara Sá Couto 等</small></span></summary>
+<div class="meta"><p>Clara Sá Couto / Luis M. Madeira / Clemente Pedro Nunes / Paulo Araújo</p><p>Chemical Engineering &amp; Technology · 38 · 1625-1636</p><p>钯催化动力学</p><div class="sources"><a href="https://doi.org/10.1002/ceat.201400468">DOI 10.1002/ceat.201400468 ↗</a></div></div></details>
+<details id="C18" data-topic="C" data-type="论文" data-lang="英" data-level="B">
+<summary><span class="id">C18</span><span><strong>Ultra-selective gas phase catalytic hydrogenation of aromatic nitro compounds over Au/Al2O3</strong><small><em>进阶</em> · 论文 · 英文 · 2008 · Fernando Cárdenas-Lizana / Santiago Gómez-Quero / Mark A. Keane</small></span></summary>
+<div class="meta"><p>Catalysis Communications · 9 · 475-481</p><p>气相金催化剂</p><div class="sources"><a href="https://doi.org/10.1016/j.catcom.2007.07.032">DOI 10.1016/j.catcom.2007.07.032 ↗</a></div></div></details>
+<details id="C19" data-topic="C" data-type="论文" data-lang="英" data-level="A">
+<summary><span class="id">C19</span><span><strong>Mechanistic Insight Into the Application of Alumina-Supported Pd Catalysts for the Hydrogenation of Nitrobenzene to Aniline</strong><small><em>先读</em> · 论文 · 英文 · 2022 · Clément G. A. Morisse 等</small></span></summary>
+<div class="meta"><p>Clément G. A. Morisse / Annelouise M. McCullagh / James W. Campbell / Chris Mitchell / Robert H. Carr / David Lennon</p><p>Industrial &amp; Engineering Chemistry Research · 61 · 10712-10722</p><p>气相钯催化剂</p><div class="sources"><a href="https://doi.org/10.1021/acs.iecr.2c01134">DOI 10.1021/acs.iecr.2c01134 ↗</a></div></div></details>
+<details id="C20" data-topic="C" data-type="论文" data-lang="英" data-level="A">
+<summary><span class="id">C20</span><span><strong>The application of an alumina-supported Ni catalyst for the hydrogenation of nitrobenzene to aniline</strong><small><em>先读</em> · 论文 · 英文 · 2024 · A.M. McCullagh 等</small></span></summary>
+<div class="meta"><p>A.M. McCullagh / A.L. Davidson / C.E. Ballas / C. How / D.A. MacLaren / C. Boulho / C. Brennan / D. Lennon</p><p>Catalysis Today · 442 · 114933</p><p>镍催化剂</p><div class="sources"><a href="https://doi.org/10.1016/j.cattod.2024.114933">DOI 10.1016/j.cattod.2024.114933 ↗</a></div></div></details>
+<details id="C21" data-topic="C" data-type="论文" data-lang="英" data-level="B">
+<summary><span class="id">C21</span><span><strong>The Importance of Solvent Adsorption in Liquid‐Phase Reaction Kinetics: Nitrobenzene Hydrogenation in Pd (111) as a Case Study</strong><small><em>进阶</em> · 论文 · 英文 · 2025 · Javiera Herrera 等</small></span></summary>
+<div class="meta"><p>Javiera Herrera / Pablo Gamallo / Cristian H. Campos / Gerard Alonso</p><p>ChemPhysChem · 26</p><p>液相溶剂吸附</p><div class="sources"><a href="https://doi.org/10.1002/cphc.202500110">DOI 10.1002/cphc.202500110 ↗</a></div></div></details>
+<details id="C22" data-topic="C" data-type="论文" data-lang="英" data-level="C">
+<summary><span class="id">C22</span><span><strong>Co-adsorption of aniline and H₂ over Pd/Al₂O₃: an infrared spectroscopic study</strong><small><em>拓展</em> · 论文 · 英文 · 2026 · Annelouise M. McCullagh / David Lennon</small></span></summary>
+<div class="meta"><p>Faraday Discussions · 265 · 348-362</p><p>苯胺氢共吸附</p><div class="sources"><a href="https://doi.org/10.1039/D5FD00169B">DOI 10.1039/D5FD00169B ↗</a></div></div></details>
+<details id="C23" data-topic="C" data-type="专利" data-lang="英" data-level="B">
+<summary><span class="id">C23</span><span><strong>Method for producing aromatic amines</strong><small><em>进阶</em> · 专利 · 英文 · 2014 · Lucia Konigsmann 等</small></span></summary>
+<div class="meta"><p>Lucia Konigsmann / Ekkehard Schwab / Michael Hesse / Christian Schneider / Thomas Heidemann / Celine Liekens / Jutta Bickelhaupt / Dirk Theis</p><p>US8809588B2 · 2014-08-19</p><p>芳胺工业加氢</p><div class="sources"><a href="https://patents.google.com/patent/US8809588B2/en">来源 ↗</a></div></div></details>
+<details id="C24" data-topic="C" data-type="专利" data-lang="中" data-level="A">
+<summary><span class="id">C24</span><span><strong>硝基苯气相加氢制备苯胺的装置及方法</strong><small><em>先读</em> · 专利 · 中文 · 2005 · 骞伟中 等</small></span></summary>
+<div class="meta"><p>骞伟中 / 魏飞 / 金涌 / 汪展文</p><p>CN1216853C · 2005-08-31</p><p>气相加氢装置</p><div class="sources"><a href="https://patents.google.com/patent/CN1216853C/zh">来源 ↗</a></div></div></details>
+<details id="C25" data-topic="C" data-type="专利" data-lang="中" data-level="B">
+<summary><span class="id">C25</span><span><strong>硝基苯加氢制苯胺的流化床催化剂</strong><small><em>进阶</em> · 专利 · 中文 · 2005 · 沈之芹 等</small></span></summary>
+<div class="meta"><p>沈之芹 / 顾龙勤 / 陈金华 / 肖景娴</p><p>CN1657162A · 2005-08-24</p><p>流化床催化剂</p><div class="sources"><a href="https://patents.google.com/patent/CN1657162A/zh">来源 ↗</a></div></div></details>
+<details id="C26" data-topic="C" data-type="专利" data-lang="中" data-level="A">
+<summary><span class="id">C26</span><span><strong>流化床反应装置及硝基苯加氢的流化反应方法</strong><small><em>先读</em> · 专利 · 中文 · 2022 · 徐益 等</small></span></summary>
+<div class="meta"><p>徐益 / 姜新亮 / 华兵 / 尹春荣</p><p>CN111298727B · 2022-02-22</p><p>流化床改进</p><div class="sources"><a href="https://patents.google.com/patent/CN111298727B/zh">来源 ↗</a></div></div></details>
+<details id="C27" data-topic="C" data-type="专利" data-lang="中" data-level="A">
+<summary><span class="id">C27</span><span><strong>一种硝基苯液相连续加氢合成苯胺的方法</strong><small><em>先读</em> · 专利 · 中文 · 2017 · 王淑芳 等</small></span></summary>
+<div class="meta"><p>王淑芳 / 侯朋晨 / 任小亮 / 王延吉 / 张东升</p><p>CN107382745A · 2017-11-24</p><p>液相连续加氢</p><div class="sources"><a href="https://patents.google.com/patent/CN107382745A/zh">来源 ↗</a></div></div></details>
+<details id="C28" data-topic="C" data-type="专利" data-lang="中" data-level="B">
+<summary><span class="id">C28</span><span><strong>一种硝基苯加氢合成苯胺的工艺</strong><small><em>进阶</em> · 专利 · 中文 · 2016 · 王延吉 等</small></span></summary>
+<div class="meta"><p>王延吉 / 王淑芳 / 孙蕾 / 王玲 / 张东升 / 赵新强</p><p>CN104311433B · 2016-01-20</p><p>硝基苯加氢工艺</p><div class="sources"><a href="https://patents.google.com/patent/CN104311433B/zh">来源 ↗</a></div></div></details>
+<details id="C29" data-topic="C" data-type="专利" data-lang="中" data-level="B">
+<summary><span class="id">C29</span><span><strong>一种硝基苯液相加氢制苯胺的方法</strong><small><em>进阶</em> · 专利 · 中文 · 2017 · 金汉强 等</small></span></summary>
+<div class="meta"><p>金汉强 / 孙盛凯 / 李玉杰 / 杨忠林 / 丁红霞</p><p>CN106565504A · 2017-04-19</p><p>液相加氢方法</p><div class="sources"><a href="https://patents.google.com/patent/CN106565504A/zh">来源 ↗</a></div></div></details>
+<details id="C30" data-topic="C" data-type="专利" data-lang="中" data-level="B">
+<summary><span class="id">C30</span><span><strong>一种硝基苯液相加氢制苯胺催化剂的制备方法及其应用</strong><small><em>进阶</em> · 专利 · 中文 · 2019 · 胡淼 等</small></span></summary>
+<div class="meta"><p>胡淼 / 吴雪峰 / 李江 / 刘俊 / 张宏科 / 华卫琦</p><p>CN109550501A · 2019-04-02</p><p>液相催化剂</p><div class="sources"><a href="https://patents.google.com/patent/CN109550501A/zh">来源 ↗</a></div></div></details>
+<details id="C31" data-topic="C" data-type="专利" data-lang="中" data-level="A">
+<summary><span class="id">C31</span><span><strong>一种硝基苯液相加氢制苯胺的低剂耗工艺及应用</strong><small><em>先读</em> · 专利 · 中文 · 2023 · 李艳杰 等</small></span></summary>
+<div class="meta"><p>李艳杰 / 王凯 / 何景豪 / 李江 / 牛桂英 / 陆洋 / 李慈丰 / 吴南国 / 何轩 / 吴雪峰 / 张宏科</p><p>CN116440811A · 2023-07-18</p><p>液相加氢剂耗</p><div class="sources"><a href="https://patents.google.com/patent/CN116440811A/zh">来源 ↗</a></div></div></details>
+<details id="C32" data-topic="C" data-type="专利" data-lang="中" data-level="B">
+<summary><span class="id">C32</span><span><strong>一种原料苯对硝基苯加氢催化剂影响的评价方法及苯胺的生产方法</strong><small><em>进阶</em> · 专利 · 中文 · 2022 · 李艳杰 等</small></span></summary>
+<div class="meta"><p>李艳杰 / 杨勇 / 王凯 / 何景豪 / 陈远志 / 牛桂英 / 吴雪峰 / 张宏科</p><p>CN115356435A · 2022-11-18</p><p>原料苯杂质</p><div class="sources"><a href="https://patents.google.com/patent/CN115356435A/zh">来源 ↗</a></div></div></details>
+<details id="C33" data-topic="C" data-type="专利" data-lang="中" data-level="B">
+<summary><span class="id">C33</span><span><strong>硝基苯加氢制苯胺的装置及方法</strong><small><em>进阶</em> · 专利 · 中文 · 2007 · 骞伟中 等</small></span></summary>
+<div class="meta"><p>骞伟中 / 魏飞 / 王垚 / 罗国华 / 金勇 / 汪展文</p><p>CN101016247A · 2007-08-15</p><p>加氢反应器</p><div class="sources"><a href="https://patents.google.com/patent/CN101016247A/zh">来源 ↗</a></div></div></details>
 </section>
-<section><h2>物性与分离<span class="num">6 条</span></h2>
+<section id="part-D"><h2>物性与分离<span class="num">10 条</span></h2>
 <details id="D01" data-topic="D" data-type="论文" data-lang="英" data-level="A">
 <summary><span class="id">D01</span><span><strong>Reference materials for phase equilibrium studies. 1. Liquid–liquid equilibria (IUPAC Technical Report)</strong><small><em>先读</em> · 论文 · 英文 · 2021 · Ala Bazyleva 等</small></span></summary>
 <div class="meta"><p>Ala Bazyleva / William E. Acree / Robert D. Chirico / Vladimir Diky / Glenn T. Hefter / Johan Jacquemin / Joseph W. Magee / John P. O’Connell / James D. Olson / Ilya Polishuk / Kurt A. G. Schmidt / John M. Shaw / J. P. Martin Trusler / Ronald D. Weir</p><p>Pure and Applied Chemistry · 93(7) · 811-827</p><p>苯胺 水 液液平衡 LLE IUPAC</p><div class="sources"><a href="https://doi.org/10.1515/pac-2020-0905">DOI 10.1515/pac-2020-0905 ↗</a> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10644698/">来源 ↗</a></div></div></details>
@@ -171,8 +253,20 @@ footer{border-top:1px solid #b9c6bf;margin:40px 0 15px;justify-content:space-bet
 <details id="D06" data-topic="D" data-type="图书" data-lang="英" data-level="B">
 <summary><span class="id">D06</span><span><strong>Separation Process Principles: With Applications Using Process Simulators, 4th ed.</strong><small><em>进阶</em> · 图书 · 英文 · 2016 · J. D. Seader / Ernest J. Henley / D. Keith Roper</small></span></summary>
 <div class="meta"><p>Wiley</p><p>精馏 萃取 分相 塔器</p><div class="sources">ISBN 9781119239598 <a href="https://www.wiley.com/en-us/shop/general-introductory-chemical-engineering/separation-process-principles-with-applications-using-process-simulators-4th-edition-p-9781119239598">来源 ↗</a></div></div></details>
+<details id="D07" data-topic="D" data-type="专利" data-lang="英" data-level="A">
+<summary><span class="id">D07</span><span><strong>Process for the purification of aniline from gas phase hydrogenations</strong><small><em>先读</em> · 专利 · 英文 · 2016 · Michael Merkel 等</small></span></summary>
+<div class="meta"><p>Michael Merkel / Peter Lehner / Bastian Mahr / Amgad Salah Moussa</p><p>US9447021B2 · 2016-09-20</p><p>气相加氢精制</p><div class="sources"><a href="https://patents.google.com/patent/US9447021B2/en">来源 ↗</a></div></div></details>
+<details id="D08" data-topic="D" data-type="专利" data-lang="中" data-level="A">
+<summary><span class="id">D08</span><span><strong>一种降低苯胺中苯酚含量的方法</strong><small><em>先读</em> · 专利 · 中文 · 2022 · 杨忠林 等</small></span></summary>
+<div class="meta"><p>杨忠林 / 金汉强 / 丁红霞 / 赵思远 / 季峰崎</p><p>CN110627651B · 2022-06-14</p><p>苯酚杂质</p><div class="sources"><a href="https://patents.google.com/patent/CN110627651B/zh">来源 ↗</a></div></div></details>
+<details id="D09" data-topic="D" data-type="专利" data-lang="中" data-level="B">
+<summary><span class="id">D09</span><span><strong>苯胺的精制方法和制造方法</strong><small><em>进阶</em> · 专利 · 中文 · 2007 · 岩本浩二 / 上田安志</small></span></summary>
+<div class="meta"><p>CN101003483A · 2007-07-25</p><p>苯胺精制</p><div class="sources"><a href="https://patents.google.com/patent/CN101003483A/zh">来源 ↗</a></div></div></details>
+<details id="D10" data-topic="D" data-type="专利" data-lang="中" data-level="B">
+<summary><span class="id">D10</span><span><strong>一种苯胺后处理系统</strong><small><em>进阶</em> · 专利 · 中文 · 2014 · 李玉杰 等</small></span></summary>
+<div class="meta"><p>李玉杰 / 金汉强 / 丁红霞 / 孙盛凯 / 杨忠林</p><p>CN203382696U · 2014-01-08</p><p>苯胺后处理</p><div class="sources"><a href="https://patents.google.com/patent/CN203382696U/zh">来源 ↗</a></div></div></details>
 </section>
-<section><h2>物热衡算与能量集成<span class="num">11 条</span></h2>
+<section id="part-E"><h2>物热衡算与能量集成<span class="num">16 条</span></h2>
 <details id="E01" data-topic="E" data-type="图书" data-lang="英" data-level="A">
 <summary><span class="id">E01</span><span><strong>Elementary Principles of Chemical Processes, 4th ed.</strong><small><em>先读</em> · 图书 · 英文 · 2018 · Richard M. Felder / Ronald W. Rousseau / Lisa G. Bullard</small></span></summary>
 <div class="meta"><p>Wiley</p><p>物料衡算 热量衡算 能量计算</p><div class="sources">ISBN 9781119192107 <a href="https://www.wiley.com/en-mx/elementary-principles-of-chemical-processes-4th-edition-p-9781119192107">来源 ↗</a></div></div></details>
@@ -206,8 +300,23 @@ footer{border-top:1px solid #b9c6bf;margin:40px 0 15px;justify-content:space-bet
 <details id="E11" data-topic="E" data-type="论文" data-lang="英" data-level="B">
 <summary><span class="id">E11</span><span><strong>Design and Control of Integrated Styrene-Aniline Production Plant</strong><small><em>进阶</em> · 论文 · 英文 · 2009 · Octavian Partenie 等</small></span></summary>
 <div class="meta"><p>Octavian Partenie / Vincent van der Last / Costin Sorin Bildea / Pietro Altimari</p><p>Chemical Product and Process Modeling 4(5) · 19</p><p>苯乙烯 苯胺 耦合 全厂控制</p><div class="sources"><a href="https://doi.org/10.2202/1934-2659.1406">DOI 10.2202/1934-2659.1406 ↗</a> <a href="https://hero.epa.gov/reference/6608418/">来源 ↗</a></div></div></details>
+<details id="E12" data-topic="E" data-type="案例" data-lang="中" data-level="A">
+<summary><span class="id">E12</span><span><strong>中石化南化（漳州）新材料有限公司苯胺-橡胶助剂产业链项目节能报告的审查意见</strong><small><em>先读</em> · 案例 · 中文 · 2023 · 福建省工业和信息化厅</small></span></summary>
+<div class="meta"><p>闽工信行政服务〔2023〕105号</p><p>古雷 气相加氢 单耗 节能审查</p><div class="sources"><a href="https://gxt.fujian.gov.cn/zwgk/jsxm/xmhz/202311/t20231117_6302022.htm">来源 ↗</a></div></div></details>
+<details id="E13" data-topic="E" data-type="论文" data-lang="英" data-level="A">
+<summary><span class="id">E13</span><span><strong>Improving Heat Efficiency of Aniline Production Process by Modifying Heat Transfer Fluid Looping System in Heating and Cooling Process</strong><small><em>先读</em> · 论文 · 英文 · 2024 · Muhammad Ahdan 等</small></span></summary>
+<div class="meta"><p>Muhammad Ahdan / Alfan Rizky Saputra / Rifqy Ivan / Yohanes Mangarohontua Panjaitan</p><p>Journal of Chemical Engineering Research Progress · 1 · 54-63</p><p>热媒回路</p><div class="sources"><a href="https://doi.org/10.9767/jcerp.20089">DOI 10.9767/jcerp.20089 ↗</a> <a href="https://journal.bcrec.id/index.php/jcerp/article/download/20089/9677">来源 ↗</a></div></div></details>
+<details id="E14" data-topic="E" data-type="论文" data-lang="英" data-level="B">
+<summary><span class="id">E14</span><span><strong>Modeling of a novel membrane reactor to integrate dehydrogenation of ethylbenzene to styrene with hydrogenation of nitrobenzene to aniline</strong><small><em>进阶</em> · 论文 · 英文 · 2008 · Nabeel S. Abo-Ghander 等</small></span></summary>
+<div class="meta"><p>Nabeel S. Abo-Ghander / John R. Grace / Said S.E.H. Elnashaie / C. Jim Lim</p><p>Chemical Engineering Science · 63 · 1817-1826</p><p>反应热耦合</p><div class="sources"><a href="https://doi.org/10.1016/j.ces.2007.12.007">DOI 10.1016/j.ces.2007.12.007 ↗</a></div></div></details>
+<details id="E15" data-topic="E" data-type="案例" data-lang="中" data-level="A">
+<summary><span class="id">E15</span><span><strong>康乃尔化学工业股份有限公司30万吨/年苯胺提质增效综合改造项目节能报告的审查意见</strong><small><em>先读</em> · 案例 · 中文 · 2024 · 吉林市发展和改革委员会</small></span></summary>
+<div class="meta"><p>吉市发改环资审批发〔2024〕62号</p><p>水煤气制氢 当量值 等价值</p><div class="sources"><a href="https://xxgk.jlcity.gov.cn/gzbm/fgw_2/xbgkml/202409/t20240912_1226256.html">来源 ↗</a></div></div></details>
+<details id="E16" data-topic="E" data-type="专利" data-lang="中" data-level="B">
+<summary><span class="id">E16</span><span><strong>苯胺-pvc联合的节能系统及节能方法</strong><small><em>进阶</em> · 专利 · 中文 · 2023 · 钱虞峰 等</small></span></summary>
+<div class="meta"><p>钱虞峰 / 李鹏飞 / 方正美 / 徐赛 / 胡耀峰 / 张宏科</p><p>CN116943550A · 2023-10-27</p><p>苯胺PVC节能</p><div class="sources"><a href="https://patents.google.com/patent/CN116943550A/zh">来源 ↗</a></div></div></details>
 </section>
-<section><h2>软件使用与发展史<span class="num">11 条</span></h2>
+<section id="part-F"><h2>软件使用与发展史<span class="num">12 条</span></h2>
 <details id="F01" data-topic="F" data-type="图书" data-lang="中" data-level="A">
 <summary><span class="id">F01</span><span><strong>化工过程分析与合成——基于ASPEN PLUS的应用</strong><small><em>先读</em> · 图书 · 中文 · 2021 · 高晓新、汤吉海 主编</small></span></summary>
 <div class="meta"><p>中国石化出版社</p><p>Aspen Plus 模拟 分离 优化</p><div class="sources">ISBN 9787511463661 <a href="https://www.96192.com/product/detail/878147">来源 ↗</a></div></div></details>
@@ -241,8 +350,11 @@ footer{border-top:1px solid #b9c6bf;margin:40px 0 15px;justify-content:space-bet
 <details id="F11" data-topic="F" data-type="软件" data-lang="英" data-level="B">
 <summary><span class="id">F11</span><span><strong>ALOHA’s Limitations</strong><small><em>进阶</em> · 软件 · 英文 · NOAA</small></span></summary>
 <div class="meta"><p>Office of Response and Restoration</p><p>扩散 情景 模型限制</p><div class="sources"><a href="https://response.restoration.noaa.gov/oil-and-chemical-spills/chemical-spills/response-tools/alohas-limitations.html">来源 ↗</a></div></div></details>
+<details id="F12" data-topic="F" data-type="论文" data-lang="英" data-level="A">
+<summary><span class="id">F12</span><span><strong>Simulation and conceptual design of an aniline production process from catalytic hydrogenation of nitrobenzene in ChemCAD</strong><small><em>先读</em> · 论文 · 英文 · 2024 · Amaury Pérez Sánchez 等</small></span></summary>
+<div class="meta"><p>Amaury Pérez Sánchez / Yerelis Pons García / Lennis Leidy Basulto Cruz / Maria Isabel La Rosa Veliz</p><p>Revista InGenio · 7 · 158-175</p><p>ChemCAD模拟</p><div class="sources"><a href="https://doi.org/10.18779/ingenio.v7i2.873">DOI 10.18779/ingenio.v7i2.873 ↗</a> <a href="https://revistas.uteq.edu.ec/index.php/ingenio/article/download/873/903">来源 ↗</a></div></div></details>
 </section>
-<section><h2>选址、总图与经济<span class="num">13 条</span></h2>
+<section id="part-G"><h2>选址、总图与经济<span class="num">19 条</span></h2>
 <details id="G01" data-topic="G" data-type="政策" data-lang="中" data-level="A">
 <summary><span class="id">G01</span><span><strong>化工园区建设标准和认定管理办法（试行）</strong><small><em>先读</em> · 政策 · 中文 · 2021 · 工业和信息化部等六部门</small></span></summary>
 <div class="meta"><p>工信部联原〔2021〕220号</p><p>选址 园区认定</p><div class="sources"><a href="https://www.miit.gov.cn/jgsj/ycls/gzdt/art/2022/art_47948f6818014e8c96245bde9c54c098.html">来源 ↗</a></div></div></details>
@@ -282,8 +394,26 @@ footer{border-top:1px solid #b9c6bf;margin:40px 0 15px;justify-content:space-bet
 <details id="G13" data-topic="G" data-type="案例" data-lang="中" data-level="A">
 <summary><span class="id">G13</span><span><strong>新一轮工业园区标准化建设项目清单 · 万华化学（福建）有限公司年产108万吨苯胺项目</strong><small><em>先读</em> · 案例 · 中文 · 2024 · 福州市工业和信息化局等四部门</small></span></summary>
 <div class="meta"><p>附件2 · 第62项</p><p>福清 江阴 硝酸 硝基苯 苯胺 上游一体化</p><div class="sources"><a href="https://www.fuzhou.gov.cn/zgfzzt/sjxw/zfxxgkzl/zc/xzgfxwj/202412/t20241202_4934959.htm">来源 ↗</a></div></div></details>
+<details id="G14" data-topic="G" data-type="案例" data-lang="中" data-level="A">
+<summary><span class="id">G14</span><span><strong>宁波万华二期技改配套项目竣工环境保护验收报告</strong><small><em>先读</em> · 案例 · 中文 · 2017 · 万华化学（宁波）有限公司</small></span></summary>
+<div class="meta"><p>2017-11-10 建成及验收公示</p><p>宁波 大榭 已建 苯胺 精馏残液</p><div class="sources"><a href="https://www.whchem.com/cmscontent/371.html">来源 ↗</a></div></div></details>
+<details id="G15" data-topic="G" data-type="案例" data-lang="中" data-level="A">
+<summary><span class="id">G15</span><span><strong>万华化学110万吨/年异氰酸酯扩能技改一体化配套10万吨/年离子膜烧碱扩能项目环境影响报告书</strong><small><em>先读</em> · 案例 · 中文 · 2022 · 烟台云沣生态环境产业发展股份有限公司</small></span></summary>
+<div class="meta"><p>烟台 · PDF 第9页</p><p>三期 苯胺 36万吨 验收回溯</p><div class="sources"><a href="https://www.yantai.gov.cn/attach/0/265e703e0c4040c0af8a0109ce1f7cf0.pdf">来源 ↗</a></div></div></details>
+<details id="G16" data-topic="G" data-type="案例" data-lang="中" data-level="B">
+<summary><span class="id">G16</span><span><strong>中国石化南化苯胺-橡胶助剂产业链项目开工</strong><small><em>进阶</em> · 案例 · 中文 · 2024 · 福建省工业和信息化厅（转载）</small></span></summary>
+<div class="meta"><p>古雷 · 2024年3月</p><p>漳州 气相加氢 建设进度</p><div class="sources"><a href="https://gxt.fj.gov.cn/zwgk/xw/zxsd/202403/t20240329_6421695.htm">来源 ↗</a></div></div></details>
+<details id="G17" data-topic="G" data-type="案例" data-lang="中" data-level="A">
+<summary><span class="id">G17</span><span><strong>吉林旭阳康乃尔30万吨/年苯胺提质增效综合改造项目成功开车</strong><small><em>先读</em> · 案例 · 中文 · 2024 · 中国旭阳集团</small></span></summary>
+<div class="meta"><p>2024-10-15 企业公告</p><p>吉林 复产 制氢 产能</p><div class="sources"><a href="https://www.risun.com/news/details_294_8183.html">来源 ↗</a></div></div></details>
+<details id="G18" data-topic="G" data-type="案例" data-lang="中" data-level="B">
+<summary><span class="id">G18</span><span><strong>旭阳集团运营之康乃尔苯胺产业链全部激活</strong><small><em>进阶</em> · 案例 · 中文 · 2024 · 中国旭阳集团</small></span></summary>
+<div class="meta"><p>2024-03-29 企业公告</p><p>吉林 复产 产业链</p><div class="sources"><a href="https://www.risun.com/news/details_294_5807.html">来源 ↗</a></div></div></details>
+<details id="G19" data-topic="G" data-type="案例" data-lang="中" data-level="B">
+<summary><span class="id">G19</span><span><strong>老工业基地振兴一线调研</strong><small><em>进阶</em> · 案例 · 中文 · 2026 · 经济参考报</small></span></summary>
+<div class="meta"><p>吉林经开区转载 · 2026-11-24</p><p>康乃尔 复工 供应链</p><div class="sources"><a href="https://www.jleda.gov.cn/rhjjs/202611/t20261110_1343455.html">来源 ↗</a></div></div></details>
 </section>
-<section><h2>环保与污染控制<span class="num">8 条</span></h2>
+<section id="part-H"><h2>环保与污染控制<span class="num">14 条</span></h2>
 <details id="H01" data-topic="H" data-type="标准" data-lang="中" data-level="A">
 <summary><span class="id">H01</span><span><strong>石油化学工业污染物排放标准（含修改单入口）</strong><small><em>先读</em> · 标准 · 中文 · 2015 · 环境保护部、国家质检总局</small></span></summary>
 <div class="meta"><p>GB 31571-2015 · 2024 年修改单</p><p>环保 废水 废气 苯胺类</p><div class="sources"><a href="https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqgdwrywrwpfbz/201505/t20150505_300663.htm">来源 ↗</a></div></div></details>
@@ -308,8 +438,26 @@ footer{border-top:1px solid #b9c6bf;margin:40px 0 15px;justify-content:space-bet
 <details id="H08" data-topic="H" data-type="论文" data-lang="中" data-level="B">
 <summary><span class="id">H08</span><span><strong>吸附废水中苯胺的废菌渣活性炭电化学再生</strong><small><em>进阶</em> · 论文 · 中文 · 2022 · 毕俊乐、李红艳、张峰、李尚明</small></span></summary>
 <div class="meta"><p>工业水处理 42(7) · 101–108</p><p>苯胺废水 吸附 再生</p><div class="sources"><a href="https://doi.org/10.19965/j.cnki.iwt.2021-0952">DOI 10.19965/j.cnki.iwt.2021-0952 ↗</a> <a href="https://www.iwt.cn/CN/article/downloadArticleFile.do?attachType=PDF&amp;id=18141">来源 ↗</a></div></div></details>
+<details id="H09" data-topic="H" data-type="案例" data-lang="中" data-level="A">
+<summary><span class="id">H09</span><span><strong>吉林石化分公司染料厂土壤和地下水自行监测报告</strong><small><em>先读</em> · 案例 · 中文 · 2022 · 中国昆仑工程有限公司吉林分公司</small></span></summary>
+<div class="meta"><p>PDF 第15–16、20–21页</p><p>苯胺 停产 历史产量 地下水</p><div class="sources"><a href="https://www.jlcity.gov.cn/bmwz/hbj/hjxxgk/stbh/202302/W020230419340525243954.pdf">来源 ↗</a></div></div></details>
+<details id="H11" data-topic="H" data-type="案例" data-lang="中" data-level="A">
+<summary><span class="id">H11</span><span><strong>环保总局公布各大水域环境风险排查中期结果</strong><small><em>先读</em> · 案例 · 中文 · 2006 · 原国家环境保护总局</small></span></summary>
+<div class="meta"><p>2006-04-05 · 兰州化学工业公司条目</p><p>兰州 苯胺 事故水 围堰</p><div class="sources"><a href="https://www.mee.gov.cn/gkml/sthjbgw/qt/200910/t20091023_179981_wh.htm">来源 ↗</a></div></div></details>
+<details id="H12" data-topic="H" data-type="案例" data-lang="中" data-level="A">
+<summary><span class="id">H12</span><span><strong>康乃尔化学工业股份有限公司土壤和地下水自行监测 · 检测报告</strong><small><em>先读</em> · 案例 · 中文 · 2022 · 吉林市吉科检测技术有限公司</small></span></summary>
+<div class="meta"><p>JCBG20220916011</p><p>吉林 监测 苯胺 复产前</p><div class="sources"><a href="https://www.jlcity.gov.cn/bmwz/hbj/hjxxgk/stbh/202302/W020230419340557632291.pdf">来源 ↗</a></div></div></details>
+<details id="H13" data-topic="H" data-type="专利" data-lang="中" data-level="B">
+<summary><span class="id">H13</span><span><strong>一种从苯胺焦油中再生回收催化剂并副产邻氨基苯酚的方法</strong><small><em>进阶</em> · 专利 · 中文 · 2022 · 何景豪 等</small></span></summary>
+<div class="meta"><p>何景豪 / 王凯 / 李艳杰 / 牛桂英 / 陈远志 / 吴雪峰 / 张宏科 / 王文博</p><p>CN115318280A · 2022-11-11</p><p>焦油资源化</p><div class="sources"><a href="https://patents.google.com/patent/CN115318280A/zh">来源 ↗</a></div></div></details>
+<details id="H14" data-topic="H" data-type="专利" data-lang="中" data-level="A">
+<summary><span class="id">H14</span><span><strong>硝基苯加氢制苯胺中废水的处理方法</strong><small><em>先读</em> · 专利 · 中文 · 2010 · 陶伟平</small></span></summary>
+<div class="meta"><p>CN101759244A · 2010-06-30</p><p>苯胺废水</p><div class="sources"><a href="https://patents.google.com/patent/CN101759244A/zh">来源 ↗</a></div></div></details>
+<details id="H15" data-topic="H" data-type="专利" data-lang="中" data-level="B">
+<summary><span class="id">H15</span><span><strong>硝基苯萃取法处理苯胺废水</strong><small><em>进阶</em> · 专利 · 中文 · 2005 · 刘汉 等</small></span></summary>
+<div class="meta"><p>刘汉 / 蔡斋如 / 魏兰 / 徐晓燕</p><p>CN1600696A · 2005-03-30</p><p>废水萃取</p><div class="sources"><a href="https://patents.google.com/patent/CN1600696A/zh">来源 ↗</a></div></div></details>
 </section>
-<section><h2>安全与职业健康<span class="num">10 条</span></h2>
+<section id="part-I"><h2>安全与职业健康<span class="num">14 条</span></h2>
 <details id="I01" data-topic="I" data-type="标准" data-lang="中" data-level="A">
 <summary><span class="id">I01</span><span><strong>危险与可操作性分析（HAZOP分析）应用指南</strong><small><em>先读</em> · 标准 · 中文 · 2017 · 国家质检总局、国家标准委</small></span></summary>
 <div class="meta"><p>GB/T 35320-2017</p><p>HAZOP 节点 偏差</p><div class="sources"><a href="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=76285ED39A810AA7B482BACC0A568F1B">来源 ↗</a></div></div></details>
@@ -340,8 +488,20 @@ footer{border-top:1px solid #b9c6bf;margin:40px 0 15px;justify-content:space-bet
 <details id="I10" data-topic="I" data-type="图书" data-lang="英" data-level="C">
 <summary><span class="id">I10</span><span><strong>人为失误 · Human Error</strong><small><em>拓展</em> · 图书 · 英文 · 1990 · James Reason</small></span></summary>
 <div class="meta"><p>Cambridge University Press</p><p>人因工程 组织失误</p><div class="sources"><a href="https://doi.org/10.1017/CBO9781139062367">DOI 10.1017/CBO9781139062367 ↗</a> ISBN 9780521314190 <a href="https://www.cambridge.org/highereducation/books/humanerror/281486994DE4704203A514F7B7D826C0">来源 ↗</a></div></div></details>
+<details id="I11" data-topic="I" data-type="案例" data-lang="中" data-level="A">
+<summary><span class="id">I11</span><span><strong>吉化“11·13”特大爆炸事故及松花江特别重大水污染事件基本情况及处理结果</strong><small><em>先读</em> · 案例 · 中文 · 2006 · 原国家安全监管总局</small></span></summary>
+<div class="meta"><p>2006-12-21</p><p>吉林 双苯厂 硝基苯精馏 水污染</p><div class="sources"><a href="https://www.mem.gov.cn/gk/sgcc/tbzdsgdcbg/2006/200612/t20061221_245275.shtml">来源 ↗</a></div></div></details>
+<details id="I12" data-topic="I" data-type="案例" data-lang="中" data-level="A">
+<summary><span class="id">I12</span><span><strong>山西省长治市环境监察支队原支部书记赵俊翼玩忽职守案</strong><small><em>先读</em> · 案例 · 中文 · 2019 · 中央纪委国家监委驻生态环境部纪检监察组</small></span></summary>
+<div class="meta"><p>警钟长鸣 · 2019-03-28</p><p>天脊 苯胺储罐 泄漏 跨界水污染</p><div class="sources"><a href="https://jjjcz.mee.gov.cn/lzhs/201903/t20190328_697703.html">来源 ↗</a></div></div></details>
+<details id="I13" data-topic="I" data-type="案例" data-lang="中" data-level="B">
+<summary><span class="id">I13</span><span><strong>水污染治理专项积极参与山西长治苯胺泄漏事故应急处理处置工作</strong><small><em>进阶</em> · 案例 · 中文 · 2013 · 科技部</small></span></summary>
+<div class="meta"><p>2013年2月</p><p>应急监测 浊漳河 天脊</p><div class="sources"><a href="https://www.most.gov.cn/ztzl/zdzx/gzxgz/szx/201302/t20130220_3104.html">来源 ↗</a></div></div></details>
+<details id="I14" data-topic="I" data-type="专章" data-lang="英" data-level="A">
+<summary><span class="id">I14</span><span><strong>Aniline and Aniline Hydrochloride</strong><small><em>先读</em> · 专章 · 英文 · 2021 · IARC Working Group</small></span></summary>
+<div class="meta"><p>IARC Monographs 127 · pp. 109 起</p><p>苯胺 工艺史 毒理 暴露</p><div class="sources"><a href="https://www.inchem.org/documents/iarc/iarcmono/v127iarc.pdf">来源 ↗</a></div></div></details>
 </section>
-<section><h2>染料与化工产业史<span class="num">6 条</span></h2>
+<section id="part-J"><h2>染料与化工产业史<span class="num">16 条</span></h2>
 <details id="J01" data-topic="J" data-type="图书" data-lang="英" data-level="A">
 <summary><span class="id">J01</span><span><strong>彩虹制造者 · The Rainbow Makers: The Origins of the Synthetic Dyestuffs Industry in Western Europe</strong><small><em>先读</em> · 图书 · 英文 · 1993 · Anthony S. Travis</small></span></summary>
 <div class="meta"><p>Lehigh University Press</p><p>合成染料 工业史 苯胺</p><div class="sources">ISBN 9780934223188 <a href="https://search.worldcat.org/search?q=bn%3A9780934223188">馆藏检索 ↗</a></div></div></details>
@@ -360,6 +520,36 @@ footer{border-top:1px solid #b9c6bf;margin:40px 0 15px;justify-content:space-bet
 <details id="J06" data-topic="J" data-type="图书" data-lang="英" data-level="B">
 <summary><span class="id">J06</span><span><strong>蓄势而成 · Primed for Success: The Story of Scientific Design Company</strong><small><em>进阶</em> · 图书 · 英文 · 2019 · Peter H. Spitz</small></span></summary>
 <div class="meta"><p>Springer</p><p>技术许可 放大 工程公司</p><div class="sources"><a href="https://doi.org/10.1007/978-3-030-12314-7">DOI 10.1007/978-3-030-12314-7 ↗</a> ISBN 9783030123147</div></div></details>
+<details id="J07" data-topic="J" data-type="史料" data-lang="英" data-level="B">
+<summary><span class="id">J07</span><span><strong>Aniline · Encyclopædia Britannica, 11th ed.</strong><small><em>进阶</em> · 史料 · 英文 · 1911 · Encyclopædia Britannica</small></span></summary>
+<div class="meta"><p>1911 Edition</p><p>早期工艺 铁粉还原</p><div class="sources"><a href="https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Aniline">来源 ↗</a></div></div></details>
+<details id="J08" data-topic="J" data-type="图书" data-lang="英" data-level="A">
+<summary><span class="id">J08</span><span><strong>The Manufacture of Organic Dyestuffs</strong><small><em>先读</em> · 图书 · 英文 · 1919 · André Wahl / F. W. Atack（英译增补）</small></span></summary>
+<div class="meta"><p>G. Bell and Sons · 1914 英译初版，1919 重印</p><p>工业史 苯胺 染料 铁粉还原</p><div class="sources"><a href="https://upload.wikimedia.org/wikipedia/commons/1/19/The_manufacture_of_organic_dyestuffs_%28IA_manufactureoforg00wahl%29.pdf">来源 ↗</a></div></div></details>
+<details id="J09" data-topic="J" data-type="论文" data-lang="英" data-level="A">
+<summary><span class="id">J09</span><span><strong>Aniline: A Statistical Review</strong><small><em>先读</em> · 论文 · 英文 · 1948 · JOHN R. SKEEN</small></span></summary>
+<div class="meta"><p>Chemical &amp; Engineering News Archive · 26 · 3827-3828</p><p>战后产业史</p><div class="sources"><a href="https://doi.org/10.1021/cen-v026n052.p3827">DOI 10.1021/cen-v026n052.p3827 ↗</a> <a href="https://upload.wikimedia.org/wikipedia/commons/e/e1/The_organic_chemistry_of_nitrogen_%28IA_organicchemistry00sidgrich%29.pdf">来源 ↗</a></div></div></details>
+<details id="J10" data-topic="J" data-type="专利" data-lang="英" data-level="A">
+<summary><span class="id">J10</span><span><strong>Anilin-reducer.</strong><small><em>先读</em> · 专利 · 英文 · 1918 · Alfred H Stevens</small></span></summary>
+<div class="meta"><p>US1267819A · 1918-05-28</p><p>早期还原设备</p><div class="sources"><a href="https://patents.google.com/patent/US1267819A/en">来源 ↗</a></div></div></details>
+<details id="J11" data-topic="J" data-type="专利" data-lang="英" data-level="B">
+<summary><span class="id">J11</span><span><strong>Production of aromatic amines</strong><small><em>进阶</em> · 专利 · 英文 · 1942 · Mearl A Kise</small></span></summary>
+<div class="meta"><p>US2292879A · 1942-08-11</p><p>芳胺生产史</p><div class="sources"><a href="https://patents.google.com/patent/US2292879A/en">来源 ↗</a></div></div></details>
+<details id="J12" data-topic="J" data-type="专利" data-lang="英" data-level="B">
+<summary><span class="id">J12</span><span><strong>Hydrogenation of nitro compounds</strong><small><em>进阶</em> · 专利 · 英文 · 1949 · Jr Mott Souders</small></span></summary>
+<div class="meta"><p>US2458214A · 1949-01-04</p><p>早期催化加氢</p><div class="sources"><a href="https://patents.google.com/patent/US2458214A/en">来源 ↗</a></div></div></details>
+<details id="J13" data-topic="J" data-type="专利" data-lang="英" data-level="B">
+<summary><span class="id">J13</span><span><strong>New catalyst for reducing nitrobenzene and the process of reducing nitrobenzene thereover</strong><small><em>进阶</em> · 专利 · 英文 · 1959 · Jr Olin Carroll Karkalits / Vanderwaart Cornelius Marsden / Megson Frederic Houghton</small></span></summary>
+<div class="meta"><p>US2891094A · 1959-06-16</p><p>硝基苯还原催化剂</p><div class="sources"><a href="https://patents.google.com/patent/US2891094A/en">来源 ↗</a></div></div></details>
+<details id="J14" data-topic="J" data-type="专利" data-lang="英" data-level="B">
+<summary><span class="id">J14</span><span><strong>Catalytic reduction of aromatic mononitro compounds</strong><small><em>进阶</em> · 专利 · 英文 · 1963 · Eugene V Hort / Harlan B Freyermuth / David E Graham</small></span></summary>
+<div class="meta"><p>US3093685A · 1963-06-11</p><p>芳香单硝基物还原</p><div class="sources"><a href="https://patents.google.com/patent/US3093685A/en">来源 ↗</a></div></div></details>
+<details id="J15" data-topic="J" data-type="专利" data-lang="英" data-level="A">
+<summary><span class="id">J15</span><span><strong>Production of aniline</strong><small><em>先读</em> · 专利 · 英文 · 1964 · Sperber Heinrich 等</small></span></summary>
+<div class="meta"><p>Sperber Heinrich / Poehler Guenter / Pistor Hans Joachim / Wegerich Anton</p><p>US3136818A · 1964-06-09</p><p>苯胺生产流化床</p><div class="sources"><a href="https://patents.google.com/patent/US3136818A/en">来源 ↗</a></div></div></details>
+<details id="J16" data-topic="J" data-type="专利" data-lang="英" data-level="B">
+<summary><span class="id">J16</span><span><strong>Catalytic hydrogenation of nitro aromatic compounds to produce the corresponding amino compounds</strong><small><em>进阶</em> · 专利 · 英文 · 1966 · Cooke Edward Vincent / Thurlow Harry John</small></span></summary>
+<div class="meta"><p>US3270057A · 1966-08-30</p><p>催化加氢技术史</p><div class="sources"><a href="https://patents.google.com/patent/US3270057A/en">来源 ↗</a></div></div></details>
 </section>
 </div>
 </main>
@@ -380,11 +570,37 @@ function filter(){
   const n=s.querySelectorAll('details:not([hidden])').length;
   s.hidden=!n;s.querySelector('.num').textContent=n+' 条';
  }
- document.querySelectorAll('aside button').forEach(b=>b.setAttribute('aria-pressed',b.value===topic.value));
+ for(const b of buttons){
+ const n=b.value?get('part-'+b.value).querySelectorAll('details:not([hidden])').length:visible;
+ b.querySelector('span').textContent=n;b.disabled=b.value&&n===0&&!topic.value;
+ }
+ follow();
  get('count').textContent='显示 '+visible+' / '+rows.length+' 条';
  get('empty').hidden=visible>0;
 }
-document.querySelectorAll('aside button').forEach(b=>b.onclick=()=>{topic.value=b.value;filter();form.scrollIntoView({block:'nearest'})});
+const buttons=[...document.querySelectorAll('aside button')];
+const rail=buttons[0].parentElement;
+let current=null;
+function follow(){
+ const shown=[...document.querySelectorAll('section:not([hidden])')];
+ const bottom=scrollY+innerHeight>=document.documentElement.scrollHeight-3;
+ let target=shown.filter(s=>s.getBoundingClientRect().top<=Math.min(160,innerHeight*.25)).pop();
+ if(bottom && scrollY>0)target=shown.at(-1);
+ const next=buttons.find(b=>b.value===(target?.id.slice(5)||''));
+ if(next===current)return;
+ current=next;
+ buttons.forEach(b=>b.setAttribute('aria-current',b===next?'true':'false'));
+ if(innerWidth<=850)rail.scrollLeft=next.offsetLeft-rail.offsetLeft-(rail.clientWidth-next.offsetWidth)/2;
+ else if(next.offsetTop<rail.scrollTop||next.offsetTop+next.offsetHeight>rail.scrollTop+rail.clientHeight)rail.scrollTop=next.offsetTop-rail.clientHeight/2;
+}
+buttons.forEach(b=>b.onclick=()=>{
+ if(!b.value){form.reset();filter();form.scrollIntoView();return}
+ if(topic.value){topic.value='';filter()}
+ const section=get('part-'+b.value);if(section.hidden){form.scrollIntoView();return}
+ section.scrollIntoView();follow()
+});
+window.addEventListener('scroll',follow,{passive:true});window.addEventListener('resize',follow);
+document.addEventListener('toggle',follow,true);
 form.oninput=filter;form.onchange=filter;form.onsubmit=e=>e.preventDefault();
 form.onreset=()=>setTimeout(filter,0);
 window.addEventListener('scroll',()=>get('up').hidden=scrollY<500,{passive:true});
