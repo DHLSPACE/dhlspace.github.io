@@ -1,4 +1,5 @@
 import { DATA } from "./data.mjs";
+import { connectStudies } from "../ui/cross-study.mjs";
 
 const labels = {R:"阅读路线", B:"书目", P:"论文与史料", H:"人物", C:"概念", T:"时间线"};
 const cats = new Map(DATA.categories.map(c => [c.id, c.name_zh]));
@@ -113,8 +114,10 @@ export function init(view,url) {
     $("#pm-list").hidden=true;
     $("#pm-detail").hidden=false;
     $("#pm-detail").innerHTML=detail(x,home);
+    connectStudies(view,url,2,x.id);
     return;
   }
+  if (connectStudies(view,url,2,null)) return;
   const q=$("input"),cat=$("select"),more=$("button");
   for (const [id,name] of cats) cat.add(new Option(name,id));
   if (cats.has(params.get("cat"))) cat.value=params.get("cat");

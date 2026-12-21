@@ -327,6 +327,7 @@ export function init(view, url) {
   const requestedBook = url.searchParams.get("book");
   if (hasStudy(requestedBook)) pending = pendingIds.has(requestedBook) && !listed.has(requestedBook);
   $("pm-entry").href = studyURL;
+  $("cross-entry").href = civilizationURL + "?cross=1";
   $("psy-entry").href = psychologyURL;
   $("civ-entry").href = civilizationURL;
   const tabButtons = view.querySelectorAll("[data-shelf-tab]");
@@ -362,6 +363,7 @@ export function init(view, url) {
       button.setAttribute("aria-pressed", String((button.dataset.shelfTab === "to-be-listed") === Boolean(pending)));
     }
     $("pm-entry").hidden = !pending;
+    $("cross-entry").hidden = !pending;
     $("psy-entry").hidden = !pending;
     $("civ-entry").hidden = !pending;
     $("pending-info").hidden = !pending;

@@ -1,4 +1,5 @@
 import { DATA } from "./data.mjs";
+import { connectStudies } from "../ui/cross-study.mjs";
 
 const labels = {R:"阅读路线", B:"书目", H:"人物", T:"时间线", X:"交叉学科"};
 const all = DATA.items;
@@ -79,8 +80,10 @@ export function init(view,url) {
     $("#pm-detail").hidden=false;
     $("#pm-detail").innerHTML=x ? detail(x,home) :
       "<h2>"+esc(DATA.external[book])+"</h2>"+shelfLink(home,book,"返回书架详情")+group("相关交叉学科",reverse.get(book));
+    connectStudies(view,url,1,x?.id || book);
     return;
   }
+  if (connectStudies(view,url,1,null)) return;
   const q=$("input"),cat=$("select"),more=$("button");
   for (const name of categories) cat.add(new Option(name,name));
   if (categories.has(params.get("cat"))) cat.value=params.get("cat");

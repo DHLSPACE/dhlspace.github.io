@@ -1,5 +1,13 @@
-.bks-books :is(#pm-entry, #psy-entry, #civ-entry):not([hidden]) { display:block; padding:.75rem 0; }
-.bks-books :is(#pm-entry, #psy-entry, #civ-entry), .book-fields a { color:inherit; text-underline-offset:.2em; }
+.shelf-studies:has(a:not([hidden])) { display:grid; grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:1rem 0 1.5rem; }
+.shelf-studies a { position:relative;padding:1rem .85rem;background:var(--bks-surface);border:1px solid var(--bks-border);border-radius:.7rem;text-decoration:none;color:inherit }
+.shelf-studies small { display:block;color:var(--bks-muted);margin-top:.35rem }
+.shelf-studies strong::after { content:" ↗";font-weight:400 }
+.shelf-studies a:hover { border-color:var(--bks-fg) }
+.shelf-studies #cross-entry { background:var(--bks-fg);color:var(--bks-surface) }
+.shelf-studies #cross-entry small { color:inherit }
+.book-fields a { color:inherit;text-underline-offset:.2em }
+@media(max-width:850px){.shelf-studies:has(a:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.shelf-studies small{display:none}.shelf-studies a{padding:.8rem .5rem;font-size:.83rem}}
 body:has(.bks-books) {
   margin: 0;
   background: var(--bks-bg);

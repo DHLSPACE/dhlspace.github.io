@@ -20,9 +20,12 @@
       <button type="button" data-shelf-tab="to-be-listed" aria-pressed="false" lang="en">To Be Listed <span id="pending-total"></span></button>
     </div>
     <p id="pending-info" hidden>待入藏书目不计入个人藏书。下载后，可在书目详情中选择「加入藏书」。</p>
-    <a id="pm-entry" hidden>物理学与数学专题 · 书目、论文、人物、概念、时间线与阅读路线 ↗</a>
-    <a id="psy-entry" hidden>心理学与人类心智专题 · 书目、人物、时间线、交叉学科与阅读路线 ↗</a>
-    <a id="civ-entry" hidden>文明史与思想史专题 · 书目、人物、时间线、交叉学科与阅读路线 ↗</a>
+    <section class="shelf-studies" aria-label="专题阅读">
+      <a id="civ-entry" hidden><strong>文明史与思想史</strong><small>古典文明、帝国与科学史</small></a>
+      <a id="psy-entry" hidden><strong>心理学与人类心智</strong><small>心理学流派、认知与行为</small></a>
+      <a id="pm-entry" hidden><strong>物理学与数学</strong><small>人物、论文、概念与推导</small></a>
+      <a id="cross-entry" hidden><strong>跨专题对读</strong><small>按书目、人物与主题查找</small></a>
+    </section>
     <div class="book-toolbar">
       <input id="search" type="search" enterkeyhint="search" aria-label="搜索书目" placeholder="书名、作者或 ISBN">
       <select id="cat" aria-label="分类"><option value="">全部分类</option></select>

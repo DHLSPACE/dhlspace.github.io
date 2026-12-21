@@ -1,6 +1,7 @@
 """Build the standalone Bks personal bookshelf from its site sources."""
 
 import re
+from build_cross_study import cross_module
 from pathlib import Path
 
 
@@ -49,6 +50,8 @@ def build_study(section, title):
     html = inline_assets(html)
     data = read(f"{section}/data.mjs").removeprefix("export ")
     module = read(f"{section}/study.mjs").replace('import { DATA } from "./data.mjs";', data, 1)
+    shared = cross_module().replace("export function connectStudies(", "function connectStudies(", 1)
+    module = module.replace('import { connectStudies } from "../ui/cross-study.mjs";', shared, 1)
     module = module.replace("export function init(", "function init(", 1)
     module = re.sub(r"</script", lambda match: "<\\/" + match[0][2:], module, flags=re.I)
     script = "<script>\n(() => {\n" + module + "\ninit(document.body, new URL(location.href));\n})();\n</script>"

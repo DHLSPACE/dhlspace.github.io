@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 from build_bks_offline import bundled_books
+from build_cross_study import SECTIONS, cross_module
 from build_semester import build_semester
 from ce_research import build_research
 from build_cii_site import build_cii
@@ -73,6 +74,11 @@ def add_bks_navigation(page):
             contents = (page.parent / asset).read_text(encoding="utf-8")
             version = sha256(contents.encode("utf-8")).hexdigest()[:12]
             html = html.replace(f'{attribute}="./{asset}"', f'{attribute}="./{asset}?v={version}"', 1)
+    if directory in SECTIONS:
+        for asset in ("study.css", "study.mjs"):
+            path = page.parent / asset if asset.endswith("mjs") else page.parent.parent / "physics-math" / asset
+            version = sha256(path.read_bytes()).hexdigest()[:12]
+            html = html.replace(f'/{asset}"', f'/{asset}?v={version}"', 1)
     section = relative.parts[0] if directory != "." else ""
     secondary = ""
     for name, label, items in (
@@ -194,6 +200,14 @@ def build():
     shutil.copytree(ROOT / "shelf", OUT / SHELF,
                     ignore=shutil.ignore_patterns("local-knowledge", "__pycache__", "AGENTS.md"))
     (OUT / SHELF / "bks" / "books.mjs").write_text(bundled_books(), encoding="utf-8", newline="\n")
+    shelf = OUT / SHELF / "bks"
+    shared = cross_module()
+    (shelf / "ui/cross-study.mjs").write_text(shared, encoding="utf-8", newline="\n")
+    version = sha256(shared.encode()).hexdigest()[:12]
+    for topic in SECTIONS:
+        module = shelf / topic / "study.mjs"
+        source = module.read_text(encoding="utf-8").replace("../ui/cross-study.mjs", f"../ui/cross-study.mjs?v={version}")
+        module.write_text(source, encoding="utf-8", newline="\n")
     build_research(OUT / SHELF / "bks" / "research" / "catalog.json")
     build_semester(OUT / "life")
     update_shelf_links()
