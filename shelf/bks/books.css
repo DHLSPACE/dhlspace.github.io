@@ -293,3 +293,13 @@ body:has(.bks-books) {
 .shelf-tabs button[aria-pressed="true"] { background: var(--bks-strong); color: var(--bks-on-accent); }
 .shelf-tabs span { margin-left: .25rem; font-variant-numeric: tabular-nums; }
 .bks-books [hidden] { display: none !important; }
+
+.annual-reading {margin:1rem 0;border:1px solid var(--bks-border);border-radius:.65rem;background:var(--bks-surface)}
+.annual-reading summary {padding:.85rem 1rem;cursor:pointer}
+.annual-reading summary>span {float:right;font-size:.85rem;color:var(--bks-muted)}
+.annual-reading ol {margin:0 1rem 1rem;padding-left:1.9rem;columns:2;column-gap:3rem}
+.annual-reading li {break-inside:avoid;color:var(--bks-muted)}
+.bks-books .annual-reading button {border:0;text-align:left;line-height:1.55;color:var(--bks-fg);padding:.55rem .25rem}
+.annual-reading button:hover {text-decoration:underline}
+@media(max-width:660px){.annual-reading ol{columns:1}.annual-reading summary{padding:.8rem .6rem}.annual-reading summary>span{font-size:.75rem}}
+@media(max-width:360px){.annual-reading summary>span{float:none;display:block;margin-left:1rem}}
