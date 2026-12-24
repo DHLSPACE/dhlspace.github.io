@@ -38,7 +38,7 @@ function detail(x,home) {
   const books=x.refs.map(id=>items.get(id));
   if (x.type==="X" || x.type==="R") {
     html+='<h3>建议阅读顺序 · '+books.length+' 步</h3><ol>'+books.map((book,i)=>{
-      const tip=x.steps ? "优先级 "+x.steps[i][0]+" · "+x.steps[i][1] : book.fields.阅读提示;
+      const tip=x.steps ? (x.steps[i][0]==="建议" ? "" : "优先级 "+x.steps[i][0]+" · ")+x.steps[i][1] : book.fields.阅读提示;
       return '<li>'+ref(book)+'<small>'+esc(tip)+'</small></li>';
     }).join("")+'</ol>';
   } else {

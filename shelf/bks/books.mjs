@@ -310,6 +310,9 @@ const civilizationBooks = new Set([
   ...CIVILIZATIONS.map(book => book.id),
   "bks-046", "bks-062", "bks-060", "bks-134", "bks-015", "bks-090", "bks-095", "bks-061", "bks-136", "bks-128", "bks-101", "bks-100", "bks-033", "bks-064", "bks-078"
 ]);
+for (const id of ["bks-1000", "bks-1001", "bks-1002", "bks-1003", "bks-1004", "bks-1005", "bks-1010", "bks-1011", "bks-1012", "bks-1018", "bks-1019", "bks-120", "bks-127", "bks-128", "bks-129", "bks-130", "bks-132", "bks-133", "bks-134", "bks-138", "bks-149", "bks-157", "bks-185", "bks-191", "bks-196", "bks-200", "bks-208", "bks-218", "bks-219", "bks-229", "bks-262", "bks-594", "bks-616", "bks-976", "bks-977", "bks-978", "bks-979", "bks-980", "bks-981", "bks-982", "bks-983", "bks-984", "bks-985", "bks-986", "bks-987", "bks-988", "bks-989", "bks-991", "bks-992", "bks-993", "bks-994", "bks-995", "bks-996", "bks-997", "bks-998", "bks-999"]) civilizationBooks.add(id);
+for (const id of ["bks-1003", "bks-1004", "bks-1005", "bks-1006", "bks-1007", "bks-1008", "bks-1009", "bks-1010", "bks-1011", "bks-1016", "bks-1020", "bks-1021", "bks-1022", "bks-127", "bks-129", "bks-130", "bks-132", "bks-484", "bks-494", "bks-498", "bks-976", "bks-978", "bks-979", "bks-980", "bks-981", "bks-983", "bks-987", "bks-988", "bks-989", "bks-998", "bks-999"]) psychologyBooks.add(id);
+for (const id of ["bks-047", "bks-068", "bks-1003", "bks-1004", "bks-1009", "bks-1012", "bks-1013", "bks-1014", "bks-1015", "bks-1016", "bks-1017", "bks-1018", "bks-1019", "bks-1020", "bks-1022", "bks-127", "bks-128", "bks-131", "bks-138", "bks-218", "bks-219", "bks-484", "bks-494", "bks-594", "bks-616", "bks-825", "bks-835", "bks-837", "bks-841", "bks-848", "bks-854", "bks-996"]) studyBooks.add(id);
 const hasStudy = id => studyBooks.has(id) || psychologyBooks.has(id) || civilizationBooks.has(id);
 
 function bookDetails(book, pending) {

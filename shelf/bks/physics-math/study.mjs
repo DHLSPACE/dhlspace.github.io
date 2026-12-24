@@ -1,7 +1,7 @@
 import { DATA } from "./data.mjs";
 import { connectStudies } from "../ui/cross-study.mjs";
 
-const labels = {R:"阅读路线", B:"书目", P:"论文与史料", H:"人物", C:"概念", T:"时间线"};
+const labels = {R:"阅读路线", B:"书目", P:"论文与史料", H:"人物", C:"概念", T:"时间线", X:"交叉学科"};
 const cats = new Map(DATA.categories.map(c => [c.id, c.name_zh]));
 const items = new Map();
 const byShelf = new Map();
@@ -23,6 +23,7 @@ for (const r of DATA.timeline) {
   const ref=items.get(r.related_id);
   add(r,r.zh || ref.title,r.event,ref?.authors || r.kind);
 }
+for (const r of DATA.interdisciplinary) add(r,r.title,r.en,r.note);
 for (const step of DATA.routes) {
   const id=step.route_id;
   if (!items.has(id)) add({id,steps:[]},step.route_zh,step.route_en,step.task);
@@ -32,7 +33,7 @@ function connect(a,b,label) {
   items.get(a).links.set(b,label);
   items.get(b).links.set(a,label);
 }
-for (const r of DATA.relations) connect(r.from_id,r.to_id,"原表关联");
+for (const r of DATA.relations) connect(r.from_id,r.to_id,r.relation==="reading_link"?"补充对读":"原表关联");
 for (const r of DATA.timeline) if (r.related_id) connect(r.id,r.related_id,"时间线关联");
 for (const [a,b] of DATA.suggestions) connect(a,b,"延伸阅读");
 for (const x of items.values()) {
@@ -43,7 +44,7 @@ for (const x of items.values()) {
 }
 const norm = s => s.toLowerCase().normalize("NFKC").replace(/\s+/g,"");
 for (const x of items.values()) {
-  x.topics=x.steps ? [...new Set([...x.links.keys()].map(id=>items.get(id).category_id))] : [x.category_id];
+  x.topics=(x.steps || x.type==="X") ? [...new Set([...x.links.keys()].map(id=>items.get(id).category_id))] : [x.category_id];
   x.search=norm([x.id,x.title,x.en,x.meta,x.year,x.work_year,x.lifespan,x.authors,x.doi,x.arxiv,x.title_original,
     x.reading_value,x.application,x.context,x.shelf_id,x.formula,...x.topics.map(c=>cats.get(c)),
     ...x.steps?.map(s=>s.title+" "+s.task) || []].join(" "));

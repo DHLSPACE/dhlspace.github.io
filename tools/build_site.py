@@ -207,6 +207,8 @@ def build():
     for topic in SECTIONS:
         module = shelf / topic / "study.mjs"
         source = module.read_text(encoding="utf-8").replace("../ui/cross-study.mjs", f"../ui/cross-study.mjs?v={version}")
+        data_version = sha256((module.parent / "data.mjs").read_bytes()).hexdigest()[:12]
+        source = source.replace('"./data.mjs"', f'"./data.mjs?v={data_version}"')
         module.write_text(source, encoding="utf-8", newline="\n")
     build_research(OUT / SHELF / "bks" / "research" / "catalog.json")
     build_semester(OUT / "life")

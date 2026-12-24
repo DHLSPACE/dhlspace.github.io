@@ -42,6 +42,8 @@ def compile_links():
                 add(n, r["id"], "H", r["name_zh"], person=r["name_en"])
             for r in data["concepts"]:
                 add(n, r["id"], "C", r["concept_zh"])
+            for r in data["interdisciplinary"]:
+                add(n, r["id"], "X", r["title"])
             for r in data["routes"]:
                 add(n, r["route_id"], "R", r["route_zh"])
             for r in data["timeline"]:
