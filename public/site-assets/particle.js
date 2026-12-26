@@ -19,9 +19,24 @@ let settleUntil = 0;
 let paused = preference.matches;
 
 const shadeCount = 32;
-const shades = Array.from({ length: shadeCount }, (_, shade) => {
-  const t = shade / (shadeCount - 1);
-  return `rgba(${Math.round(187 + 65 * t)},${Math.round(158 + 90 * t)},255,${.12 + 1.10 * t})`;
+let shades;
+// This palette is also used by the orbit and folder icons. Repaint even if paused.
+function recolor() {
+  const style = getComputedStyle(field);
+  const hex = style.getPropertyValue('--tone').trim();
+  const base = /^#[0-9a-f]{6}$/i.test(hex) ? hex : '#a4cefa';
+  const rgb = base.slice(1).match(/../g).map(pair => parseInt(pair,16));
+  const light = document.documentElement.dataset.bksTheme === 'white';
+  shades = Array.from({length:shadeCount}, (_, shade) => {
+    const t = shade / (shadeCount - 1);
+    const channels = rgb.map(c => Math.round(c + ((light ? 8 : 255) - c) * t));
+    return `rgba(${channels.join(',')},${.12 + 1.10 * t})`;
+  });
+  paint();
+}
+recolor();
+new MutationObserver(recolor).observe(document.documentElement, {
+  attributeFilter:['data-accent','data-bks-theme']
 });
 
 function bump(x, y, cx, cy, rx, ry) {
@@ -239,8 +254,8 @@ function mountFibers() {
     const defs = node('defs',{},svg);
     const id = back ? 'far' : 'near';
     const gradient = node('linearGradient',{id},defs);
-    ['#9666ff','#b7a3ff','#fff5ff','#83e0ff','#af7aff'].forEach((color,i) =>
-      node('stop',{offset:i/4,'stop-color':color},gradient));
+    ['ray','tint','glint','tint','ray'].forEach((name,i) =>
+      node('stop',{offset:i/4,class:name},gradient));
     const layer = node('g', {fill:'none','stroke-linecap':'round'},svg);
     if (back) {
       const fade = node('linearGradient',{id:'veil'},defs);

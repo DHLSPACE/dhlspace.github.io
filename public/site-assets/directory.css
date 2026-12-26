@@ -1,5 +1,4 @@
-.folder-index{--folder-line:var(--bks-border,#444);--folder-fg:var(--bks-fg,#eee);--folder-dim:var(--bks-muted,#bbb);--folder-accent:var(--tone,#cfb9ff);color:var(--folder-fg);border-top:1px solid var(--folder-line)}
-[data-bks-theme=white] .folder-index{--folder-accent:#563186}
+.folder-index{--folder-line:var(--bks-border,#444);--folder-fg:var(--bks-fg,#eee);--folder-dim:var(--bks-muted,#bbb);--folder-accent:var(--tone,var(--bks-accent));color:var(--folder-fg);border-top:1px solid var(--folder-line)}
 .folder-index [hidden]{display:none!important}
 .folder-index .folder-tools{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:20px 0}
 .folder-index .folder-tools h1{margin:0 auto 0 0;font:600 23px/1.4 var(--station-sans);letter-spacing:0}

@@ -30,6 +30,16 @@ def directory(path):
 home = page('index.html')
 require('home-copy' not in home and '暂停动态' not in home, 'Check hero text')
 require('id="particle-motion"' in home and 'aria-pressed=' in home, 'Missing icon toggle')
+require(home.count('class="accent-picker"') == 1, 'Missing accent picker')
+for target in [out/'index.html', out/'projects/index.html', out/'about/index.html',
+               out/'links/index.html', *(out / 'business').rglob('index.html')]:
+    content = target.read_text(encoding='utf8')
+    for ext in ('js', 'css'):
+        asset = f'site-assets/accent.{ext}'
+        require((out/asset).is_file() and content.count(f'/{asset}?v=') == 1,
+                f'Check {asset} on {target}')
+    if target != out/'index.html':
+        require('class="accent-picker"' not in content, f'Unexpected picker on {target}')
 links = directory('index.html')
 require(links == directory('projects/index.html'), 'Directory order or paths differ')
 require('/business/cedc/2027/references/' in links and '/cii/' in links, 'Missing project')

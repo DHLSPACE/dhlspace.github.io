@@ -27,13 +27,38 @@ def station_bar(route):
         elif href == '/business/cedc/' and route.startswith(href):
             current = ' aria-current="location"'
         items.append(f'<a href="{href}"{current}>{title}</a>')
+    picker = """<details class="accent-picker" hidden>
+<summary><span>强调色</span></summary>
+<div class="accent-menu"><p>强调色</p><div role="group" aria-label="强调色"></div></div>
+</details>""" if route == '/' else ''
+    appearance = """<label class="bks-theme"><span>主题</span><select aria-label="主题" data-bks-theme-control>
+<option value="black">纯黑</option><option value="white">纯白</option>
+<option value="gray">烟灰</option><option value="gradient">灰阶渐变</option><option value="system">随系统</option>
+</select></label>"""
+    if picker:
+        appearance = f'<section class="appearance" aria-label="外观">{appearance}{picker}</section>'
     return f"""<div class="research-bar">
 <a class="research-brand" href="/#directory"><i aria-hidden="true"></i>162383.xyz</a>
 <div role="navigation" aria-label="{'研究专题' if route != '/' else '站点'}">{''.join(items)}</div>
-<label class="bks-theme"><span>主题</span><select aria-label="主题" data-bks-theme-control>
-<option value="black">纯黑</option><option value="white">纯白</option>
-<option value="gray">烟灰</option><option value="gradient">灰阶渐变</option><option value="system">随系统</option>
-</select></label></div>"""
+{appearance}</div>"""
+
+def add_accents(out):
+    def asset(name):
+        version = sha256((out/'site-assets'/name).read_bytes()).hexdigest()[:12]
+        return f'/site-assets/{name}?v={version}'
+
+    palette = (f'<link rel="stylesheet" href="{asset("accent.css")}">\n'
+               f'<script src="{asset("accent.js")}"></script>\n')
+    pages = [out/'index.html', *sorted((out/'business').rglob('index.html'))]
+    pages.extend(out/section/'index.html' for section in ('projects', 'about', 'links'))
+    for page in pages:
+        html = page.read_text(encoding='utf8')
+        html = html.replace('</head>', palette + '</head>', 1)
+        for name in ('site.css', 'particle.js'):
+            if f'/site-assets/{name}?' in html:
+                html = re.sub(r'/site-assets/' + re.escape(name) + r'\?v=\w+', asset(name), html)
+        page.write_text(html, encoding='utf8', newline='\n')
+
 
 def add_research_shell(out):
     version = sha256((out/'site-assets/research.css').read_bytes()).hexdigest()[:12]

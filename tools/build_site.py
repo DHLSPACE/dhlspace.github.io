@@ -11,7 +11,7 @@ from build_cross_study import SECTIONS, cross_module
 from build_semester import build_semester
 from ce_research import build_research
 from build_cii_site import build_cii
-from build_business import add_research_shell
+from build_business import add_research_shell, add_accents
 from build_directory import render_directory
 from build_reading import add_reading_controls
 
@@ -240,6 +240,7 @@ def build():
 
     render_directory(OUT)
     add_research_shell(OUT)
+    add_accents(OUT)
     add_reading_controls(OUT)
 
     redirect(OUT / "project" / "index.html", "/projects/")

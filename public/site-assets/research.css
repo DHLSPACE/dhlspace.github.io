@@ -1,13 +1,13 @@
 /* The station and research pages share the bookshelf's persisted palette. */
 :root[data-research] {
-  color-scheme:dark; --tone:#d3bcff; --on-tone:#21142e;
+  color-scheme:dark;
   --paper:var(--bks-bg); --ink:var(--bks-fg); --sub:var(--bks-muted); --muted:var(--bks-muted);
   --line:var(--bks-border); --green:var(--tone); --teal:var(--tone); --accent:var(--tone);
   --mint:var(--bks-raised); --gold:var(--tone); --navy:var(--bks-surface);
   --panel:var(--bks-surface); --wash:var(--bks-raised);
   accent-color:var(--tone);
 }
-:root[data-research][data-bks-theme=white]{color-scheme:light;--tone:#593387;--on-tone:white}
+:root[data-research][data-bks-theme=white]{color-scheme:light}
 html[data-research] body, html[data-research] body#start {
   box-sizing:border-box;width:min(1160px,92%);margin:auto;min-height:100vh;
   color:var(--ink);background:var(--paper);font:16px/1.72 var(--station-sans);
@@ -127,7 +127,7 @@ html[data-research] :is(.nav a:hover,.nav a.active,.layout nav a:hover,.toc a:ho
 }
 @media(prefers-reduced-motion:reduce){html[data-research]{scroll-behavior:auto}}
 @media print{.research-bar,nav.mast,.catalog-head label,#particle-motion,.hub-actions{display:none!important}
- :root[data-research]{--bks-bg:white;--bks-fg:black;--bks-surface:white;--bks-muted:#333;--tone:#222;--on-tone:#fff;--bks-raised:#eee;color-scheme:light}
+ :root[data-research]{--bks-bg:white;--bks-fg:black;--bks-surface:white;--bks-muted:#333;--bks-raised:#eee;color-scheme:light}
 }
 [data-research] .layout>*{min-width:0}
 [data-research] *{box-sizing:border-box}
@@ -154,7 +154,13 @@ html[data-research] #start .sources .record-link{white-space:nowrap}
 /* The sculpture is the entire hero. All labels belong to the directory below it. */
 html .station-home .research-bar{margin-bottom:0}
 .station-home .station-hero{position:relative;isolation:isolate;height:clamp(350px,57svh,640px)}
-.particle-field{margin:0;position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse closest-side,#35224399,transparent)}
+.particle-field{
+  margin:0;position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--ray) 17%,transparent),transparent);
+}
+.orbit .ray{stop-color:var(--ray)}
+.orbit .tint{stop-color:var(--tone)}
+.orbit .glint{stop-color:var(--ink)}
 .particle-field .orbit{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:101%;width:100%;pointer-events:none}
 .particle-field .fiber-glow{filter:blur(4px)}
 @keyframes fiber-light{from{stroke-dashoffset:0}to{stroke-dashoffset:-2000}}
@@ -166,9 +172,7 @@ html .station-home #particle-motion{right:0}
 html .station-home :is(#particle-motion,.directory-jump):hover{color:var(--tone);background:var(--wash)}
 #particle-motion[aria-pressed=true] .motion-off,#particle-motion[aria-pressed=false] .motion-on{display:none}
 .station-home .station-hero[data-failed]{height:155px}
-[data-bks-theme=white] .particle-field{background:radial-gradient(ellipse closest-side,#e9e0ffab,transparent)}
-[data-bks-theme=white] #particles{filter:invert(1)}
-[data-bks-theme=white] .orbit{filter:brightness(.68) saturate(1.5)}
+[data-bks-theme=white] .orbit .glint{stop-color:var(--day)}
 @media(max-width:760px){
  .station-home .station-hero{height:clamp(282px,82vw,430px)}
  .particle-field .orbit{width:108%}

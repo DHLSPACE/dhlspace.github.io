@@ -1,0 +1,54 @@
+/* A light and a dark ink for each accent. Keep both legible on raised surfaces. */
+:root, [data-accent=blue]   {--night:#a4cefa;--day:#205d94;--ray:#519cf5}
+[data-accent=teal]   {--night:#81ded1;--day:#00695f;--ray:#22c7b5}
+[data-accent=amber]  {--night:#f0c27e;--day:#844c0b;--ray:#eda03f}
+[data-accent=coral]  {--night:#ffada1;--day:#a3332c;--ray:#fa7364}
+[data-accent=silver] {--night:#d2d5da;--day:#4e535b;--ray:#a6aeb9}
+[data-accent=violet] {--night:#d3bcff;--day:#593387;--ray:#a47cff}
+:root, .accent-picker button {
+  --tone:var(--night);
+  --on-tone:#101316;
+}
+:root[data-bks-theme=white], [data-bks-theme=white] .accent-picker button {
+  --tone:var(--day);
+  --on-tone:#fff;
+}
+:root {--station-accent:var(--tone);accent-color:var(--tone)}
+.station-page .station-nav a:is(:hover,[aria-current]){color:var(--tone)}
+.station-home .appearance {display:flex;align-items:center;gap:10px;position:relative;z-index:5}
+.station-home .accent-picker {font:14px/1.4 var(--station-sans);color:var(--ink)}
+.accent-picker summary,.accent-picker button {
+  display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;
+  padding:0 12px;background:var(--panel);border:1px solid var(--line);border-radius:6px;
+  list-style:none;color:inherit;font:inherit;white-space:nowrap;
+}
+.accent-picker summary::-webkit-details-marker{display:none}
+.accent-picker :is(summary,button)::before{
+  content:"";width:14px;height:14px;background:var(--tone);border-radius:50%;
+}
+.accent-picker summary:after {
+  content:"";width:6px;height:6px;border:solid currentColor;
+  border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);
+}
+.accent-picker[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.accent-menu {
+  position:absolute;top:calc(100% + 8px);right:0;padding:12px;width:min(258px,92vw);
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 36px #0002;
+}
+.accent-menu p {font-size:13px;color:var(--muted);margin:0 0 9px 4px}
+.accent-menu [role=group]{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.accent-menu button {border-color:transparent;padding-inline:10px}
+.accent-picker :is(summary,button):hover,.accent-menu [aria-pressed=true]{background:var(--wash);border-color:var(--tone)}
+.accent-menu [aria-pressed=true]:after{content:"✓";margin-left:auto;color:var(--tone)}
+@media(max-width:600px){
+  .station-home .appearance{gap:6px}
+  .accent-picker summary{padding:0 10px;gap:7px}
+  .accent-picker summary span{display:none}
+}
+@media(max-width:360px){
+  .station-home .research-bar{column-gap:4px}
+  .station-home .research-bar .research-brand{font-size:16px;gap:6px}
+  .station-home .research-bar .bks-theme select{padding-inline:5px}
+  .accent-picker summary{width:44px;justify-content:center;padding:0}
+}
+@media print { :root, :root[data-bks-theme=white]{--tone:#222;--on-tone:#fff} }

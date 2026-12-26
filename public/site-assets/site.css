@@ -23,12 +23,7 @@
   font: 1rem/1.55 var(--station-sans);
 }
 .station-home {
-  color-scheme: dark;
-  --station-paper: #08070a;
-  --station-text: #f8f8f8;
-  --station-dim: #a9a9a9;
-  --station-line: #303030;
-  --station-accent: #cbb0ff;
+  color-scheme: inherit;
 }
 .station-home a, .station-page a { color: inherit; text-decoration: none; }
 .station-home :focus-visible, .station-page :focus-visible {
