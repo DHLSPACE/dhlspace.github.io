@@ -1,42 +1,34 @@
+// All managed pages use the same two controls, including dynamically filtered lists.
 const dock = document.querySelector('.station-dock');
-const topControl = dock.querySelector('[data-edge="top"]');
-const bottomControl = dock.querySelector('[data-edge="bottom"]');
 const viewport = document.scrollingElement;
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-
-function limits() {
-  return Math.max(0, viewport.scrollHeight - viewport.clientHeight);
-}
-
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const topButton = dock.querySelector('[data-edge="top"]');
+const bottomButton = dock.querySelector('[data-edge="bottom"]');
+const limit = () => Math.max(0, viewport.scrollHeight - viewport.clientHeight);
+let pending;
 function update() {
-  const bottom = limits();
-  const longPage = bottom > Math.max(480, viewport.clientHeight * 1.25);
-  for (const button of [topControl, bottomControl]) button.hidden = !longPage;
-  topControl.setAttribute('aria-disabled', String(viewport.scrollTop <= 4));
-  bottomControl.setAttribute('aria-disabled', String(viewport.scrollTop >= bottom - 4));
+  pending = false;
+  const range = limit();
+  const long = range > Math.max(360, viewport.clientHeight * .8);
+  dock.hidden = !long;
+  topButton.disabled = viewport.scrollTop <= 4;
+  bottomButton.disabled = viewport.scrollTop >= range - 4;
 }
-
-for (const button of [topControl, bottomControl]) {
+function queue() {
+  if (!pending) pending = requestAnimationFrame(update);
+}
+for (const button of [topButton,bottomButton]) {
   button.addEventListener('click', () => {
-    if (button.getAttribute('aria-disabled') === 'true') return;
-    window.scrollTo({
-      top: button.dataset.edge === 'top' ? 0 : limits(),
-      behavior: reducedMotion.matches ? 'instant' : 'smooth',
-    });
+    window.scrollTo({top:button === topButton ? 0 : limit(),behavior:reduced.matches ? 'instant' : 'smooth'});
   });
 }
-
-let queued = false;
-function schedule() {
-  if (queued) return;
-  queued = true;
-  requestAnimationFrame(() => {
-    queued = false;
-    update();
-  });
+window.addEventListener('scroll',queue,{passive:true});
+window.addEventListener('resize',queue);
+window.addEventListener('pageshow',queue);
+document.addEventListener('toggle',queue,true);
+if ('ResizeObserver' in window) {
+  const observer = new ResizeObserver(queue);
+  observer.observe(document.body);
+  observer.observe(document.documentElement);
 }
-
-window.addEventListener('scroll', schedule, { passive: true });
-window.addEventListener('resize', schedule);
-new ResizeObserver(schedule).observe(document.body);
 update();

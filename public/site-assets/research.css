@@ -32,19 +32,11 @@ html .research-bar a:is(:hover,[aria-current]){color:var(--tone);text-decoration
 html .research-bar .bks-theme select{width:auto;font-size:14px;padding:6px 10px}
 .hub-footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 36px}
 .hub-footer a{display:inline-flex;align-items:center}
-.hub-footer a:hover,.home-links a:hover strong{color:var(--tone)}
+.hub-footer a:hover{color:var(--tone)}
 /* Landing pages */
-html .station-home .station-hero,.hub-lead{display:grid;grid-template-columns:55fr 45fr;align-items:center;height:auto;position:relative;isolation:isolate}
-html .station-home .research-bar{margin-bottom:0}
-html .station-home .particle-field{position:relative;inset:auto;height:clamp(320px,32vw,460px);background:radial-gradient(ellipse,#37254b,transparent 70%)}
-[data-bks-theme=white] #particles{filter:invert(1)}
-[data-bks-theme=white] .station-home .particle-field{background:radial-gradient(ellipse,#ebe0fc,transparent 70%)}
-html .station-home #particle-motion{position:absolute;right:0;bottom:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 14px;border-radius:32px;cursor:pointer}
-.home-copy{position:relative;padding:40px 0;z-index:1}
-.home-copy h1{font:600 clamp(42px,6.4vw,94px)/1.12 var(--station-sans);letter-spacing:-.055em;margin:18px 0}
-.home-copy h1 span,.kicker,.home-links i,.home-links b,.hub-groups h3 span{color:var(--tone)}
-.home-copy p,.hub-lead p,.hub-groups p{color:var(--muted);margin:0 0 20px}
-.kicker,.home-links i,.hub-groups h3 span{font:13px/1.7 ui-monospace,monospace;letter-spacing:.08em}
+.hub-lead{display:grid;align-items:center;position:relative;isolation:isolate}
+.kicker,.hub-groups h3 span{font:13px/1.7 ui-monospace,monospace;letter-spacing:.08em;color:var(--tone)}
+.hub-lead p,.hub-groups p{color:var(--muted);margin:0 0 20px}
 .hub-actions{gap:12px;margin-top:24px}
 .hub-actions a,#no-match button{display:inline-flex;align-items:center;min-height:44px;font:500 15px/1.55 var(--station-sans);text-decoration:none;padding:9px 18px;border:1px solid var(--line);border-radius:25px;color:var(--ink);background:var(--panel);cursor:pointer}
 .hub-actions a:first-child{background:var(--tone);color:var(--on-tone);border-color:var(--tone)}
@@ -53,12 +45,7 @@ html .station-home #particle-motion{position:absolute;right:0;bottom:12px;border
 .catalog-head h2{font-size:23px;line-height:1.4;margin:0;font-weight:600}
 .catalog-head label{color:var(--muted);font-size:14px;display:flex;align-items:center;gap:12px}
 .catalog-head input{padding:8px 12px;font:inherit;width:min(260px,54vw)}
-.home-links{display:grid;grid-template-columns:1fr 1fr;column-gap:5%}
-.home-links a{display:flex;align-items:center;gap:24px;padding:16px 4px;border-top:1px solid var(--line);text-decoration:none}
-.home-links b{font-size:21px;font-weight:400;margin-left:auto}
-.home-links strong,.hub-groups strong{font-size:18px;font-weight:570}
-.home-links span,.hub-groups p{display:block;font-size:14px;color:var(--muted)}
-.home-links a:hover{background:var(--panel)}
+.hub-groups strong{font-size:18px;font-weight:570}
 .hub-lead{padding:clamp(20px,4vw,50px);grid-template-columns:1.6fr 1fr;background:var(--panel);border:1px solid var(--line);overflow:hidden}
 .hub-lead h1{font-size:clamp(34px,4.65vw,60px);letter-spacing:-.035em;line-height:1.2;margin:18px 0}
 .hub-lead svg{color:var(--tone);width:100%;max-height:272px}
@@ -120,18 +107,11 @@ html[data-research] :is(.nav a:hover,.nav a.active,.layout nav a:hover,.toc a:ho
  .hub-lead{grid-template-columns:1.5fr 1fr}
 }
 @media(max-width:740px){
- .home-links,.hub-groups section{grid-template-columns:1fr}
- .home-links a{gap:14px;padding:12px 0}
+ .hub-groups section{grid-template-columns:1fr}
  .catalog-head{padding:15px 0;gap:10px}
  .catalog-head label{width:100%}.catalog-head input{flex:1}
- html .station-home .station-hero,.hub-lead{display:block}
+ .hub-lead{display:block}
  .hub-lead svg{position:absolute;width:40%;right:0;top:0;opacity:.15;z-index:-1}
- .home-copy{padding:22px 0;width:100%;pointer-events:none}
- .home-copy a{pointer-events:auto}
- .home-copy h1{font-size:clamp(30px,9vw,52px);margin:10px 0}
- .home-copy p{width:54%;min-height:48px;font-size:14px}
- html .station-home .particle-field{position:absolute;inset:0 0 auto auto;height:126px;width:42%}
- html .station-home #particle-motion{font-size:12px;bottom:auto;top:115px;z-index:2;padding:2px 10px}
  .kicker{font-size:11px}
  .hub-actions{gap:8px;margin-top:16px}
  .hub-actions a{font-size:14px;padding:8px 12px}
@@ -171,3 +151,25 @@ html[data-research] #start :is(.sources a,#reset):hover{text-decoration:underlin
 html[data-research] #start .sources{gap:0 14px}
 html[data-research] #start .sources a{overflow-wrap:anywhere;word-break:break-word}
 html[data-research] #start .sources .record-link{white-space:nowrap}
+/* The sculpture is the entire hero. All labels belong to the directory below it. */
+html .station-home .research-bar{margin-bottom:0}
+.station-home .station-hero{position:relative;isolation:isolate;height:clamp(350px,57svh,640px)}
+.particle-field{margin:0;position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse closest-side,#35224399,transparent)}
+.particle-field .orbit{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:101%;width:100%;pointer-events:none}
+.particle-field .fiber-glow{filter:blur(4px)}
+@keyframes fiber-light{from{stroke-dashoffset:0}to{stroke-dashoffset:-2000}}
+.fiber-pulse{animation:fiber-light linear infinite;animation-play-state:paused}
+.station-hero[data-motion="running"][data-visible] .fiber-pulse{animation-play-state:running}
+html .station-home :is(#particle-motion,.directory-jump){position:absolute;bottom:5px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;padding:0;border:0;color:var(--muted);background:none;border-radius:50%}
+html .station-home #particle-motion{right:0}
+.directory-jump{left:50%;transform:translateX(-50%)}
+html .station-home :is(#particle-motion,.directory-jump):hover{color:var(--tone);background:var(--wash)}
+#particle-motion[aria-pressed=true] .motion-off,#particle-motion[aria-pressed=false] .motion-on{display:none}
+.station-home .station-hero[data-failed]{height:155px}
+[data-bks-theme=white] .particle-field{background:radial-gradient(ellipse closest-side,#e9e0ffab,transparent)}
+[data-bks-theme=white] #particles{filter:invert(1)}
+[data-bks-theme=white] .orbit{filter:brightness(.68) saturate(1.5)}
+@media(max-width:760px){
+ .station-home .station-hero{height:clamp(282px,82vw,430px)}
+ .particle-field .orbit{width:108%}
+}

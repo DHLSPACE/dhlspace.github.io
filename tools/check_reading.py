@@ -1,0 +1,55 @@
+"""Check the built directory and shared reading controls without network access."""
+import re
+from pathlib import Path
+from build_reading import CHAPTERS
+from build_directory import ROOTS
+
+out = Path(__file__).resolve().parents[1] / '_site'
+
+def require(test, message):
+    if not test:
+        raise SystemExit(message)
+
+def page(path):
+    return (out / path).read_text(encoding='utf8')
+
+def directory(path):
+    doc = page(path)
+    match = re.search(r'<nav aria-label="(?:站点|项目)目录">(.*?)</nav>', doc, re.S)
+    require(match, f'No directory in {path}')
+    links = re.findall(r'href="(/[^"]+)"', match[1])
+    require(len(links) == len(set(links)), 'Duplicate entry')
+    for url in links:
+        target = out / url.lstrip('/')
+        if url.endswith('/'):
+            target /= 'index.html'
+        require(target.is_file(), f'Missing directory target {url}')
+        require(url.split('/')[1] in ROOTS, f'Unexpected root {url}')
+    return links
+
+home = page('index.html')
+require('home-copy' not in home and '暂停动态' not in home, 'Check hero text')
+require('id="particle-motion"' in home and 'aria-pressed=' in home, 'Missing icon toggle')
+links = directory('index.html')
+require(links == directory('projects/index.html'), 'Directory order or paths differ')
+require('/business/cedc/2027/references/' in links and '/cii/' in links, 'Missing project')
+for path in CHAPTERS:
+    html = page(path)
+    require('chapters.js?' in html or 'className = \'chapter-fold\'' in html, path)
+    require('<h2' in html, f'No chapter headings for {path}')
+count = 0
+for file in out.rglob('*.html'):
+    path = file.relative_to(out).as_posix()
+    html = file.read_text(encoding='utf8',errors='replace')
+    controls = html.count('class="station-dock"')
+    require(controls <= 1, f'Duplicate dock {path}')
+    if path in CHAPTERS or path == 'index.html' or (
+        path.split('/')[0] in ROOTS and path.endswith('/index.html')
+        and path != 'sc/lab/bimetallic/index.html' and '/archive/' not in path
+    ):
+        require(controls == 1, f'Missing dock {path}')
+    if controls:
+        count += 1
+        for edge in ('top','bottom'):
+            require(html.count(f'data-edge="{edge}" aria-label=') == 1, f'Missing {edge} in {path}')
+print(f'OK: {len(links)} routes, {len(CHAPTERS)} chapter pages, {count} dock-enabled pages')

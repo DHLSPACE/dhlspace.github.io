@@ -21,7 +21,7 @@ let paused = preference.matches;
 const shadeCount = 32;
 const shades = Array.from({ length: shadeCount }, (_, shade) => {
   const t = shade / (shadeCount - 1);
-  return `rgba(${Math.round(187 + 65 * t)},${Math.round(158 + 90 * t)},255,${.07 + .91 * t})`;
+  return `rgba(${Math.round(187 + 65 * t)},${Math.round(158 + 90 * t)},255,${.12 + 1.10 * t})`;
 });
 
 function bump(x, y, cx, cy, rx, ry) {
@@ -47,7 +47,7 @@ function decode(buffer) {
       x: x - 168,
       y: y - 236,
       z: curve * (26 + head * 38) + relief - shoulders - 28 + light * 6,
-      size: .62 + light * .58,
+      size: .78 + light * .78,
       dx: 0, dy: 0, vx: 0, vy: 0,
     });
   }
@@ -134,7 +134,7 @@ function resize() {
   const box = canvas.getBoundingClientRect();
   width = box.width;
   height = box.height;
-  scale = Math.max(.1, Math.min(width * .93 / 336, height * .83 / 408));
+  scale = Math.max(.1, Math.min(width / (matchMedia('(max-width:760px)').matches ? 620 : 812), height / 485));
   const pixelRatio = Math.min(devicePixelRatio || 1, 2);
   canvas.width = Math.round(width * pixelRatio);
   canvas.height = Math.round(height * pixelRatio);
@@ -158,7 +158,6 @@ function release() {
 
 function updateMotion() {
   hero.dataset.motion = paused ? 'paused' : 'running';
-  motionButton.textContent = paused ? '启用动态' : '暂停动态';
   motionButton.setAttribute('aria-pressed', String(!paused));
   if (paused) {
     pointer.active = false;
@@ -172,6 +171,8 @@ async function start() {
   if (!response.ok) throw new Error('Marble samples unavailable');
   const buffer = await response.arrayBuffer();
   points = decode(buffer);
+  motionButton.hidden = false;
+  mountFibers();
 
   new ResizeObserver(resize).observe(field);
 
@@ -197,7 +198,7 @@ async function start() {
   });
 }
 
-motionButton.hidden = false;
+
 updateMotion();
 motionButton.addEventListener('click', () => {
   paused = !paused;
@@ -216,6 +217,61 @@ new IntersectionObserver(([entry]) => {
 }).observe(hero);
 
 start().catch(() => {
+  motionButton.hidden = true;
+  hero.dataset.failed = '';
   status.hidden = false;
   status.textContent = '粒子图暂时无法加载。';
 });
+
+// Paint the rear and front halves on different sides of the point cloud.
+// A soft mask keeps the return path from showing through the porous face.
+function mountFibers() {
+  const ns = 'http://www.w3.org/2000/svg';
+  function node(tag, attrs, parent) {
+    const el = document.createElementNS(ns, tag);
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+    parent.append(el);
+    return el;
+  }
+  for (const back of [true, false]) {
+    const svg = node('svg', {viewBox:'-410 -245 820 490', class:'orbit', 'aria-hidden':'true'},field);
+    if (back) field.insertBefore(svg, canvas);
+    const defs = node('defs',{},svg);
+    const id = back ? 'far' : 'near';
+    const gradient = node('linearGradient',{id},defs);
+    ['#9666ff','#b7a3ff','#fff5ff','#83e0ff','#af7aff'].forEach((color,i) =>
+      node('stop',{offset:i/4,'stop-color':color},gradient));
+    const layer = node('g', {fill:'none','stroke-linecap':'round'},svg);
+    if (back) {
+      const fade = node('linearGradient',{id:'veil'},defs);
+      for(const [offset,color] of [[0,'white'],[.31,'white'],[.41,'black'],[.59,'black'],[.69,'white'],[1,'white']])
+        node('stop',{offset,'stop-color':color},fade);
+      const mask = node('mask',{id:'depth',maskUnits:'userSpaceOnUse',x:-410,y:-245,width:820,height:490},defs);
+      node('rect',{x:-410,y:-245,width:820,height:490,fill:'url(#veil)'},mask);
+      layer.setAttribute('mask','url(#depth)');
+    }
+    for (const [rx,ry,tilt,cy,count] of [[350,74,-14,42,7],[303,49,11,75,4]]) {
+      for (let i=0;i<count;i++) {
+        const offset = i - (count-1)/2;
+        const x=rx+offset*7, y=ry+offset*1.8;
+        const attrs = {
+          transform:'translate(0 '+(cy+offset*2)+') rotate('+(tilt+offset*1.2)+')',
+          d:back ? 'M '+(-x)+' 0 A '+x+' '+y+' 0 0 1 '+x+' 0' :
+                    'M '+x+' 0 A '+x+' '+y+' 0 0 1 '+(-x)+' 0',
+          stroke:'url(#'+id+')',pathLength:1000,
+        };
+        const bright = i===Math.floor(count/2);
+        const alpha = (back ? .48 : 1)*(count===7?1:.65);
+        if(bright) node('path',{...attrs,'stroke-width':7,opacity:.12*alpha,class:'fiber-glow'},layer);
+        node('path',{...attrs,'stroke-width':bright?1.45:.75,opacity:(bright ? .8 : .36)*alpha},layer);
+        if (bright || i===0 || i===count-1) {
+          const speed=count===7?8:12;
+          const path=node('path',{...attrs,'stroke-width':bright?2.1:1.3,
+            'stroke-dasharray':bright?'2 6 47 1945':'2 12 14 1972',opacity:alpha,class:'fiber-pulse'},layer);
+          path.style.animationDuration=speed+'s';
+          path.style.animationDelay=-(i*.63+(back?0:speed/2))+'s';
+        }
+      }
+    }
+  }
+}

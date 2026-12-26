@@ -7,56 +7,27 @@
   <meta name="description" content="DHLSPACE 的个人阅读与专题研究目录，收录书架、学术人物、化工设计竞赛、研招资料和网页实验。">
   <title>DHLSPACE · 阅读、研究与网页实验 | 162383.xyz</title>
   <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
-  <link rel="stylesheet" href="/site-assets/site.css?v=4">
-  <script type="module" src="/site-assets/particle.js?v=2"></script>
+  <link rel="stylesheet" href="/site-assets/site.css?v=5">
+  <script type="module" src="/site-assets/particle.js?v=3"></script>
 </head>
 <body class="station-home">
   <main>
-    <section class="station-hero" aria-label="个人首页">
-      <div class="home-copy">
-        <span class="kicker">DHLSPACE　/　个人主页</span>
-        <h1>162383<span>.xyz</span></h1>
-        <p>阅读、专题研究与网页实验。</p>
-        <div class="hub-actions"><a href="#directory">浏览目录　↓</a><a href="/business/">商业与化工　↗</a></div>
-      </div>
+    <section class="station-hero" aria-label="粒子雕像">
       <figure class="particle-field" id="particle-field">
-        <div class="particle-lasers" aria-hidden="true">
-          <div class="particle-laser"><i></i></div>
-          <div class="particle-laser"><i></i></div>
-          <div class="particle-laser"><i></i></div>
-        </div>
         <canvas id="particles" aria-label="移动鼠标或拖动可旋转雕像并推开粒子" role="img"></canvas>
         <p id="particle-status" class="particle-status" role="status" hidden></p>
       </figure>
-      <button type="button" id="particle-motion" aria-label="首页动效" aria-pressed="true" hidden>暂停动态</button>
+      <button type="button" id="particle-motion" aria-label="首页动效" aria-pressed="true" hidden>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+          <path class="motion-on" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+          <path class="motion-off" d="M6 3l15 9-15 9z"/>
+        </svg>
+      </button>
+      <a href="#directory" aria-label="查看目录" class="directory-jump"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></a>
     </section>
-    <section id="directory" tabindex="-1" aria-labelledby="directory-title">
-      <div class="catalog-head"><h2 id="directory-title">站点目录</h2><label hidden>筛选 <input type="search" aria-label="筛选站点" placeholder="名称或主题"></label></div>
-      <nav class="home-links" aria-label="子站">
-        <a href="/life/"><i>01</i><div><strong>生活与书架</strong><span>Life · 课程、藏书与电影</span></div><b aria-hidden="true">↗</b></a>
-        <a href="/business/"><i>02</i><div><strong>商业与化工研究</strong><span>Business · 公司、金融与竞赛</span></div><b aria-hidden="true">↗</b></a>
-        <a href="/sc/"><i>03</i><div><strong>人物研究</strong><span>SC · 学术网络与实验学习</span></div><b aria-hidden="true">↗</b></a>
-        <a href="/sch-doc/"><i>04</i><div><strong>化工研途</strong><span>Sch-doc · 研招资料与归档</span></div><b aria-hidden="true">↗</b></a>
-        <a href="/si/"><i>05</i><div><strong>制度与人才</strong><span>SI · 竞业限制、硅谷与 AI</span></div><b aria-hidden="true">↗</b></a>
-        <a href="/business/cedc/"><i>06</i><div><strong>化工设计竞赛</strong><span>CEDC · 2027 苯胺专题与文献</span></div><b aria-hidden="true">↗</b></a>
-        <a href="/cii/"><i>07</i><div><strong>化工企业</strong><span>CEB · 企业与技术档案</span></div><b aria-hidden="true">↗</b></a>
-        <a href="/projects/study-tools/"><i>08</i><div><strong>学习工具</strong><span>阅读、导图与引文</span></div><b aria-hidden="true">↗</b></a>
-        <a href="/business/anthropic/"><i>09</i><div><strong>Anthropic</strong><span>公司财报与算力承诺</span></div><b aria-hidden="true">↗</b></a>
-        <a href="/business/us-stocks/"><i>10</i><div><strong>美股研究</strong><span>证券机构与资金线路</span></div><b aria-hidden="true">↗</b></a>
-      </nav>
-      <p id="no-match" hidden role="status">未找到站点。<button type="button">查看全部</button></p>
+    <section id="directory" tabindex="-1">
+      <!-- station-directory -->
     </section>
   </main>
   <footer class="hub-footer"><a href="/projects/">所有项目</a><a href="/about/">关于</a><a href="/links/">友链</a></footer>
-  <script>
-    const search=document.querySelector('.catalog-head input');
-    search.parentElement.hidden=false;
-    search.oninput=()=>{
-      for(const a of document.querySelectorAll('.home-links a')){
-        a.hidden=!(a.textContent+a.pathname).toLowerCase().includes(search.value.trim().toLowerCase());
-      }
-      document.querySelector('#no-match').hidden=!!document.querySelector('.home-links a:not([hidden])');
-    };
-    document.querySelector('#no-match button').onclick=()=>{search.value='';search.oninput();search.focus()};
-  </script>
 </body></html>

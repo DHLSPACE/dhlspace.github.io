@@ -1,0 +1,31 @@
+/* Shared sizing and contrast independent of each report's local button styles. */
+html body .station-dock{position:fixed;z-index:25;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:4px}
+html body .station-dock[hidden],html body .fold-tools[hidden]{display:none!important}
+html body .station-dock button[data-edge]{box-sizing:border-box;margin:0;min-height:44px;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;color:var(--bks-fg,#fff);background:var(--bks-surface,#19191d);border:1px solid var(--bks-border,#646470);box-shadow:0 2px 8px #0002;cursor:pointer;touch-action:manipulation}
+html body .station-dock button[data-edge]:disabled{opacity:.42;cursor:default}
+html body .station-dock button[data-edge]:hover:not(:disabled){border-color:currentColor}
+.station-dock svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.station-dock [data-edge=bottom] svg{transform:rotate(180deg)}
+html body .station-dock button:focus-visible,html body .chapter-fold>summary:focus-visible,html body .fold-tools button:focus-visible{outline:3px solid var(--tone,#8963ce);outline-offset:1px}
+html body .fold-tools{display:flex;justify-content:flex-end;min-height:44px;margin:0 0 8px;padding:0}
+html body .fold-tools button{border:1px solid var(--bks-border,#888);padding:6px 14px;margin:0;min-height:44px;background:transparent;border-radius:6px;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+html body .fold-section{min-width:0;scroll-margin-top:18px}
+html body .fold-section:has(.chapter-fold:not([open])){padding-block:10px;margin-block:0 10px}
+html body .fold-section details.chapter-fold{background:none;border:0;padding:0;margin:0;box-shadow:none;overflow:visible}
+html body .fold-section details.chapter-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;list-style:none;padding:4px 0;margin:0;cursor:pointer;color:inherit;background:none;font:inherit}
+.chapter-fold>summary::-webkit-details-marker{display:none}
+html body .fold-section details.chapter-fold>summary::after{content:'+';font:23px/1 monospace;color:var(--tone,currentColor)}
+html body .fold-section details.chapter-fold[open]>summary::after{content:'−'}
+html body .fold-section details.chapter-fold>summary h2{margin:0;padding:0;flex:1;line-height:1.5;font-size:clamp(17px,2vw,23px);border:0;color:inherit;overflow-wrap:anywhere}
+html body .fold-section details.chapter-fold[open]>summary{margin-bottom:14px}
+html body .fold-section details.chapter-fold>summary:hover h2{text-decoration:underline;text-underline-offset:.22em}
+html body#start .fold-section{scroll-margin-top:68px;border-bottom:1px solid var(--line)}
+html body#start .fold-section details.chapter-fold>summary h2{font-size:18px}
+.chapter-fold>summary h2 small,.chapter-fold>summary h2 .num{white-space:nowrap;margin-left:6px}
+@media(max-width:640px){
+ html body .station-dock{flex-direction:row}
+ html body .fold-section details.chapter-fold>summary{gap:7px}
+}
+@media print{
+ html body .station-dock,html body .fold-tools,html body .chapter-fold>summary::after{display:none!important}
+}

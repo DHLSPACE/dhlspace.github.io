@@ -12,6 +12,8 @@ from build_semester import build_semester
 from ce_research import build_research
 from build_cii_site import build_cii
 from build_business import add_research_shell
+from build_directory import render_directory
+from build_reading import add_reading_controls
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,18 +22,6 @@ OUT = ROOT / "_site"
 
 # These are retained at their original direct URLs and are outside the site navigation.
 PRESERVED = ("html-2d-svg-subagent", "date-invite")
-
-JUMP_PAGES = {
-    "life/shelf/knowledge/index.html", "life/shelf/fl/index.html", "si/index.html",
-    "business/index.html", "business/anthropic/index.html", "business/us-stocks/index.html",
-}
-
-DOCK = """<div class="station-dock" role="group" aria-label="页面快捷操作">
-  <button type="button" data-edge="top" aria-label="回到顶部" title="回到顶部" hidden><span aria-hidden="true">&gt;</span></button>
-  <button type="button" data-edge="bottom" aria-label="跳到页底" title="跳到页底" hidden><span aria-hidden="true">&gt;</span></button>
-</div>
-<script type="module" src="/site-assets/dock.js?v=2"></script>
-"""
 
 THEME = """<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="stylesheet" href="/site-assets/site.css?v=4">
@@ -113,7 +103,7 @@ def add_bks_navigation(page):
     html = re.sub(r"<body([^>]*)>", lambda m: (
         '<body class="bks-page">\n' + shell + f'\n<div id="bks-content" tabindex="-1"{m[1]}>'
     ), html, count=1)
-    html = html.replace("</body>", "</div>\n" + DOCK + "</body>", 1)
+    html = html.replace("</body>", "</div>\n</body>", 1)
     page.write_text(html, encoding="utf-8", newline="\n")
 
 
@@ -122,11 +112,6 @@ def add_station_style(page, route):
     html = re.sub(r"<html\b", f'<html data-station-route="{route}"', html, count=1, flags=re.I)
     html = re.sub(r"""<link\b[^>]*\brel=["'](?:shortcut\s+)?icon["'][^>]*>\s*""", "", html, flags=re.I)
     html = re.sub(r"</head\s*>", THEME + "</head>", html, count=1, flags=re.I)
-    if page.relative_to(OUT).as_posix() in JUMP_PAGES:
-        close = html.lower().rfind("</body>")
-        if close < 0:
-            raise ValueError(f"Missing closing body in {page}")
-        html = html[:close] + DOCK + html[close:]
     page.write_text(html, encoding="utf-8", newline="\n")
 
 
@@ -253,7 +238,9 @@ def build():
     for page in (OUT / "sc" / "network" / "research").glob("*.html"):
         add_station_style(page, "sc")
 
+    render_directory(OUT)
     add_research_shell(OUT)
+    add_reading_controls(OUT)
 
     redirect(OUT / "project" / "index.html", "/projects/")
     shutil.copytree(OUT / "business" / "anthropic", OUT / "anthropic")
