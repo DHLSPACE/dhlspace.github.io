@@ -11,6 +11,7 @@ from build_cross_study import SECTIONS, cross_module
 from build_semester import build_semester
 from ce_research import build_research
 from build_cii_site import build_cii
+from build_business import add_research_shell
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -132,6 +133,16 @@ def add_station_style(page, route):
 def wrap_si_chapters():
     page = OUT / "si" / "research" / "chapters.html"
     chapters = page.read_text(encoding="utf-8")
+    # Citation targets are rendered on the SI landing page only.
+    landing = (OUT / "si" / "index.html").read_text(encoding="utf-8")
+    def citation(match):
+        ref = match.group(1)
+        if f'id="{ref}"' in chapters:
+            return match[0]
+        if f'id="{ref}"' not in landing:
+            raise ValueError(f"Unknown SI reference: {ref}")
+        return f'href="../#{ref}"'
+    chapters = re.sub(r'href="#([A-Z]\d{2})"', citation, chapters)
     page.write_text(
         '<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -188,7 +199,7 @@ def build():
         shutil.rmtree(OUT)
     OUT.mkdir()
 
-    for filename in ("index.html", "CNAME", ".nojekyll"):
+    for filename in ("index.html", "CNAME", ".nojekyll", "404.html"):
         shutil.copy2(ROOT / filename, OUT / filename)
     shutil.copy2(PUBLIC / "favicon.svg", OUT / "favicon.svg")
     shutil.copy2(PUBLIC / "favicon.png", OUT / "favicon.png")
@@ -241,6 +252,8 @@ def build():
             add_station_style(OUT / route / page, route)
     for page in (OUT / "sc" / "network" / "research").glob("*.html"):
         add_station_style(page, "sc")
+
+    add_research_shell(OUT)
 
     redirect(OUT / "project" / "index.html", "/projects/")
     shutil.copytree(OUT / "business" / "anthropic", OUT / "anthropic")

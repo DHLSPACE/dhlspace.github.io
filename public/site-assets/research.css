@@ -1,0 +1,173 @@
+/* The station and research pages share the bookshelf's persisted palette. */
+:root[data-research] {
+  color-scheme:dark; --tone:#d3bcff; --on-tone:#21142e;
+  --paper:var(--bks-bg); --ink:var(--bks-fg); --sub:var(--bks-muted); --muted:var(--bks-muted);
+  --line:var(--bks-border); --green:var(--tone); --teal:var(--tone); --accent:var(--tone);
+  --mint:var(--bks-raised); --gold:var(--tone); --navy:var(--bks-surface);
+  --panel:var(--bks-surface); --wash:var(--bks-raised);
+  accent-color:var(--tone);
+}
+:root[data-research][data-bks-theme=white]{color-scheme:light;--tone:#593387;--on-tone:white}
+html[data-research] body, html[data-research] body#start {
+  box-sizing:border-box;width:min(1160px,92%);margin:auto;min-height:100vh;
+  color:var(--ink);background:var(--paper);font:16px/1.72 var(--station-sans);
+  --station-dim:var(--muted);--station-accent:var(--tone);--station-line:var(--line);
+}
+[data-research] [hidden]{display:none!important}
+[data-research] :focus-visible{outline:3px solid var(--tone);outline-offset:3px}
+html[data-research] :is(input:not([type=checkbox]),select,textarea) {
+  background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;min-height:44px;
+}
+[data-research] input::placeholder{color:var(--muted)}
+.research-bar,.research-bar>div,.research-bar a,.hub-actions,.catalog-head,.hub-footer{
+  display:flex;align-items:center;flex-wrap:wrap;gap:16px
+}
+.research-bar{justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:26px}
+.research-bar>div{gap:clamp(12px,1.6vw,24px)}
+html .research-bar a,.hub-footer a{font-size:14px;text-decoration:none;color:var(--muted);min-height:44px;gap:9px}
+html .research-bar .research-brand{font-size:18px;letter-spacing:-.035em;color:var(--ink);font-weight:700}
+.research-brand i{display:block;width:24px;height:24px;border-radius:50%;background:repeating-linear-gradient(90deg,var(--tone) 0 3px,transparent 3px 5px);transform:rotate(-26deg)}
+html .research-bar a:is(:hover,[aria-current]){color:var(--tone);text-decoration:underline;text-underline-offset:7px}
+.research-bar .bks-theme{font-size:13px;color:var(--muted);padding:0;border:0;gap:8px}
+html .research-bar .bks-theme select{width:auto;font-size:14px;padding:6px 10px}
+.hub-footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 36px}
+.hub-footer a{display:inline-flex;align-items:center}
+.hub-footer a:hover,.home-links a:hover strong{color:var(--tone)}
+/* Landing pages */
+html .station-home .station-hero,.hub-lead{display:grid;grid-template-columns:55fr 45fr;align-items:center;height:auto;position:relative;isolation:isolate}
+html .station-home .research-bar{margin-bottom:0}
+html .station-home .particle-field{position:relative;inset:auto;height:clamp(320px,32vw,460px);background:radial-gradient(ellipse,#37254b,transparent 70%)}
+[data-bks-theme=white] #particles{filter:invert(1)}
+[data-bks-theme=white] .station-home .particle-field{background:radial-gradient(ellipse,#ebe0fc,transparent 70%)}
+html .station-home #particle-motion{position:absolute;right:0;bottom:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 14px;border-radius:32px;cursor:pointer}
+.home-copy{position:relative;padding:40px 0;z-index:1}
+.home-copy h1{font:600 clamp(42px,6.4vw,94px)/1.12 var(--station-sans);letter-spacing:-.055em;margin:18px 0}
+.home-copy h1 span,.kicker,.home-links i,.home-links b,.hub-groups h3 span{color:var(--tone)}
+.home-copy p,.hub-lead p,.hub-groups p{color:var(--muted);margin:0 0 20px}
+.kicker,.home-links i,.hub-groups h3 span{font:13px/1.7 ui-monospace,monospace;letter-spacing:.08em}
+.hub-actions{gap:12px;margin-top:24px}
+.hub-actions a,#no-match button{display:inline-flex;align-items:center;min-height:44px;font:500 15px/1.55 var(--station-sans);text-decoration:none;padding:9px 18px;border:1px solid var(--line);border-radius:25px;color:var(--ink);background:var(--panel);cursor:pointer}
+.hub-actions a:first-child{background:var(--tone);color:var(--on-tone);border-color:var(--tone)}
+.hub-actions a:hover,#no-match button:hover{border-color:var(--tone);text-decoration:underline}
+.catalog-head{justify-content:space-between;padding:24px 0 16px;border-top:1px solid var(--line)}
+.catalog-head h2{font-size:23px;line-height:1.4;margin:0;font-weight:600}
+.catalog-head label{color:var(--muted);font-size:14px;display:flex;align-items:center;gap:12px}
+.catalog-head input{padding:8px 12px;font:inherit;width:min(260px,54vw)}
+.home-links{display:grid;grid-template-columns:1fr 1fr;column-gap:5%}
+.home-links a{display:flex;align-items:center;gap:24px;padding:16px 4px;border-top:1px solid var(--line);text-decoration:none}
+.home-links b{font-size:21px;font-weight:400;margin-left:auto}
+.home-links strong,.hub-groups strong{font-size:18px;font-weight:570}
+.home-links span,.hub-groups p{display:block;font-size:14px;color:var(--muted)}
+.home-links a:hover{background:var(--panel)}
+.hub-lead{padding:clamp(20px,4vw,50px);grid-template-columns:1.6fr 1fr;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.hub-lead h1{font-size:clamp(34px,4.65vw,60px);letter-spacing:-.035em;line-height:1.2;margin:18px 0}
+.hub-lead svg{color:var(--tone);width:100%;max-height:272px}
+.business-hub .catalog-head{border:0;margin:12px 0}
+.hub-groups section{display:grid;grid-template-columns:210px 1fr 1fr;gap:32px;border-top:1px solid var(--line);padding:28px 0}
+.hub-groups h3{margin:0;font-size:18px;font-weight:550}
+.hub-groups h3 span{margin-right:16px}
+.hub-groups article>a{display:flex;justify-content:space-between;gap:12px;color:var(--ink);text-decoration:none;line-height:1.6}
+.hub-groups article>a:hover strong{text-decoration:underline;text-underline-offset:5px}
+.hub-groups article>a span{white-space:nowrap;font-size:13px;color:var(--tone)}
+.hub-groups p{margin:7px 0}
+.hub-groups article div{display:flex;flex-wrap:wrap;gap:0 18px}
+.hub-groups article div a{display:inline-flex;align-items:center;font-size:14px;min-height:44px;color:var(--tone);text-underline-offset:4px}
+/* Competition sub-navigation and records */
+html[data-research=cedc] .research-bar{margin-bottom:0}
+html nav.mast{padding:6px 0 18px}
+html nav.mast div{width:100%;margin:0;border:0;justify-content:flex-start;gap:clamp(14px,3vw,36px)}
+html nav.mast div a{color:var(--muted);font-size:14px;margin:0}
+html nav.mast div a:is(:hover,[aria-current]){color:var(--tone);border-color:var(--tone)}
+html[data-research] :is(.intro,#start header,.awards .lead,.cover,.hero,[data-research=anthropic] body>header){
+  background:var(--panel);border:1px solid var(--line);border-radius:0;color:var(--ink)
+}
+html[data-research] :is(.intro,#start header,.awards .lead,.hero,.cover,body>header) h1{color:var(--ink);font-size:clamp(32px,4.2vw,55px);line-height:1.23;letter-spacing:-.03em}
+html[data-research] :is(.intro p,#start header p,.awards .lead p,.issue span,.hero p,.cover p,body>header p,.fact span,.hero-meta,#start .stats){color:var(--muted)}
+html[data-research] :is(.intro small,.intro figcaption,figcaption b,#start header span,#start .stats b,.eyebrow,.fact b,.lead small,.record-label){color:var(--tone)}
+.intro figure{background-color:var(--wash);color:var(--ink);background-image:linear-gradient(#8881 1px,transparent 1px),linear-gradient(90deg,#8881 1px,transparent 1px)}
+.intro figure g{stroke:var(--ink)}
+.intro figure g:first-child{stroke:var(--muted)}
+.intro figure text{fill:var(--tone)}
+html[data-research] :is(.cta a,.list a,.desk summary,.jump a,.paths a,details strong,.desk label){color:var(--ink)}
+html[data-research] :is(.jump,.paths a,#start aside,#start aside button,.facts,.fact){background:var(--panel);color:var(--ink)}
+html[data-research] :is(.desk section:not(.intro) p,.heading span,.list em,small,.bar,.meta,output,.awards section p,#start .num){color:var(--muted)}
+html[data-research] :is(.heading b,.list b,.list span,.paths span,.desk summary:after,.source,.desk footer a,.awards article a,#start .id,#start small em,#start .sources a,#start #reset,#start summary:after,#start details[open] strong,#start summary:hover strong,.awards footer a,#start footer a,.desk .refs a){color:var(--tone)}
+html[data-research] :is(.heading,.desk details,.list a,.desk label,.jump a,.paths a,details,#start h2,h2,article,#start aside button,.fact,footer,.table-wrap){border-color:var(--line)}
+html[data-research] :is(.refs a,.jump a:hover,.paths a:hover,.list a:hover,.desk summary:hover,.desk label:hover,#start aside button:hover:not([aria-current=true]),#start #reset:hover){background:var(--wash)}
+html[data-research] :is(.cta .go,.bundle,.desk button,#start aside button[aria-current=true],#start #up,.awards button,.filters button[aria-pressed=true]){color:var(--on-tone);background:var(--tone)}
+html[data-research] #start aside button[aria-current=true] .num{color:inherit}
+html[data-research] #start aside button:disabled{opacity:.6}
+html[data-research] :is(#start #reset,.awards button){border:1px solid var(--line)}
+.record-label{font-size:13px}
+.record-link{margin-left:auto}
+html[data-research] :is(.desk input,progress){accent-color:var(--tone)}
+/* Existing standalone reports have light print styles. Keep them independent. */
+@media screen{
+html[data-research] :is(.hero,.cover,[data-research=anthropic] body>header){padding:clamp(22px,4vw,52px)}
+[data-research=us-stocks] body>main{padding:0}
+html[data-research] :is(.chapter,.toc,.table-wrap,.source,td,tr:nth-child(even) td,.calculator output,.tools,.fields,.sources li){background:var(--panel);color:var(--ink);border-color:var(--line)}
+html[data-research] :is(.chain,.note,.warning,.calculator,.calc,.formula,.callout,th,blockquote,.tools output,mark,code){background:var(--wash);color:var(--ink)}
+html[data-research] :is(.actions a,.actions button,.actions .outline,.filters button:not([aria-pressed=true])){color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px}
+html[data-research] :is(.actions .primary,.cover .actions a[href="#start"]){color:var(--on-tone);background:var(--tone)}
+html[data-research] :is(.status,.sec-num,.subtitle,.small,.nav a,.toc a,.layout nav a,.layout nav a span,.url){color:var(--muted)}
+html[data-research] :is(.nav a:hover,.nav a.active,.layout nav a:hover,.toc a:hover){color:var(--tone);background:var(--wash)}
+}
+@media(max-width:960px){
+ .research-bar{gap:0 15px;padding:9px 0 0;margin-bottom:18px}
+ .research-bar>div{order:3;width:100%;gap:0 18px;border-top:1px solid var(--line);margin-top:9px}
+ .hub-groups section{grid-template-columns:1fr 1fr;gap:20px}
+ .hub-groups h3{grid-column:1/-1}
+ .hub-lead{grid-template-columns:1.5fr 1fr}
+}
+@media(max-width:740px){
+ .home-links,.hub-groups section{grid-template-columns:1fr}
+ .home-links a{gap:14px;padding:12px 0}
+ .catalog-head{padding:15px 0;gap:10px}
+ .catalog-head label{width:100%}.catalog-head input{flex:1}
+ html .station-home .station-hero,.hub-lead{display:block}
+ .hub-lead svg{position:absolute;width:40%;right:0;top:0;opacity:.15;z-index:-1}
+ .home-copy{padding:22px 0;width:100%;pointer-events:none}
+ .home-copy a{pointer-events:auto}
+ .home-copy h1{font-size:clamp(30px,9vw,52px);margin:10px 0}
+ .home-copy p{width:54%;min-height:48px;font-size:14px}
+ html .station-home .particle-field{position:absolute;inset:0 0 auto auto;height:126px;width:42%}
+ html .station-home #particle-motion{font-size:12px;bottom:auto;top:115px;z-index:2;padding:2px 10px}
+ .kicker{font-size:11px}
+ .hub-actions{gap:8px;margin-top:16px}
+ .hub-actions a{font-size:14px;padding:8px 12px}
+ .research-bar>div{justify-content:space-between;gap:0 12px}
+ html .research-bar>div a{font-size:13px}
+ html[data-research]:not([data-research=home]) .research-bar>div{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6px}
+ html nav.mast div{justify-content:space-between;gap:0}
+ html nav.mast div a{font-size:clamp(12px,3.4vw,14px)}
+ .intro figure{background:none}
+ html[data-research] :is(.intro,#start header,.awards .lead,.hero,.cover,body>header) h1{font-size:clamp(28px,7.3vw,38px)}
+ .hub-groups section{padding:20px 0;gap:14px}
+ .hub-groups h3{color:var(--muted);font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html[data-research]{scroll-behavior:auto}}
+@media print{.research-bar,nav.mast,.catalog-head label,#particle-motion,.hub-actions{display:none!important}
+ :root[data-research]{--bks-bg:white;--bks-fg:black;--bks-surface:white;--bks-muted:#333;--tone:#222;--on-tone:#fff;--bks-raised:#eee;color-scheme:light}
+}
+[data-research] .layout>*{min-width:0}
+[data-research] *{box-sizing:border-box}
+[data-research=anthropic] .layout section,[data-research=wise-ifast] footer{background:var(--panel);color:var(--ink);border-color:var(--line)}
+[data-research=wise-ifast] .cover .actions a[href^="../"]:not([download]){display:none}
+html[data-research] #start aside button .num{color:inherit}
+html[data-research] #start aside button:not([aria-current=true]){color:var(--ink)}
+html[data-research] #start aside button[aria-current=true] {color:var(--on-tone)}
+html[data-research] #start aside button:hover:not([aria-current=true]){background:var(--wash)}
+html[data-research] #start details:target{border-left:3px solid var(--tone);padding-left:10px}
+html[data-research] #start summary:hover strong{color:var(--tone)}
+html[data-research] #start #up{color:var(--on-tone);background:var(--tone)}
+[data-research] .research-bar .bks-theme{background:transparent}
+[data-research] .desk .research-bar .bks-theme:hover{background:transparent}
+html[data-research] .layout :is(.chapter,section) a:hover{color:var(--tone);text-decoration-thickness:2px}
+@media(max-width:960px){[data-research=us-stocks] .layout{grid-template-columns:minmax(0,1fr)}}
+/* Match the legacy CEDC rule whose selector list includes the reset button. */
+html[data-research] #start :is(.id,.num,small em,details[open] strong,.sources a,#reset){color:var(--tone)}
+html[data-research] #start aside button :is(.num,#reset){color:inherit}
+html[data-research] #start :is(.sources a,#reset):hover{text-decoration:underline}
+html[data-research] #start .sources{gap:0 14px}
+html[data-research] #start .sources a{overflow-wrap:anywhere;word-break:break-word}
+html[data-research] #start .sources .record-link{white-space:nowrap}
