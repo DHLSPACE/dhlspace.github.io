@@ -3,6 +3,7 @@ from base64 import b64encode
 from hashlib import sha256
 
 CHAPTERS = {
+    'business/cps/index.html',
     'business/anthropic/index.html', 'business/us-stocks/index.html',
     'business/wise-ifast/index.html', 'business/cedc/awards/index.html',
     'business/cedc/2027/references/index.html', 'si/index.html',

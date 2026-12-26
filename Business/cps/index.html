@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPS · 化工过程安全知识库 | 162383.xyz</title>
+<style>
+#cps{max-width:960px;margin:4vw auto 10vh;line-height:1.85;overflow-wrap:anywhere}
+#cps a,#cps small,#cps b{color:var(--tone);text-underline-offset:4px}
+#cps h1{font-size:clamp(28px,5vw,58px);line-height:1.2;margin:.4em 0}
+#cps h2{font-size:clamp(18px,3vw,25px)}
+#cps h3{margin:1.6em 0 .3em}
+#cps p{max-width:46em;margin:.5em 0 1em}
+#cps section{border-top:1px solid var(--line);scroll-margin-top:6rem;padding:.6em 0}
+#cps small{letter-spacing:.12em;font:600 13px monospace}
+#cps aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:2px;margin:2em 0}
+#cps aside a{padding:18px;background:var(--panel);text-decoration:none;border-bottom:2px solid var(--tone)}
+#cps aside span{display:block;color:var(--ink);font-size:18px;font-weight:bold}
+#cps aside a:hover{background:var(--wash)}
+#cps label{display:block;padding:12px;background:var(--panel);margin:6px 0;cursor:pointer}
+#cps input{width:18px;height:18px;vertical-align:middle}
+#cps :focus-visible{outline:2px solid var(--tone);outline-offset:2px}
+@media print{#cps aside{display:none}#cps h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<main id="cps">
+<small>CPS　/　CHEMICAL PROCESS SAFETY</small>
+<h1>化工过程安全知识库</h1>
+<p>一座塔的液位显示正常，物料却在不断积累。你会再看哪个数据？从这个问题出发，沿着物料去向，检查仪表、设备和人的判断如何共同影响事故后果。</p>
+<aside>
+<a href="#chem">01　物质<span>识别暴露途径</span></a>
+<a href="#cases">02　工厂<span>复盘两起炼厂事故</span></a>
+<a href="#study">03　分析<span>写一条 HAZOP</span></a>
+<a href="#plan">04　实践<span>开始四周计划 →</span></a>
+</aside>
+<p>专题直达　<a href="#patent">装置专利</a>　<a href="#books">书目与标准</a>　<a href="#contest">危化品竞赛</a></p>
+<section id="chem"><h2>物质档案 · 同一张安全数据表，读出不同问题</h2>
+<p>先用产品名称、CAS 号、浓度和修订日期锁定现场版本的安全数据表（SDS）。第 2 节看危害分类，第 4、6 节查急救与泄漏处置，第 7、8 节核对储存和暴露控制，再用第 9、10 节解释物性与不相容性。纯物质手册不能直接替代混合物资料。</p>
+<h3>苯胺　CAS 62-53-3 ｜ 取样时，空气检测能说明什么？</h3>
+<p>苯胺可经皮肤吸收，可能导致高铁血红蛋白形成，削弱血液输氧能力。即便空气检测结果较低，也无法据此排除液滴沾染。把取样过程按取样口、样瓶外壁、手套外面、记录笔依次画出，就能发现污染可能离开取样点。</p>
+<p>审阅密闭取样设计、手套材料的渗透试验条件与更换记录。检查检测点能否代表人员呼吸带，另列皮肤接触的证据。怀疑暴露时按现场应急预案立即求助专业医疗人员。<a href="https://www.cdc.gov/niosh/npg/npgd0033.html">NIOSH 苯胺档案</a></p>
+<h3>苯乙烯　CAS 100-42-5 ｜ 储罐为什么也要看反应性？</h3>
+<p>受热或污染可能诱发聚合。聚合放热，散热跟不上时温度继续上升，反应可能加快。把单点温度换成按时间排列的趋势，再对照收货批次、停留时间、冷却运行和抑制剂检测记录，才能判断异常出现在哪个环节。</p>
+<p>部分阻聚体系依赖溶解氧。不能从“易燃”直接推出统一的惰化方案。先查供应商对具体配方、氧含量与储运条件的要求，交由工艺安全人员审核。<a href="https://www.cdc.gov/niosh/npg/npgd0571.html">NIOSH 苯乙烯档案</a></p>
+</section>
+<section id="cases"><h2>工厂复盘 · 从事故经过追到设备记录</h2>
+<h3>2005.03.23　BP 得州城炼厂 ｜ 开车时的库存</h3>
+<p><b>调查事实</b>　异构化装置重新开车期间，蒸馏塔内烃类积聚、塔被液体充满并超压，大量物料从放空筒喷出，随后发生爆炸。15 人死亡，180 人受伤。许多伤亡者位于放空筒附近的临时办公拖车内或周边。<a href="https://www.csb.gov/bp-america-refinery-explosion/">CSB 调查与建议</a></p>
+<p><b>复盘方法</b>　画三条同步时间线，分别记录进出料累计量、仪表显示与报警、人员位置。追问液位超过仪表量程后画面会怎样显示，泄放物最终去哪里，临时建筑的选址评估是否覆盖开车工况。泄压设备即使动作，也要另查排放对人员的影响。</p>
+<h3>2012.08.06　雪佛龙里士满炼厂 ｜ 测厚点之间的盲区</h3>
+<p><b>调查事实</b>　可燃蒸气泄漏引发火灾。CSB 的调查建议特别关注低硅碳钢管道的高温硫化腐蚀。相邻管段处于相似工况，材料成分差异仍可能带来不同减薄速度。<a href="https://www.csb.gov/chevron-refinery-fire/">CSB 三份调查报告入口</a></p>
+<p><b>复盘方法</b>　将管道单线图上的每个管件对应到材质证明、历次测厚点和更换日期。若弯头有记录而短接缺失，应把短接标为未知。平均壁厚会掩盖局部薄弱处。出现泄漏时依预案撤离和报告，资料核查在安全区域完成。</p>
+<p><b>对照结论</b>　第一例问仪表覆盖了多大的变化范围，第二例问抽检覆盖了哪些实体。两者都要把“没有看到异常”拆成测量能力、覆盖范围与真实状态三个问题。</p></section>
+<section id="study"><h2>分析练习 · 从物料衡算到保护层</h2>
+<h3>先用独立数据核对液位</h3>
+<p>教学假设：某罐初始库存 10 吨，连续半小时进料 12 吨/小时、出料 8 吨/小时，忽略其他物流。库存应为 10 + (12 − 8) × 0.5 = 12 吨。若显示仍为 10 吨，差额为 2 吨。先校准时间基准、单位和边界，排查回流、未计量支路及密度换算。差额只表明数据矛盾，尚不能断定仪表损坏。</p>
+<h3>HAZOP 工作表示例 ｜ 储罐进出料节点</h3>
+<p><b>设计意图</b>　接收物料并向下游稳定供料。<br><b>引导词与偏差</b>　无＋出口流量。<br><b>可信原因</b>　转输泵停运或下游隔离。<br><b>后果</b>　若进料持续，库存上涨，可能溢流并造成暴露或火灾。<br><b>候选保护</b>　高液位报警与操作员响应、高高液位联锁。图纸和测试记录缺失时均标为待证。<br><b>行动项</b>　仪表专业核对回路图与功能测试记录，工艺专业核对从报警至溢流的可用时间。由独立复核人记录结论和遗留项。</p>
+<p>在保护层分析（LOPA）中，若报警和联锁依赖同一变送器，单一测量失效可能同时影响两者。检查传感器、电源、逻辑和最终执行元件是否共用。没有独立性、有效性和可审计证据时，避免把两个失效概率直接相乘。</p></section>
+<section id="patent"><h2>专利阅读 · 从设备图提出安全问题</h2>
+<p>下列题录取自本站苯胺文献库，链接通往对应条目及原文入口。原文权利要求待逐项核对。以下是读图问题，不能据此认定专利具有相应保护功能或已在工厂投用。</p>
+<h3><a href="../cedc/2027/references/#C24">CN1216853C · 骞伟中等，2005</a></h3>
+<p>《硝基苯气相加氢制备苯胺的装置及方法》。沿装置图标出反应热产生与移出的位置。若局部温度升高，哪个测点最先反映变化？将测点覆盖范围与反应区边界叠加。</p>
+<h3><a href="../cedc/2027/references/#C26">CN111298727B · 徐益等，2022</a></h3>
+<p>《流化床反应装置及硝基苯加氢的流化反应方法》。从气体分布和颗粒运动读图。床层压差变化可能来自流动状态变化，也可能来自测量管路异常。列出区分两者需要的独立证据。</p>
+<h3><a href="../cedc/2027/references/#C27">CN107382745A · 王淑芳等，2017</a></h3>
+<p>《一种硝基苯液相连续加氢合成苯胺的方法》。与气相装置比较液体存量、气液接触和冷却依赖。若冷却中断，哪些物料还会继续放热？需要哪些量热数据才能估计后果？</p>
+<p>记录时分列公开号、独立权利要求号、附图编号、原文证据、个人推断和待验证数据。A 为申请公开文本，B、C 为授权公告文本。当前法律状态另查国家知识产权局登记。</p></section>
+<section id="books"><h2>阅读路线 · 教材、论文与标准</h2>
+<p><b>原理</b>　Crowl &amp; Louvar，《Chemical Process Safety: Fundamentals with Applications》第 4 版。先读毒理学和工业卫生，再读泄漏源模型、火灾与爆炸。用苯胺练习区分物质危害、接触途径与实际剂量。</p>
+<p><b>案例</b>　Trevor Kletz，《What Went Wrong?》第 5 版。选一则维修隔离事故，遮住结论，先写下交接班双方各自知道什么，再对照作者的教训。</p>
+<p><b>方法</b>　CCPS，《Layer of Protection Analysis: Simplified Process Risk Assessment》（2001）。用上面的储罐练习核查始发事件与保护层的依赖关系。再读 Reason, “Human error: models and management”, <a href="https://doi.org/10.1136/bmj.320.7237.768">BMJ 320, 768–770 (2000)</a>，将“操作员漏看报警”改写为可检查的界面、负荷和组织条件问题。</p>
+<p><b>国内检索</b>　在<a href="https://openstd.samr.gov.cn/">国家标准全文公开系统</a>核对 GB/T 16483—2008（SDS 内容和项目顺序）、GB 18218—2018（危险化学品重大危险源辨识）、GB 30871—2022（危险化学品企业特殊作业安全规范）的有效版本与适用范围。辨识重大危险源要先划分单元，再对照物质类别和临界量，不能仅凭仓库总吨数判断。</p>
+<p><b>管理对照</b>　<a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119">美国 OSHA 1910.119</a> 的 (e) 工艺危害分析、(i) 开车前安全审查、(j) 机械完整性、(l) 变更管理可串成一条审查路径。以更换管段为例，先确认是否同等替换，再追踪材料依据、图纸更新、培训与投用前确认。美国规则仅用于比较。</p></section>
+<section id="plan"><h2>四周执行方案 · 完成一份可复核的安全分析</h2>
+<p>每周安排三次，每次 45 分钟，依次阅读、作图、复核。只用公开或获授权的脱敏资料。无工厂记录时明确标注假设，练习不替代现场规程、作业许可或工程审查。</p>
+<label><input type="checkbox"> 第一周　制作两张物质卡。每张记录 CAS、SDS 版本、暴露途径、不相容物、控制措施和出处。互查时应能追到具体章节。</label>
+<label><input type="checkbox"> 第二周　完成两张事故时间线。每例写出一条失效链、两个现场核查问题和一条尚无证据的假设。用不同标记区分事实与推断。</label>
+<label><input type="checkbox"> 第三周　选一件专利对照附图，分别分析无流量、高温和高液位的适用性。每个适用偏差写一行 HAZOP，记录保护层共用部件。</label>
+<label><input type="checkbox"> 第四周　整理两页复盘。第一页呈现流程和事故链，第二页列行动负责人、期限、验收凭证和剩余风险。请同学复述一次，补齐无法追溯的结论。</label>
+<p id="progress" role="status"></p>
+<p>每月复查一次标准状态和资料链接。新增条目保留来源、版本、查阅日期、适用边界与修改原因。未核实事项继续保留为开放问题。</p></section>
+<section id="contest"><h2>竞赛资料 · 第三届全国大学生危险化学品安全知识竞赛</h2>
+<p>依据中国化工学会竞赛通知（落款 2026 年 12 月 3 日）及附件 3《初赛线上学习与考试操作指南》整理。以下为文件排期，平台开放状态和后续调整以主办方通知为准。</p>
+<p><b>自主学习</b>　登录易知智慧教育平台，进入<a href="https://www.ezdbook.com/courseIndex.html#/study-course-detail/1006">竞赛课程</a>，阅读诚信协议并加入。通过课程题库或<a href="https://ds.cipece.com/#/s/login">练习平台</a>选择第三届竞赛。指南说明学习班免费开放至竞赛结束，自学不影响正式考试资格。</p>
+<p><b>正式参赛</b>　全日制化工类及相关专业本科生、研究生由高校统一报名，每队 3 人，不跨校。高校报名截止为 2026 年 12 月 20 日前。初赛为 2026 年 12 月至 2027 年 3 月，学校报送信息后由平台配置考试权限。决赛名单报送暂定 2027 年 3 月 14 日前，决赛计划于 4 月中下旬在四川大学举行，包含理论、仿真和实操。本站练习为自主学习材料。</p></section>
+</main>
+<script>
+const weeks=[...document.querySelectorAll('#plan input')], key='cps-weeks-v1';
+let saved=true;
+try{const flags=JSON.parse(localStorage.getItem(key)||'[]');weeks.forEach((box,i)=>box.checked=flags[i]===true)}catch{saved=false}
+function report(){
+document.querySelector('#progress').textContent='已完成 '+weeks.filter(box=>box.checked).length+' / 4 周 · '+(saved?'进度仅保存在此浏览器':'浏览器存储不可用，仅本页有效')
+}
+weeks.forEach(box=>box.onchange=()=>{try{localStorage.setItem(key,JSON.stringify(weeks.map(item=>item.checked)))}catch{saved=false}report()})
+report()
+</script>
+</body></html>
