@@ -8,7 +8,7 @@ ROOTS = ('business', 'cii', 'life', 'projects', 'sc', 'sch-doc', 'si')
 FILES = ('sch-doc/help.html', 'sch-doc/snapshot-guide.html',
          'si/research/chapters.html', 'sc/lab/bimetallic/guide.html')
 TITLES = {
-    'business':'商业与化工研究', 'cps':'化工过程安全知识库 CPS', 'cedc':'化工设计竞赛', '2027':'苯胺的清洁生产',
+    'business':'商业与化工研究', 'cps':'化工过程安全知识库 CPS', 'cedc':'化工设计竞赛', 'business/cedc/2027/team':'苯胺设计图册与队名统计', '2027':'苯胺的清洁生产',
     'references':'文献与书目', 'awards':'历届获奖', 'anthropic':'Anthropic 财报研究',
     'us-stocks':'美股与资金线路', 'wise-ifast':'Wise 与 iFAST',
     'cii':'化工企业研究 · CEB', 'life':'学习与个人藏架', 'school':'学习资料',
