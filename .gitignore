@@ -5,3 +5,11 @@ legacy-pages/.render-check/
 /_site/
 /_site-preview/
 /_reference-marble/
+# General contest information and historical results only.
+/Business/cedc/*
+!/Business/cedc/index.html
+!/Business/cedc/awards/
+!/Business/cedc/cedc.css
+!/Business/cedc/navigation.css
+/Business/cedc/awards/*
+!/Business/cedc/awards/index.html

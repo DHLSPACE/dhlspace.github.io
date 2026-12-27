@@ -178,6 +178,13 @@ def update_shelf_links():
 
 
 def build():
+
+    # Publish only the general contest overview and historical results.
+    contest = ROOT / "Business" / "cedc"
+    allowed = {"index.html","awards/index.html","cedc.css","navigation.css"}
+    actual = {p.relative_to(contest).as_posix() for p in contest.rglob("*") if p.is_file()}
+    if actual != allowed or any(p.is_symlink() for p in contest.rglob("*")):
+        raise ValueError("Check contest publication scope before building.")
     if OUT.is_symlink() or OUT.resolve().parent != ROOT:
         raise ValueError(f"Unsafe build directory: {OUT}")
     if OUT.exists():

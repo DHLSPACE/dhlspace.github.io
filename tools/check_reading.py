@@ -42,7 +42,7 @@ for target in [out/'index.html', out/'projects/index.html', out/'about/index.htm
         require('class="accent-picker"' not in content, f'Unexpected picker on {target}')
 links = directory('index.html')
 require(links == directory('projects/index.html'), 'Directory order or paths differ')
-require('/business/cedc/2027/references/' in links and '/cii/' in links, 'Missing project')
+require('/business/cedc/awards/' in links and '/cii/' in links, 'Missing project')
 for path in CHAPTERS:
     html = page(path)
     require('chapters.js?' in html or 'className = \'chapter-fold\'' in html, path)
