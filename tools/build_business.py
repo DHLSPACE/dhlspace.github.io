@@ -17,9 +17,7 @@ LINKS = (
 
 def station_bar(route):
     items = []
-    links = LINKS if route != '/' else (
-        ('/business/', 'Business'), ('/projects/', '项目'),
-        ('/about/', '关于'), ('/links/', '友链'))
+    links = LINKS if route != '/' else (('/business/cedc/', '化工设计大赛'),)
     for href, title in links:
         current = ''
         if route == href:

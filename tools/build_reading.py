@@ -40,7 +40,8 @@ def add_reading_controls(out):
             scripts.append('chapters.js')
         if key in DIRECTORIES:
             styles.append('directory.css')
-            scripts.append('directory.js')
+            if key != 'index.html':
+                scripts.append('directory.js')
         head, body = '', DOCK
         for name in styles + scripts:
             code = (assets / name).read_text(encoding='utf8')

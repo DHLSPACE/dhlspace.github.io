@@ -1,4 +1,4 @@
-"""Build one public folder tree for the home and project indexes."""
+"""Build the complete project index independently of the curated homepage."""
 from html import escape, unescape
 from pathlib import PurePosixPath
 import re
@@ -61,7 +61,7 @@ def render_directory(out):
         return '<ul>' + '\n'.join(items) + '</ul>'
 
     folders = render(tree)
-    for path, title in [('index.html','站点目录'),('projects/index.html','项目目录')]:
+    for path, title in [('projects/index.html','项目目录')]:
         page = out / path
         source = page.read_text(encoding='utf8')
         marker = '<!-- station-directory -->'
