@@ -17,14 +17,19 @@ LINKS = (
 
 def station_bar(route):
     items = []
-    links = LINKS if route != '/' else (('/business/cedc/', '化工设计大赛'),)
+    links = LINKS
+    if route == '/':
+        links = (('/business/cedc/', '化工设计大赛'),)
+    elif route.startswith('/business/cedc/'):
+        # The contest pages already have their own navigation.
+        links = ()
     for href, title in links:
         current = ''
         if route == href:
             current = ' aria-current="page"'
-        elif href == '/business/cedc/' and route.startswith(href):
-            current = ' aria-current="location"'
         items.append(f'<a href="{href}"{current}>{title}</a>')
+    label = '站点' if route == '/' else '研究专题'
+    navigation = f'<div role="navigation" aria-label="{label}">{"".join(items)}</div>' if items else ''
     picker = """<details class="accent-picker" hidden>
 <summary><span>强调色</span></summary>
 <div class="accent-menu"><p>强调色</p><div role="group" aria-label="强调色"></div></div>
@@ -37,7 +42,7 @@ def station_bar(route):
         appearance = f'<section class="appearance" aria-label="外观">{appearance}{picker}</section>'
     return f"""<div class="research-bar">
 <a class="research-brand" href="/#directory"><i aria-hidden="true"></i>162383.xyz</a>
-<div role="navigation" aria-label="{'研究专题' if route != '/' else '站点'}">{''.join(items)}</div>
+{navigation}
 {appearance}</div>"""
 
 def add_accents(out):
@@ -45,6 +50,11 @@ def add_accents(out):
         version = sha256((out/'site-assets'/name).read_bytes()).hexdigest()[:12]
         return f'/site-assets/{name}?v={version}'
 
+    # Share the layout without loading a web font on the contest path.
+    css = (out/'site-assets/site.css').read_text(encoding='utf8')
+    system_css = re.sub(r'@font-face\s*\{[^}]*\}\s*', '', css)
+    system_css = system_css.replace('--station-sans: Inter, ', '--station-sans: ')
+    (out/'site-assets/site-system.css').write_text(system_css, encoding='utf8', newline='\n')
     palette = (f'<link rel="stylesheet" href="{asset("accent.css")}">\n'
                f'<script src="{asset("accent.js")}"></script>\n')
     pages = [out/'index.html', *sorted((out/'business').rglob('index.html'))]
@@ -52,9 +62,11 @@ def add_accents(out):
     for page in pages:
         html = page.read_text(encoding='utf8')
         html = html.replace('</head>', palette + '</head>', 1)
+        system = page == out/'index.html' or page.is_relative_to(out/'business/cedc')
         for name in ('site.css', 'particle.js'):
             if f'/site-assets/{name}?' in html:
-                html = re.sub(r'/site-assets/' + re.escape(name) + r'\?v=\w+', asset(name), html)
+                target = 'site-system.css' if system and name == 'site.css' else name
+                html = re.sub(r'/site-assets/' + re.escape(name) + r'\?v=\w+', asset(target), html)
         page.write_text(html, encoding='utf8', newline='\n')
 
 

@@ -1,6 +1,7 @@
 """Check the built directory and shared reading controls without network access."""
 import re
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
 from build_reading import CHAPTERS
 from build_directory import ROOTS
 
@@ -40,8 +41,25 @@ for target in [out/'index.html', out/'projects/index.html', out/'about/index.htm
                 f'Check {asset} on {target}')
     if target != out/'index.html':
         require('class="accent-picker"' not in content, f'Unexpected picker on {target}')
-links = directory('index.html')
-require(links == directory('projects/index.html'), 'Directory order or paths differ')
+links = directory('projects/index.html')
+require('/business/cedc/' in links, 'Missing contest overview')
+require('@font-face' not in page('site-assets/site-system.css'), 'Unexpected web font')
+for path in ('index.html', 'business/cedc/index.html', 'business/cedc/awards/index.html'):
+    doc = page(path)
+    require('/site-assets/site-system.css?v=' in doc, f'Check stylesheet on {path}')
+    require(not re.search(r'github|dhlspace|研究专题', doc, re.I), f'Unexpected reference on {path}')
+    targets = {urlsplit(urljoin('/' + path, href)) for href in re.findall(r'<a\b[^>]*href="([^"]+)"', doc)}
+    for target in targets:
+        if target.netloc:
+            require(target.hostname in {'iche.zju.edu.cn', 'www.ciesc.cn', 'cce.upc.edu.cn'},
+                    f'Check external source on {path}: {target.netloc}')
+        else:
+            require(target.path in ('/', '/index.html') or target.path.startswith('/business/cedc/'),
+                    f'Unexpected destination on {path}: {target.path}')
+    if path == 'index.html':
+        require(any(t.path == '/business/cedc/' for t in targets), 'Missing home contest link')
+    else:
+        require(any(t.path == '/business/cedc/awards/index.html' for t in targets), 'Missing awards link')
 require('/business/cedc/awards/' in links and '/cii/' in links, 'Missing project')
 for path in CHAPTERS:
     html = page(path)
